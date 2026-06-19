@@ -11,7 +11,40 @@ import SwiftUI
 struct intermezzoApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
+        }
+    }
+}
+
+#Preview {
+    RootTabView()
+        .preferredColorScheme(.dark)
+}
+
+struct RootTabView: View {
+    var body: some View {
+        TabView {
+            // Discover Tab
+            Tab("Discover", systemImage: "house") {
+                HomeView()
+            }
+            
+            // Saved Tab
+            Tab("Saved", systemImage: "bookmark") {
+                SavedView()
+            }
+        }
+    }
+}
+
+// Simple placeholder for SavedView
+struct SavedView: View {
+    var body: some View {
+        ZStack {
+            DSColors.Background.primary
+                .ignoresSafeArea()
+            Text("Your Saved Items")
+                .foregroundStyle(DSColors.Text.primary)
         }
     }
 }
