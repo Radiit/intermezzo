@@ -10,6 +10,7 @@ import SwiftUI
 struct SavedView: View {
     @Environment(BookmarkManager.self) private var bookmarkManager
     @State private var searchText = ""
+    @FocusState private var isSearchFocused: Bool
     
     private var savedFacts: [Fact] {
         FactLoader.shared.facts.filter { bookmarkManager.isBookmarked($0) }
@@ -31,6 +32,9 @@ struct SavedView: View {
         ZStack {
             Color(.systemGroupedBackground)
                 .ignoresSafeArea()
+                .onTapGesture {
+                    isSearchFocused = false
+                }
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -57,6 +61,7 @@ struct SavedView: View {
                                 .textFieldStyle(.plain)
                                 .font(.subheadline)
                                 .foregroundStyle(DSColors.Text.primary)
+                                .focused($isSearchFocused)
                             
                             if !searchText.isEmpty {
                                 Button {
@@ -100,7 +105,12 @@ struct SavedView: View {
                     }
                 }
                 .padding(.vertical, 20)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isSearchFocused = false
+                }
             }
+            .scrollDismissesKeyboard(.interactively)
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: bookmarkManager.savedIds)
         .animation(.spring(response: 0.3, dampingFraction: 0.85), value: searchText)
