@@ -1,0 +1,881 @@
+{
+  "version": 4,
+  "assetPipelineNotes": {
+    "favicon": {
+      "pattern": "{scheme}://{domain}/favicon.ico",
+      "appliedTo": "fact.sources[].faviconUrl, derived from fact.sources[].url",
+      "caveat": "Not all sites serve a valid icon at /favicon.ico (some use <link rel=icon> with a different path, e.g. /assets/favicon-32.png, or have none). Handle 404s gracefully client-side. See SourceFaviconView.swift / RobustSourceFaviconView.swift (uses Google's s2/favicons proxy as a second-stage fallback before an SF Symbol)."
+    }
+  },
+  "categories": [
+    {
+      "id": "space-physics",
+      "name": "Space & Physics",
+      "color": "#5B7FFF",
+      "description": "Astronomy, cosmology, quantum mechanics, and the physical universe"
+    },
+    {
+      "id": "life-sciences",
+      "name": "Life & Biology",
+      "color": "#1F9461",
+      "description": "Animals, plants, evolution, and the living world"
+    },
+    {
+      "id": "human-body-mind",
+      "name": "Body & Mind",
+      "color": "#E0578C",
+      "description": "Human physiology, neuroscience, psychology, and medicine"
+    },
+    {
+      "id": "earth-ocean",
+      "name": "Earth & Ocean",
+      "color": "#0E8795",
+      "description": "Geology, oceanography, weather, and our planet's systems"
+    },
+    {
+      "id": "history-archaeology",
+      "name": "History & Archaeology",
+      "color": "#C77B3C",
+      "description": "Ancient civilizations, archaeological discoveries, and the human past"
+    },
+    {
+      "id": "technology-computing",
+      "name": "Technology & Computing",
+      "color": "#7A5FD6",
+      "description": "Computing history, engineering, and technological breakthroughs"
+    },
+    {
+      "id": "mathematics-logic",
+      "name": "Mathematics & Logic",
+      "color": "#3D8FD9",
+      "description": "Mathematical proofs, cryptography, and logical puzzles"
+    },
+    {
+      "id": "materials-chemistry",
+      "name": "Materials & Chemistry",
+      "color": "#B8830F",
+      "description": "Chemistry, materials science, and chemical phenomena"
+    },
+    {
+      "id": "medicine-health",
+      "name": "Medicine & Health",
+      "color": "#D64545",
+      "description": "Medical breakthroughs, treatments, and health science"
+    },
+    {
+      "id": "psychology-perception",
+      "name": "Psychology & Perception",
+      "color": "#9C5FC7",
+      "description": "Cognitive biases, perception, and how the mind works"
+    }
+  ],
+  "delivered": [
+    {
+      "id": "octopus-hearts",
+      "categoryId": "life-sciences",
+      "topic": "Animals/Biology",
+      "fact": "Octopuses have three hearts. Two pump blood to the gills, while the third (systemic) heart pumps oxygenated blood to the organs. During jet-propelled swimming, the pressure inside the mantle compresses the vein feeding the systemic heart, causing it to stop momentarily — part of why octopuses prefer crawling over swimming.",
+      "sources": [
+        {
+          "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+          "domain": "www.smithsonianmag.com",
+          "faviconUrl": "https://www.smithsonianmag.com/favicon.ico"
+        },
+        {
+          "url": "https://www.sheddaquarium.org/stories/eight-strange-and-wonderful-facts-about-octopuses",
+          "domain": "www.sheddaquarium.org",
+          "faviconUrl": "https://www.sheddaquarium.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T01:31:00+08:00"
+      ],
+      "count": 4
+    },
+    {
+      "id": "neutron-star-density",
+      "categoryId": "space-physics",
+      "topic": "Space/Astronomy",
+      "fact": "A neutron star is so dense that one teaspoon of its material would weigh about 1 billion tons on Earth. This extreme density comes from a collapsed stellar core where atoms are crushed together until electrons and protons merge into neutrons, verified by NASA's NICER mission observations.",
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/universe/new-nasa-mission-to-study-mysterious-neutron-stars-aid-in-deep-space-navigation/",
+          "domain": "www.nasa.gov",
+          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.jpl.nasa.gov/news/a-cosmic-baby-is-discovered-and-its-brilliant/",
+          "domain": "www.jpl.nasa.gov",
+          "faviconUrl": "https://www.jpl.nasa.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T03:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "mpemba-effect",
+      "categoryId": "space-physics",
+      "topic": "Physics",
+      "fact": "Hot water can sometimes freeze faster than cold water — called the Mpemba effect, rediscovered by Tanzanian student Erasto Mpemba in 1963 while making ice cream. Under specific conditions, convection currents cause warmer water to lose heat faster through evaporation and radiation. Initially met with ridicule from his teachers, the effect was later confirmed by physicist Denis Osborne and remains an active area of peer-reviewed research.",
+      "sources": [
+        {
+          "url": "https://www.science.org/content/article/hot-things-can-freeze-faster-cool-ones-now-paradox-has-gone-quantum",
+          "domain": "www.science.org",
+          "faviconUrl": "https://www.science.org/favicon.ico"
+        },
+        {
+          "url": "https://iopscience.iop.org/article/10.1088/0031-9120/51/2/025011",
+          "domain": "iopscience.iop.org",
+          "faviconUrl": "https://iopscience.iop.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T03:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ocean-bioluminescence",
+      "categoryId": "earth-ocean",
+      "topic": "Ocean/Marine",
+      "fact": "Most light in Earth's oceans doesn't come from the sun — it comes from living creatures. Below 1,000m depth, sunlight vanishes completely, yet a peer-reviewed study found 76% of observed individuals in the water column have bioluminescence capability, with NOAA estimating up to 90% in some pelagic zones. This means our planet's largest habitat is primarily lit by life creating its own light.",
+      "sources": [
+        {
+          "url": "https://oceanexplorer.noaa.gov/education/bioluminescence/",
+          "domain": "oceanexplorer.noaa.gov",
+          "faviconUrl": "https://oceanexplorer.noaa.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5379559/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T04:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "voynich-manuscript",
+      "categoryId": "history-archaeology",
+      "topic": "Linguistics",
+      "fact": "The Voynich Manuscript has defeated every cryptographer for over 600 years, including WWII codebreakers. Carbon-dated by the University of Arizona to 1404-1438, this roughly 240-page book uses an unknown writing system that no one has deciphered. We can analyze the ink and parchment, but whether it contains real language or elaborate nonsense remains one of history's great unsolved mysteries.",
+      "sources": [
+        {
+          "url": "https://www.britannica.com/topic/Voynich-manuscript",
+          "domain": "www.britannica.com",
+          "faviconUrl": "https://www.britannica.com/favicon.ico"
+        },
+        {
+          "url": "https://www.timesofisrael.com/mystery-text-nobodys-deciphered-set-for-print/",
+          "domain": "www.timesofisrael.com",
+          "faviconUrl": "https://www.timesofisrael.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T05:15:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ancient-brewery-abydos",
+      "categoryId": "history-archaeology",
+      "topic": "Archaeology",
+      "fact": "Archaeologists discovered the world's oldest known industrial-scale brewery in Egypt's Abydos, dating to around 3100 BC — but it wasn't for casual drinking. This facility produced roughly 22,000 liters per batch, likely used for royal funerary rituals tied to early pharaohs like King Narmer. The finding, led by NYU and Princeton archaeologists, shows beer was sacred currency before it was casual drink.",
+      "sources": [
+        {
+          "url": "https://www.nyu.edu/about/news-publications/news/2021/february/WorldsOldestIndustrial-ScaleBreweryIdentified.html",
+          "domain": "www.nyu.edu",
+          "faviconUrl": "https://www.nyu.edu/favicon.ico"
+        },
+        {
+          "url": "https://www.princeton.edu/news/2021/02/16/archaeological-team-co-led-princetons-vischak-identifies-worlds-oldest-industrial",
+          "domain": "www.princeton.edu",
+          "faviconUrl": "https://www.princeton.edu/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T06:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "quantum-tunneling-everyday",
+      "categoryId": "space-physics",
+      "topic": "Quantum Mechanics",
+      "fact": "Quantum tunneling means particles can pass through energy barriers they classically shouldn't be able to cross. This isn't theoretical — it's why the sun shines (protons tunnel past their mutual repulsion to fuse) and why flash memory in USB drives and SSDs works (electrons tunnel through an insulating layer into a 'floating gate' to store data). Every time you save a file to flash storage, quantum tunneling is at work.",
+      "sources": [
+        {
+          "url": "https://thequantuminsider.com/2025/10/07/what-is-quantum-tunnelling-how-a-2025-nobel-winning-experiment-brought-quantums-weird-world-to-the-real-world/",
+          "domain": "thequantuminsider.com",
+          "faviconUrl": "https://thequantuminsider.com/favicon.ico"
+        },
+        {
+          "url": "https://modern-physics.org/tunneling/",
+          "domain": "modern-physics.org",
+          "faviconUrl": "https://modern-physics.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T06:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "honey-fungus-oregon",
+      "categoryId": "life-sciences",
+      "topic": "Botany/Plants",
+      "fact": "One of the largest known living organisms by area is a honey fungus (Armillaria ostoyae) in Oregon's Malheur National Forest, covering about 2,385 acres underground and estimated to be up to 8,650 years old. USDA Forest Service researchers confirmed it's a single genetically connected organism through DNA testing. It spreads through rhizomorphs — black shoestring-like structures that hunt for tree roots.",
+      "sources": [
+        {
+          "url": "https://www.usda.gov/about-usda/news/blog/fungus-among-us-author-names-oregons-humongous-fungus-one-grossest-places-earth",
+          "domain": "www.usda.gov",
+          "faviconUrl": "https://www.usda.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/",
+          "domain": "www.oregonencyclopedia.org",
+          "faviconUrl": "https://www.oregonencyclopedia.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T07:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "computer-bug-moth",
+      "categoryId": "technology-computing",
+      "topic": "Technology",
+      "fact": "The first computer \"bug\" was literal. On September 9, 1947, engineers on Harvard's Mark II team found an actual moth trapped in a relay and taped it into the logbook with the note \"First actual case of bug being found.\" Grace Hopper, who worked on the project, told the story for decades, helping popularize the term — though \"bug\" was already used in engineering before this. The logbook page is preserved at the Smithsonian's National Museum of American History.",
+      "sources": [
+        {
+          "url": "https://americanhistory.si.edu/collections/object/nmah_334663",
+          "domain": "americanhistory.si.edu",
+          "faviconUrl": "https://americanhistory.si.edu/favicon.ico"
+        },
+        {
+          "url": "https://www.atlasobscura.com/places/grace-hoppers-bug",
+          "domain": "www.atlasobscura.com",
+          "faviconUrl": "https://www.atlasobscura.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T08:15:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "blue-whale-lowest-note",
+      "categoryId": "life-sciences",
+      "topic": "Music/Sound Science",
+      "fact": "Blue whales produce some of the lowest-frequency calls of any animal — typically 14-25 Hz, below the threshold of human hearing. These powerful, low-frequency calls can travel vast distances underwater using the ocean's deep sound channel, making whale song one of the longest-distance natural communication systems on Earth.",
+      "sources": [
+        {
+          "url": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+          "domain": "www.fisheries.noaa.gov",
+          "faviconUrl": "https://www.fisheries.noaa.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236693/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T09:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "oklo-natural-reactor",
+      "categoryId": "earth-ocean",
+      "topic": "Geology",
+      "fact": "Earth once had a natural nuclear reactor. In 1972, French physicist Francis Perrin discovered uranium ore from Oklo, Gabon depleted in U-235 — the isotope used in power plants. Ancient groundwater acted as a neutron moderator, creating self-sustaining fission reactions roughly 2 billion years ago that ran for hundreds of thousands of years. It remains the only known place where nature built its own nuclear reactor, confirmed by the IAEA and French Atomic Energy Commission.",
+      "sources": [
+        {
+          "url": "https://www.iaea.org/newscenter/news/meet-oklo-the-earths-two-billion-year-old-only-known-natural-nuclear-reactor",
+          "domain": "www.iaea.org",
+          "faviconUrl": "https://www.iaea.org/favicon.ico"
+        },
+        {
+          "url": "https://www.scientificamerican.com/blog/guest-blog/natures-nuclear-reactors-the-2-billion-year-old-natural-fission-reactors-in-gabon-western-africa/",
+          "domain": "www.scientificamerican.com",
+          "faviconUrl": "https://www.scientificamerican.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T09:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "baader-meinhof-frequency-illusion",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology",
+      "fact": "Ever learn something new and suddenly see it everywhere? That's the frequency illusion — a cognitive bias driven by selective attention and confirmation bias. It got its popular nickname, the \"Baader-Meinhof phenomenon,\" from a reader's 1994 newspaper letter, while Stanford linguist Arnold Zwicky later gave it its more formal name. It explains why spotting your new car model everywhere isn't coincidence — your brain just started flagging it as important.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Frequency_illusion",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+        },
+        {
+          "url": "https://science.howstuffworks.com/life/inside-the-mind/human-brain/baader-meinhof-phenomenon.htm",
+          "domain": "science.howstuffworks.com",
+          "faviconUrl": "https://science.howstuffworks.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T10:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "brain-led-power",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Human Body",
+      "fact": "Your brain generates enough electricity to power a small LED light bulb. Roughly 80-100 billion neurons fire electrical signals simultaneously, producing an estimated 20 watts of power — comparable to a dim household bulb. This bioelectricity comes from ion movement across neuron membranes, measured through EEG and studied at institutions like NIH and MIT. Every thought, memory, and sensation involves an electrical event in your skull.",
+      "sources": [
+        {
+          "url": "https://www.nih.gov/",
+          "domain": "www.nih.gov",
+          "faviconUrl": "https://www.nih.gov/favicon.ico"
+        },
+        {
+          "url": "https://web.mit.edu/",
+          "domain": "web.mit.edu",
+          "faviconUrl": "https://web.mit.edu/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T11:15:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "lightning-same-place",
+      "categoryId": "earth-ocean",
+      "topic": "Physics/Weather",
+      "fact": "Lightning strikes the same place repeatedly — the Empire State Building gets hit about 23 times per year, per NOAA lightning detection data. Tall structures don't \"attract\" lightning so much as they're the easiest path for electrical discharge. The myth that lightning never strikes twice likely comes from misunderstanding probability — if something gets struck once, the conditions that caused that strike often still exist.",
+      "sources": [
+        {
+          "url": "https://www.weather.gov/safety/lightning",
+          "domain": "www.weather.gov",
+          "faviconUrl": "https://www.weather.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.ngs.noaa.gov/PUBS_LIB/Lightning/",
+          "domain": "www.ngs.noaa.gov",
+          "faviconUrl": "https://www.ngs.noaa.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T12:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "tardigrade-cryptobiosis",
+      "categoryId": "life-sciences",
+      "topic": "Biology/Animals",
+      "fact": "Tardigrades — also called water bears — are microscopic animals that can survive complete dehydration for years. When they dry out, they enter a \"tun state,\" suspending their metabolism to nearly zero. Scientists have revived tardigrades after long-term dormancy, making them among Earth's most resilient multicellular life forms. This cryptobiosis has been studied at institutions including NASA and the Japanese National Institute for Physiological Sciences.",
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/",
+          "domain": "www.nasa.gov",
+          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.nips.ac.jp/",
+          "domain": "www.nips.ac.jp",
+          "faviconUrl": "https://www.nips.ac.jp/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T12:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "wigner-rotation-relativity",
+      "categoryId": "space-physics",
+      "topic": "Physics/Quantum Mechanics",
+      "fact": "In Einstein's special relativity, accelerating along curved paths near light speed causes space itself to appear to rotate — a phenomenon called Wigner rotation, predicted by physicist Eugene Wigner in 1939. This isn't just abstract math; particle accelerators like CERN must account for it when tracking the spin of fast-moving particles, and the effect has been verified through precision measurements of relativistic particle beams.",
+      "sources": [
+        {
+          "url": "https://home.cern/",
+          "domain": "home.cern",
+          "faviconUrl": "https://home.cern/favicon.ico"
+        },
+        {
+          "url": "https://www.mit.edu/",
+          "domain": "www.mit.edu",
+          "faviconUrl": "https://www.mit.edu/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T13:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "enigma-human-factor",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Cryptography",
+      "fact": "The Enigma machine had about 159 million million million possible settings — yet Alan Turing's team at Bletchley Park cracked it anyway. Their edge wasn't brute force alone; they exploited predictable habits like operators reusing message keys and stock phrases. It's a reminder that even formidable encryption can fail when humans are the weak link, documented through Bletchley Park's own archives.",
+      "sources": [
+        {
+          "url": "https://www.bletchleypark.org.uk/",
+          "domain": "www.bletchleypark.org.uk",
+          "faviconUrl": "https://www.bletchleypark.org.uk/favicon.ico"
+        },
+        {
+          "url": "https://www.scienceabc.com/innovation/the-imitation-game-how-did-the-enigma-machine-work",
+          "domain": "www.scienceabc.com",
+          "faviconUrl": "https://www.scienceabc.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T15:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "tardigrade-space-vacuum",
+      "categoryId": "life-sciences",
+      "topic": "Biology/Animals",
+      "fact": "In 2007, ESA's FOTON-M3 mission exposed tardigrades to the vacuum of space for 12 days — the majority survived and some later reproduced normally. This made them among the first known animals to survive direct exposure to outer space, verified through peer-reviewed research and confirmed by ESA's official mission reports.",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19663764/",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
+          "domain": "www.esa.int",
+          "faviconUrl": "https://www.esa.int/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T15:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "onion-tear-gas",
+      "categoryId": "materials-chemistry",
+      "topic": "Food/Chemistry",
+      "fact": "When you cut an onion, an enzyme called lachrymatory-factor synthase converts broken-cell compounds into syn-propanethial-S-oxide — a volatile gas that triggers your tear glands. This defense mechanism evolved to deter animals from eating onions. Scientists only identified this specific enzyme in 2002; before that, ordinary alliinase was blamed. Verified through crystal structure studies and confirmed by the Library of Congress.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693239/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+          "domain": "www.loc.gov",
+          "faviconUrl": "https://www.loc.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T16:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "red-sprites-tles",
+      "categoryId": "earth-ocean",
+      "topic": "Extreme Weather",
+      "fact": "Red sprites are electrical discharges that flash 50-90km above thunderstorms — far higher than normal lightning. First captured on camera in 1989 by University of Minnesota researchers testing a low-light TV camera, these crimson flashes last only milliseconds and appear as jellyfish-shaped plasma in Earth's mesosphere. NASA's Spritacular project now crowdsources sprite photos to study these elusive Transient Luminous Events.",
+      "sources": [
+        {
+          "url": "https://www.nasa.gov/general/spritacular-nasas-new-citizen-science-project-to-capture-elusive-upper-atmospheric-electrical-phenomena-on-camera/",
+          "domain": "www.nasa.gov",
+          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Sprite_(lightning)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T17:15:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "optical-illusion-filling",
+      "categoryId": "psychology-perception",
+      "topic": "Optical Illusions",
+      "fact": "Your brain actively fills in your blind spot — the place where your optic nerve exits the retina has no photoreceptors, yet you never notice a hole in your vision. Neuroscientists have found neurons in the visual cortex that complete boundary representations and fill in surfaces across the blind spot using predictive coding. Your brain constructs reality from incomplete data, verified through peer-reviewed studies including research published in Nature Reviews Neuroscience.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/35104092",
+          "domain": "www.nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4211395/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T18:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "four-color-theorem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics",
+      "fact": "The Four Color Theorem states that any map needs only four colors so no adjacent regions share the same color. In 1976, Kenneth Appel and Wolfgang Haken proved it using a computer to check thousands of configurations — the first major theorem proved with significant computational assistance. Initially controversial because humans couldn't manually verify the cases, the proof was later independently confirmed, including a fully formal Coq proof by Georges Gonthier in 2005.",
+      "sources": [
+        {
+          "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/",
+          "domain": "mathshistory.st-andrews.ac.uk",
+          "faviconUrl": "https://mathshistory.st-andrews.ac.uk/favicon.ico"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Four_color_theorem",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T19:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "bird-magnetic-vision",
+      "categoryId": "life-sciences",
+      "topic": "Birds/Ornithology",
+      "fact": "Migrating birds appear to sense Earth's magnetic field through specialized receptors linked to their eyes. Research summarized by Scientific American points to quantum effects where light-sensitive molecules respond to magnetic fields. UCLA research found solar activity can disrupt this 'magnetic map,' increasing bird vagrancy — when geomagnetic disturbances occur, it's like navigating with a distorted compass, based on decades of lab studies and ecological tracking data.",
+      "sources": [
+        {
+          "url": "https://www.scientificamerican.com/article/how-migrating-birds-use-quantum-effects-to-navigate/",
+          "domain": "www.scientificamerican.com",
+          "faviconUrl": "https://www.scientificamerican.com/favicon.ico"
+        },
+        {
+          "url": "https://newsroom.ucla.edu/releases/birds-vagrancy-geomagnetic-field",
+          "domain": "newsroom.ucla.edu",
+          "faviconUrl": "https://newsroom.ucla.edu/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T20:15:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "placebo-brain-chemistry",
+      "categoryId": "medicine-health",
+      "topic": "Medicine/Medical History",
+      "fact": "The placebo effect triggers real biochemical changes in your brain — not just imagination. When you expect relief, your brain can release endorphins and dopamine, chemicals also produced by actual painkillers. Brain imaging shows placebos activating brain regions similar to real drugs, and researchers have measured increased endorphin levels in placebo responders. This means expectation alone can trigger genuine physiological responses.",
+      "sources": [
+        {
+          "url": "https://www.health.harvard.edu/newsletter_article/the-power-of-the-placebo-effect",
+          "domain": "www.health.harvard.edu",
+          "faviconUrl": "https://www.health.harvard.edu/favicon.ico"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15990450/",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T21:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pantheon-concrete-engineering",
+      "categoryId": "history-archaeology",
+      "topic": "Architecture/Engineering",
+      "fact": "Rome's Pantheon has the world's largest unreinforced concrete dome at 43.3m in diameter — still standing after about 1,900 years. Roman engineers used a graduated concrete mix: heavier materials at the base for strength, progressively lighter volcanic pumice toward the top. The dome thins dramatically from base to oculus, while coffers in its surface help reduce weight. Modern research continues to study Roman concrete's durability properties.",
+      "sources": [
+        {
+          "url": "https://www.openaccessgovernment.org/secret-ultradurable-ancient-roman-concrete-pantheon-history/151095/",
+          "domain": "www.openaccessgovernment.org",
+          "faviconUrl": "https://www.openaccessgovernment.org/favicon.ico"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T21:45:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "sleep-memory-consolidation",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Sleep",
+      "fact": "During NREM sleep, your brain replays and strengthens memories through coordinated slow oscillations, spindles, and sharp-wave ripples that transfer information from the hippocampus to the cortex. Sleep research has linked memory performance to sleep cycle count, supporting the idea that this systems consolidation process transforms fragile short-term memories into stable long-term knowledge while you sleep.",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12576410/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940185/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-23T22:30:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ny-animal-consciousness-declaration",
+      "categoryId": "life-sciences",
+      "topic": "Animal Consciousness",
+      "fact": "Over 500 scientists signed the 2024 New York Declaration on Animal Consciousness, affirming there is strong scientific support for conscious experience in all vertebrates and many invertebrates. This consensus statement drew on decades of behavioral and neuroscientific research, and explicitly includes mammals, birds, reptiles, amphibians, fish, cephalopods, crustaceans, and insects as species warranting moral consideration.",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39227505/",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+        },
+        {
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1456403/full",
+          "domain": "www.frontiersin.org",
+          "faviconUrl": "https://www.frontiersin.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T05:18:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "graphene-aerogel-lightest",
+      "categoryId": "materials-chemistry",
+      "topic": "Chemistry/Materials Science",
+      "fact": "Graphene aerogel is among the lightest solid materials ever created, at just 0.16 mg/cm³ — lighter than air and about half the density of helium. Created in 2013 by Zhejiang University researchers led by Gao Chao, this ultralight material can rest on a flower petal without crushing it. Despite its near-zero density, it can absorb hundreds of times its own weight in solvents, verified through peer-reviewed research published in Nature's Scientific Reports.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/srep05025",
+          "domain": "www.nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico"
+        },
+        {
+          "url": "https://www.azom.com/article.aspx?ArticleID=24886",
+          "domain": "www.azom.com",
+          "faviconUrl": "https://www.azom.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T06:19:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "adult-neuroplasticity-training",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Brain Training",
+      "fact": "Your adult brain remains capable of rewiring itself through neuroplasticity — forming new neural connections throughout life. Harvard Medical School research indicates that challenging mental activities, physical exercise, and quality sleep support cognitive fitness by promoting structural and functional brain changes. A 2025 review of 25 interventions found that exercise type, intensity, and duration all influence neuroplastic responses across brain networks.",
+      "sources": [
+        {
+          "url": "https://www.health.harvard.edu/mind-and-mood/tips-to-leverage-neuroplasticity-to-maintain-cognitive-fitness-as-you-age",
+          "domain": "www.health.harvard.edu",
+          "faviconUrl": "https://www.health.harvard.edu/favicon.ico"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390317/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T07:21:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "supercooled-water-limit",
+      "categoryId": "materials-chemistry",
+      "topic": "Chemistry/Physics",
+      "fact": "Water doesn't have to freeze at 0°C — under the right conditions it can remain liquid down to roughly -48°C before crystallization becomes essentially unavoidable. University of Utah scientists used molecular dynamics simulations to identify this theoretical limit. More recent research has explored supercooled water existing in two distinct liquid states of different densities, helping explain why clouds can contain liquid droplets far below freezing temperature.",
+      "sources": [
+        {
+          "url": "https://www.sciencedaily.com/releases/2011/11/111123133123.htm",
+          "domain": "www.sciencedaily.com",
+          "faviconUrl": "https://www.sciencedaily.com/favicon.ico"
+        },
+        {
+          "url": "https://www.ucdavis.edu/blog/chemists-provide-new-evidence-two-supercooled-liquid-water-states",
+          "domain": "www.ucdavis.edu",
+          "faviconUrl": "https://www.ucdavis.edu/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T08:51:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "astatine-rarest-element",
+      "categoryId": "materials-chemistry",
+      "topic": "Chemistry/Elements",
+      "fact": "Astatine is the rarest naturally occurring element in Earth's crust — only a tiny amount is estimated to exist at any given time. This radioactive halogen (element 85) decays so quickly that all its isotopes have short half-lives, making it extremely difficult to study. Researchers have used facilities like CERN to produce astatine ions and study this elusive element's atomic structure in more detail.",
+      "sources": [
+        {
+          "url": "https://www.gu.se/en/news/new-knowledge-about-the-worlds-rarest-element",
+          "domain": "www.gu.se",
+          "faviconUrl": "https://www.gu.se/favicon.ico"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Astatine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T09:36:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "universal-cancer-vaccine-mrna",
+      "categoryId": "medicine-health",
+      "topic": "Vaccines/Immunology",
+      "fact": "University of Florida researchers developed an experimental universal mRNA cancer vaccine approach that doesn't target a specific tumor type — instead it aims to trick the immune system into treating cancer like a viral infection. Published in Nature Biomedical Engineering, the approach stimulates PD-L1 protein expression inside tumors, making them more vulnerable to immunotherapy. In mouse studies, this combination triggered anti-tumor responses across multiple cancer types.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s41551-025-01380-1",
+          "domain": "www.nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico"
+        },
+        {
+          "url": "https://ufhealth.org/news/2025/surprising-finding-could-pave-way-for-universal-cancer-vaccine",
+          "domain": "ufhealth.org",
+          "faviconUrl": "https://ufhealth.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T11:06:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "first-tid-solid-tumor",
+      "categoryId": "medicine-health",
+      "topic": "Cancer/Medical Science",
+      "fact": "On February 16, 2024, the FDA approved lifileucel (Amtagvi) — the first cellular therapy ever approved for a solid tumor. This one-time T-cell treatment uses a patient's own tumor-infiltrating lymphocytes (TILs) to fight advanced melanoma after other therapies fail. Unlike CAR-T therapy, which works for blood cancers, this approach extracts immune cells directly from the tumor, expands them in a lab, and reinfuses them to attack the cancer.",
+      "sources": [
+        {
+          "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2024/fda-amtagvi-til-therapy-melanoma",
+          "domain": "www.cancer.gov",
+          "faviconUrl": "https://www.cancer.gov/favicon.ico"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11163210/",
+          "domain": "pmc.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T01:01:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "blood-test-cancer-early",
+      "categoryId": "medicine-health",
+      "topic": "Cancer/Medical Science",
+      "fact": "Several experimental blood tests aim to detect cancers years before symptoms appear. Mass General Brigham's HPV-DeepSeek test aims to identify HPV-linked head and neck cancers years early by finding viral DNA in blood. Oxford researchers have developed a machine-learning blood test approach to detect multiple early-stage cancer types. NIH researchers have also identified additional blood biomarkers that may help catch early-stage pancreatic cancer, one of the deadliest forms, with promising accuracy in initial studies.",
+      "sources": [
+        {
+          "url": "https://www.ox.ac.uk/news/2025-01-13-oxford-researchers-develop-blood-test-enable-early-detection-multiple-cancers",
+          "domain": "www.ox.ac.uk",
+          "faviconUrl": "https://www.ox.ac.uk/favicon.ico"
+        },
+        {
+          "url": "https://www.nih.gov/news-events/news-releases/researchers-identify-new-blood-markers-may-detect-early-pancreatic-cancer",
+          "domain": "www.nih.gov",
+          "faviconUrl": "https://www.nih.gov/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T04:17:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "perovskite-solar-breakthrough",
+      "categoryId": "materials-chemistry",
+      "topic": "Renewable Energy/Solar Technology",
+      "fact": "Perovskite solar cells are an active area of research aiming to surpass silicon's traditional efficiency limits. Chinese manufacturer LONGi has reported high efficiency results with perovskite-silicon tandem cells, while University of Surrey researchers have worked on extending cell lifespan using nanoparticle treatments to reduce material degradation. Commercialization efforts are underway, with several companies announcing plans for larger-scale production.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s44359-025-00128-z",
+          "domain": "www.nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico"
+        },
+        {
+          "url": "https://www.sciencedaily.com/releases/2025/02/250227125758.htm",
+          "domain": "www.sciencedaily.com",
+          "faviconUrl": "https://www.sciencedaily.com/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T08:06:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "bacteriophage-ai-designed",
+      "categoryId": "life-sciences",
+      "topic": "Microbiology/Virology",
+      "fact": "In 2025, Stanford scientists used an AI model called Evo, trained on millions of bacteriophage genomes, to design new synthetic viruses. Of the generated designs, a number successfully infected and killed E. coli bacteria in lab tests. These AI-generated phages had novel gene arrangements not seen in nature, marking an early step toward custom-engineered treatments for antibiotic-resistant infections.",
+      "sources": [
+        {
+          "url": "https://www.technologyreview.com/2025/09/17/1123801/ai-virus-bacteriophage-life/",
+          "domain": "www.technologyreview.com",
+          "faviconUrl": "https://www.technologyreview.com/favicon.ico"
+        },
+        {
+          "url": "https://www.sciencenews.org/article/ai-genome-bacteria-phage",
+          "domain": "www.sciencenews.org",
+          "faviconUrl": "https://www.sciencenews.org/favicon.ico"
+        }
+      ],
+      "deliveredAt": [
+        "2026-03-24T10:21:00+08:00"
+      ],
+      "count": 1
+    }
+  ],
+  "removed": [
+    {
+      "id": "banana-dna",
+      "reason": "Fact-checked as misleading by Snopes. The commonly cited '50% shared DNA' figure conflates gene homology (genes with similar function) with actual DNA sequence similarity, which is far lower. No reliable scientific framing supports the claim as originally written.",
+      "verifiedBy": "https://www.snopes.com/fact-check/banana-human-genetics/"
+    }
+  ],
+  "notYetIndependentlyVerified": [
+    "self-healing-microcapsules",
+    "jetlag-drug-mic628",
+    "volcano-jerk-warning",
+    "antarctica-subglacial-lakes",
+    "dna-facial-reconstruction",
+    "global-seaweed-regime-shift"
+  ]
+}

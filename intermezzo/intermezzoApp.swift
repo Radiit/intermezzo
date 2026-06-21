@@ -18,7 +18,7 @@ struct intermezzoApp: App {
 
 #Preview {
     RootTabView()
-        .preferredColorScheme(.dark)
+//        .preferredColorScheme(.dark)
 }
 
 struct RootTabView: View {
@@ -41,7 +41,7 @@ struct RootTabView: View {
 struct SavedView: View {
     var body: some View {
         ZStack {
-            DSColors.Background.primary
+            Color(.systemGroupedBackground)
                 .ignoresSafeArea()
             Text("Your Saved Items")
                 .foregroundStyle(DSColors.Text.primary)

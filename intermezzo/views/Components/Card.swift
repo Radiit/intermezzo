@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct Card: View {
+    let fact: Fact
+
     var body: some View {
         HStack(spacing: 0) {
             // Left Accent Line
             Capsule()
-                .fill(DSColors.Accent.primary)
+                .fill(fact.color)
                 .frame(width: 4)
                 .padding(.vertical, 0)
                 .padding(.leading, 0)
@@ -21,16 +23,16 @@ struct Card: View {
                 // Header
                 HStack(spacing: 6) {
                     Circle()
-                        .fill(DSColors.Accent.primary)
+                        .fill(fact.color)
                         .frame(width: 6, height: 6)
                     
-                    Text("OCTOPUS SLEEP")
+                    Text(fact.displayTitle)
                         .font(.caption2.bold())
                         .foregroundStyle(DSColors.Text.secondary)
                 }
                 
                 // Content
-                Text("Octopuses have two distinct sleep states including an REM-like phase — skin changes colour, eyes move, arms twitch. Each dreaming phase lasts just 60–90 seconds")
+                Text(fact.fact)
                     .font(.callout.bold())
                     .foregroundColor(DSColors.Text.primary)
                     .lineLimit(3)
@@ -39,7 +41,8 @@ struct Card: View {
                 // Footer
                 HStack {
                     // Sources Label
-                    Label("2 sources", systemImage: "clock")
+                    let sourcesCount = fact.sources?.count ?? 0
+                    Label("\(sourcesCount) sources", systemImage: "books.vertical")
                         .font(.caption2.bold())
                         .foregroundColor(DSColors.Text.secondary)
                         .padding(.horizontal, 10)
@@ -84,7 +87,7 @@ struct Card: View {
 }
 
 #Preview {
-    Card()
+    Card(fact: FactLoader.shared.facts.first ?? .mock)
         .preferredColorScheme(.dark)
         .padding()
 }

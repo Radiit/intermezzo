@@ -7,35 +7,51 @@
 
 import SwiftUI
 
-struct GenreComponent: View {
-    private let genres = ["All", "Biology", "Physics", "History", "Space", "Art", "Math", "Philosophy"]
+struct CategoryItem: Identifiable {
+    let id: String
+    let name: String
+    let color: Color
+}
 
-    @State private var selectedGenre = "All"
+struct GenreComponent: View {
+    @Binding var selectedGenre: String
+    
+    private var categoriesList: [CategoryItem] {
+        var list = [CategoryItem(id: "All", name: "All", color: DSColors.Accent.primary)]
+        let facts = FactLoader.shared.facts
+        for cat in FactLoader.shared.categories {
+            let count = facts.filter { $0.categoryId == cat.id }.count
+            if count >= 3 {
+                list.append(CategoryItem(id: cat.id, name: cat.name, color: Color(hex: cat.color)))
+            }
+        }
+        return list
+    }
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(genres, id: \.self) { genre in
+                ForEach(categoriesList) { item in
                     Button {
-                        selectedGenre = genre
+                        selectedGenre = item.id
                     } label: {
-                        Text(genre)
+                        Text(item.name)
                             .font(.caption2.bold())
                             .foregroundColor(
-                                selectedGenre == genre
+                                selectedGenre == item.id
                                 ? DSColors.Text.onAccent
                                 : DSColors.Text.primary
                             )
                             .padding(.horizontal, 12)
                             .frame(height: 28)
                             .background(
-                                selectedGenre == genre
-                                ? DSColors.Accent.primary
+                                selectedGenre == item.id
+                                ? item.color
                                 : DSColors.Surface.secondary
                             )
                             .clipShape(Capsule())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(ScaleButtonStyle())
                 }
             }
             .padding(.horizontal, 18) // Match parent horizontal padding for "overflow" effect
@@ -43,7 +59,16 @@ struct GenreComponent: View {
     }
 }
 
+struct ScaleButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.94 : 1.0)
+            .opacity(configuration.isPressed ? 0.8 : 1.0)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
 #Preview {
-    GenreComponent()
+    GenreComponent(selectedGenre: .constant("All"))
         .preferredColorScheme(.dark)
 }

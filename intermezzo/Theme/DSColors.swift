@@ -89,14 +89,6 @@ private func adaptive(light lightHex: String, dark darkHex: String) -> Color {
     )
 }
 
-// MARK: - Color(hex:) initialiser
-
-extension Color {
-    init(hex: String) {
-        self.init(UIColor(hex: hex))
-    }
-}
-
 // MARK: - UIColor(hex:) initialiser
 
 extension UIColor {
