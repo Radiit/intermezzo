@@ -1,0 +1,30 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D5BD0"/>
+      <stop offset="55%" stop-color="#5B3FC4"/>
+      <stop offset="100%" stop-color="#3F2C9E"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="30%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#9B8AF0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#9B8AF0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgA)"/>
+  <rect width="1024" height="1024" fill="url(#glowA)"/>
+  <g transform="translate(512,520)">
+    <ellipse cx="0" cy="195" rx="70" ry="85" fill="#FFFFFF"/>
+    <rect x="-330" y="-130" width="240" height="240" rx="62" fill="none" stroke="#FFFFFF" stroke-width="40"/>
+    <rect x="90" y="-130" width="240" height="240" rx="62" fill="none" stroke="#FFFFFF" stroke-width="40"/>
+    <rect x="-90" y="-30" width="180" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="-410" y="-30" width="90" height="34" rx="17" fill="#FFFFFF" transform="rotate(-10 -410 -13)"/>
+    <rect x="320" y="-30" width="90" height="34" rx="17" fill="#FFFFFF" transform="rotate(10 410 -13)"/>
+    <circle cx="-210" cy="-10" r="58" fill="#FFFFFF"/>
+    <circle cx="-210" cy="-10" r="26" fill="#3F2C9E"/>
+    <circle cx="210" cy="-10" r="58" fill="#FFFFFF"/>
+    <circle cx="210" cy="-10" r="26" fill="#3F2C9E"/>
+    <g transform="translate(35,-285) scale(0.5)">
+      <path d="M0,-90 C 13,-33 19,-21 90,0 C 19,21 13,33 0,90 C -13,33 -19,21 -90,0 C -19,-21 -13,-33 0,-90 Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

@@ -162,6 +162,10 @@ struct HomeView: View {
                 }
                 .padding(.vertical, 20)
             }
+            .refreshable {
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                rotation.advanceRotation(by: 3)
+            }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: selectedGenre)
         .animation(.easeInOut(duration: 0.6), value: rotation.effectiveOffset)

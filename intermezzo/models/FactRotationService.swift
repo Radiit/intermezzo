@@ -39,6 +39,13 @@ public final class FactRotationService {
         recalculateDailyOffset()
     }
 
+    public func advanceRotation(by steps: Int = 3) {
+        let factCount = FactLoader.shared.facts.count
+        guard factCount > 0 else { return }
+        sessionOffset += steps
+        effectiveOffset = (dailyOffset + sessionOffset) % factCount
+    }
+
     private func recalculateDailyOffset() {
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         let factCount = FactLoader.shared.facts.count
