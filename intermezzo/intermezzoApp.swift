@@ -9,15 +9,20 @@ import SwiftUI
 
 @main
 struct intermezzoApp: App {
+    @State private var bookmarkManager = BookmarkManager.shared
+    
     var body: some Scene {
         WindowGroup {
             RootTabView()
+                .environment(bookmarkManager)
         }
     }
 }
 
+
 #Preview {
     RootTabView()
+        .environment(BookmarkManager.shared)
 //        .preferredColorScheme(.dark)
 }
 
@@ -37,14 +42,4 @@ struct RootTabView: View {
     }
 }
 
-// Simple placeholder for SavedView
-struct SavedView: View {
-    var body: some View {
-        ZStack {
-            Color(.systemGroupedBackground)
-                .ignoresSafeArea()
-            Text("Your Saved Items")
-                .foregroundStyle(DSColors.Text.primary)
-        }
-    }
-}
+

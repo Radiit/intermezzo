@@ -141,5 +141,6 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        .environment(BookmarkManager.shared)
         .preferredColorScheme(.dark)
 }
