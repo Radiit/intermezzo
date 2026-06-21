@@ -333,8 +333,8 @@ struct intermezzoWidget: Widget {
             deliveredAt: [],
             count: 2,
             sources: [
-                FactSource(url: "https://example.com", domain: "example.com", faviconUrl: nil),
-                FactSource(url: "https://example.org", domain: "example.org", faviconUrl: nil)
+                FactSource(url: "https://example.com", domain: "example.com", faviconUrl: nil, publicationName: nil, publicationYear: nil),
+                FactSource(url: "https://example.org", domain: "example.org", faviconUrl: nil, publicationName: nil, publicationYear: nil)
             ]
         )
     )

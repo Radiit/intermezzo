@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -79,12 +79,16 @@
         {
           "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
           "domain": "www.smithsonianmag.com",
-          "faviconUrl": "https://www.smithsonianmag.com/favicon.ico"
+          "faviconUrl": "https://www.smithsonianmag.com/favicon.ico",
+          "publicationName": "Smithsonian Magazine",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.sheddaquarium.org/stories/eight-strange-and-wonderful-facts-about-octopuses",
           "domain": "www.sheddaquarium.org",
-          "faviconUrl": "https://www.sheddaquarium.org/favicon.ico"
+          "faviconUrl": "https://www.sheddaquarium.org/favicon.ico",
+          "publicationName": "Shedd Aquarium",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -101,12 +105,16 @@
         {
           "url": "https://www.nasa.gov/universe/new-nasa-mission-to-study-mysterious-neutron-stars-aid-in-deep-space-navigation/",
           "domain": "www.nasa.gov",
-          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+          "faviconUrl": "https://www.nasa.gov/favicon.ico",
+          "publicationName": "NASA",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.jpl.nasa.gov/news/a-cosmic-baby-is-discovered-and-its-brilliant/",
           "domain": "www.jpl.nasa.gov",
-          "faviconUrl": "https://www.jpl.nasa.gov/favicon.ico"
+          "faviconUrl": "https://www.jpl.nasa.gov/favicon.ico",
+          "publicationName": "NASA Jet Propulsion Laboratory",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -123,12 +131,16 @@
         {
           "url": "https://www.science.org/content/article/hot-things-can-freeze-faster-cool-ones-now-paradox-has-gone-quantum",
           "domain": "www.science.org",
-          "faviconUrl": "https://www.science.org/favicon.ico"
+          "faviconUrl": "https://www.science.org/favicon.ico",
+          "publicationName": "Science (AAAS)",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://iopscience.iop.org/article/10.1088/0031-9120/51/2/025011",
           "domain": "iopscience.iop.org",
-          "faviconUrl": "https://iopscience.iop.org/favicon.ico"
+          "faviconUrl": "https://iopscience.iop.org/favicon.ico",
+          "publicationName": "Physics Education",
+          "publicationYear": "2016"
         }
       ],
       "deliveredAt": [
@@ -145,12 +157,16 @@
         {
           "url": "https://oceanexplorer.noaa.gov/education/bioluminescence/",
           "domain": "oceanexplorer.noaa.gov",
-          "faviconUrl": "https://oceanexplorer.noaa.gov/favicon.ico"
+          "faviconUrl": "https://oceanexplorer.noaa.gov/favicon.ico",
+          "publicationName": "NOAA Ocean Exploration",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5379559/",
           "domain": "www.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Journal of Experimental Biology",
+          "publicationYear": "1998"
         }
       ],
       "deliveredAt": [
@@ -167,12 +183,16 @@
         {
           "url": "https://www.britannica.com/topic/Voynich-manuscript",
           "domain": "www.britannica.com",
-          "faviconUrl": "https://www.britannica.com/favicon.ico"
+          "faviconUrl": "https://www.britannica.com/favicon.ico",
+          "publicationName": "Encyclopaedia Britannica",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.timesofisrael.com/mystery-text-nobodys-deciphered-set-for-print/",
           "domain": "www.timesofisrael.com",
-          "faviconUrl": "https://www.timesofisrael.com/favicon.ico"
+          "faviconUrl": "https://www.timesofisrael.com/favicon.ico",
+          "publicationName": "The Times of Israel",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -189,12 +209,16 @@
         {
           "url": "https://www.nyu.edu/about/news-publications/news/2021/february/WorldsOldestIndustrial-ScaleBreweryIdentified.html",
           "domain": "www.nyu.edu",
-          "faviconUrl": "https://www.nyu.edu/favicon.ico"
+          "faviconUrl": "https://www.nyu.edu/favicon.ico",
+          "publicationName": "New York University",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.princeton.edu/news/2021/02/16/archaeological-team-co-led-princetons-vischak-identifies-worlds-oldest-industrial",
           "domain": "www.princeton.edu",
-          "faviconUrl": "https://www.princeton.edu/favicon.ico"
+          "faviconUrl": "https://www.princeton.edu/favicon.ico",
+          "publicationName": "Princeton University",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -211,12 +235,16 @@
         {
           "url": "https://thequantuminsider.com/2025/10/07/what-is-quantum-tunnelling-how-a-2025-nobel-winning-experiment-brought-quantums-weird-world-to-the-real-world/",
           "domain": "thequantuminsider.com",
-          "faviconUrl": "https://thequantuminsider.com/favicon.ico"
+          "faviconUrl": "https://thequantuminsider.com/favicon.ico",
+          "publicationName": "The Quantum Insider",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://modern-physics.org/tunneling/",
           "domain": "modern-physics.org",
-          "faviconUrl": "https://modern-physics.org/favicon.ico"
+          "faviconUrl": "https://modern-physics.org/favicon.ico",
+          "publicationName": "Modern Physics (Educational Resource)",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -233,12 +261,16 @@
         {
           "url": "https://www.usda.gov/about-usda/news/blog/fungus-among-us-author-names-oregons-humongous-fungus-one-grossest-places-earth",
           "domain": "www.usda.gov",
-          "faviconUrl": "https://www.usda.gov/favicon.ico"
+          "faviconUrl": "https://www.usda.gov/favicon.ico",
+          "publicationName": "USDA Forest Service",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.oregonencyclopedia.org/articles/humongous-fungus-armillaria-ostoyae/",
           "domain": "www.oregonencyclopedia.org",
-          "faviconUrl": "https://www.oregonencyclopedia.org/favicon.ico"
+          "faviconUrl": "https://www.oregonencyclopedia.org/favicon.ico",
+          "publicationName": "The Oregon Encyclopedia",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -255,12 +287,16 @@
         {
           "url": "https://americanhistory.si.edu/collections/object/nmah_334663",
           "domain": "americanhistory.si.edu",
-          "faviconUrl": "https://americanhistory.si.edu/favicon.ico"
+          "faviconUrl": "https://americanhistory.si.edu/favicon.ico",
+          "publicationName": "Smithsonian National Museum of American History",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.atlasobscura.com/places/grace-hoppers-bug",
           "domain": "www.atlasobscura.com",
-          "faviconUrl": "https://www.atlasobscura.com/favicon.ico"
+          "faviconUrl": "https://www.atlasobscura.com/favicon.ico",
+          "publicationName": "Atlas Obscura",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -277,12 +313,16 @@
         {
           "url": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
           "domain": "www.fisheries.noaa.gov",
-          "faviconUrl": "https://www.fisheries.noaa.gov/favicon.ico"
+          "faviconUrl": "https://www.fisheries.noaa.gov/favicon.ico",
+          "publicationName": "NOAA Fisheries",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK236693/",
           "domain": "www.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Academies Press (Low-Frequency Sound and Marine Mammals)",
+          "publicationYear": "1994"
         }
       ],
       "deliveredAt": [
@@ -299,12 +339,16 @@
         {
           "url": "https://www.iaea.org/newscenter/news/meet-oklo-the-earths-two-billion-year-old-only-known-natural-nuclear-reactor",
           "domain": "www.iaea.org",
-          "faviconUrl": "https://www.iaea.org/favicon.ico"
+          "faviconUrl": "https://www.iaea.org/favicon.ico",
+          "publicationName": "International Atomic Energy Agency",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.scientificamerican.com/blog/guest-blog/natures-nuclear-reactors-the-2-billion-year-old-natural-fission-reactors-in-gabon-western-africa/",
           "domain": "www.scientificamerican.com",
-          "faviconUrl": "https://www.scientificamerican.com/favicon.ico"
+          "faviconUrl": "https://www.scientificamerican.com/favicon.ico",
+          "publicationName": "Scientific American",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -321,12 +365,16 @@
         {
           "url": "https://en.wikipedia.org/wiki/Frequency_illusion",
           "domain": "en.wikipedia.org",
-          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://science.howstuffworks.com/life/inside-the-mind/human-brain/baader-meinhof-phenomenon.htm",
           "domain": "science.howstuffworks.com",
-          "faviconUrl": "https://science.howstuffworks.com/favicon.ico"
+          "faviconUrl": "https://science.howstuffworks.com/favicon.ico",
+          "publicationName": "HowStuffWorks",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -343,12 +391,16 @@
         {
           "url": "https://www.nih.gov/",
           "domain": "www.nih.gov",
-          "faviconUrl": "https://www.nih.gov/favicon.ico"
+          "faviconUrl": "https://www.nih.gov/favicon.ico",
+          "publicationName": "National Institutes of Health",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://web.mit.edu/",
           "domain": "web.mit.edu",
-          "faviconUrl": "https://web.mit.edu/favicon.ico"
+          "faviconUrl": "https://web.mit.edu/favicon.ico",
+          "publicationName": "MIT",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -365,12 +417,16 @@
         {
           "url": "https://www.weather.gov/safety/lightning",
           "domain": "www.weather.gov",
-          "faviconUrl": "https://www.weather.gov/favicon.ico"
+          "faviconUrl": "https://www.weather.gov/favicon.ico",
+          "publicationName": "National Weather Service",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.ngs.noaa.gov/PUBS_LIB/Lightning/",
           "domain": "www.ngs.noaa.gov",
-          "faviconUrl": "https://www.ngs.noaa.gov/favicon.ico"
+          "faviconUrl": "https://www.ngs.noaa.gov/favicon.ico",
+          "publicationName": "NOAA National Geodetic Survey",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -387,12 +443,16 @@
         {
           "url": "https://www.nasa.gov/",
           "domain": "www.nasa.gov",
-          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+          "faviconUrl": "https://www.nasa.gov/favicon.ico",
+          "publicationName": "NASA",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.nips.ac.jp/",
           "domain": "www.nips.ac.jp",
-          "faviconUrl": "https://www.nips.ac.jp/favicon.ico"
+          "faviconUrl": "https://www.nips.ac.jp/favicon.ico",
+          "publicationName": "National Institute for Physiological Sciences",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -409,12 +469,16 @@
         {
           "url": "https://home.cern/",
           "domain": "home.cern",
-          "faviconUrl": "https://home.cern/favicon.ico"
+          "faviconUrl": "https://home.cern/favicon.ico",
+          "publicationName": "CERN",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.mit.edu/",
           "domain": "www.mit.edu",
-          "faviconUrl": "https://www.mit.edu/favicon.ico"
+          "faviconUrl": "https://www.mit.edu/favicon.ico",
+          "publicationName": "MIT",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -431,12 +495,16 @@
         {
           "url": "https://www.bletchleypark.org.uk/",
           "domain": "www.bletchleypark.org.uk",
-          "faviconUrl": "https://www.bletchleypark.org.uk/favicon.ico"
+          "faviconUrl": "https://www.bletchleypark.org.uk/favicon.ico",
+          "publicationName": "Bletchley Park Trust",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.scienceabc.com/innovation/the-imitation-game-how-did-the-enigma-machine-work",
           "domain": "www.scienceabc.com",
-          "faviconUrl": "https://www.scienceabc.com/favicon.ico"
+          "faviconUrl": "https://www.scienceabc.com/favicon.ico",
+          "publicationName": "Science ABC",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -453,12 +521,16 @@
         {
           "url": "https://pubmed.ncbi.nlm.nih.gov/19663764/",
           "domain": "pubmed.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Astrobiology",
+          "publicationYear": "2009"
         },
         {
           "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
           "domain": "www.esa.int",
-          "faviconUrl": "https://www.esa.int/favicon.ico"
+          "faviconUrl": "https://www.esa.int/favicon.ico",
+          "publicationName": "European Space Agency",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -475,12 +547,16 @@
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693239/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "ACS Chemical Biology",
+          "publicationYear": "2017"
         },
         {
           "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
           "domain": "www.loc.gov",
-          "faviconUrl": "https://www.loc.gov/favicon.ico"
+          "faviconUrl": "https://www.loc.gov/favicon.ico",
+          "publicationName": "Library of Congress",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -497,12 +573,16 @@
         {
           "url": "https://www.nasa.gov/general/spritacular-nasas-new-citizen-science-project-to-capture-elusive-upper-atmospheric-electrical-phenomena-on-camera/",
           "domain": "www.nasa.gov",
-          "faviconUrl": "https://www.nasa.gov/favicon.ico"
+          "faviconUrl": "https://www.nasa.gov/favicon.ico",
+          "publicationName": "NASA",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://en.wikipedia.org/wiki/Sprite_(lightning)",
           "domain": "en.wikipedia.org",
-          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -519,12 +599,16 @@
         {
           "url": "https://www.nature.com/articles/35104092",
           "domain": "www.nature.com",
-          "faviconUrl": "https://www.nature.com/favicon.ico"
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4211395/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "PLOS One",
+          "publicationYear": "2016"
         }
       ],
       "deliveredAt": [
@@ -541,12 +625,16 @@
         {
           "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/",
           "domain": "mathshistory.st-andrews.ac.uk",
-          "faviconUrl": "https://mathshistory.st-andrews.ac.uk/favicon.ico"
+          "faviconUrl": "https://mathshistory.st-andrews.ac.uk/favicon.ico",
+          "publicationName": "MacTutor History of Mathematics",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://en.wikipedia.org/wiki/Four_color_theorem",
           "domain": "en.wikipedia.org",
-          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -563,12 +651,16 @@
         {
           "url": "https://www.scientificamerican.com/article/how-migrating-birds-use-quantum-effects-to-navigate/",
           "domain": "www.scientificamerican.com",
-          "faviconUrl": "https://www.scientificamerican.com/favicon.ico"
+          "faviconUrl": "https://www.scientificamerican.com/favicon.ico",
+          "publicationName": "Scientific American",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://newsroom.ucla.edu/releases/birds-vagrancy-geomagnetic-field",
           "domain": "newsroom.ucla.edu",
-          "faviconUrl": "https://newsroom.ucla.edu/favicon.ico"
+          "faviconUrl": "https://newsroom.ucla.edu/favicon.ico",
+          "publicationName": "UCLA Newsroom",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -585,12 +677,16 @@
         {
           "url": "https://www.health.harvard.edu/newsletter_article/the-power-of-the-placebo-effect",
           "domain": "www.health.harvard.edu",
-          "faviconUrl": "https://www.health.harvard.edu/favicon.ico"
+          "faviconUrl": "https://www.health.harvard.edu/favicon.ico",
+          "publicationName": "Harvard Health Publishing",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://pubmed.ncbi.nlm.nih.gov/15990450/",
           "domain": "pubmed.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Neuroimmunomodulation",
+          "publicationYear": "2005"
         }
       ],
       "deliveredAt": [
@@ -607,12 +703,16 @@
         {
           "url": "https://www.openaccessgovernment.org/secret-ultradurable-ancient-roman-concrete-pantheon-history/151095/",
           "domain": "www.openaccessgovernment.org",
-          "faviconUrl": "https://www.openaccessgovernment.org/favicon.ico"
+          "faviconUrl": "https://www.openaccessgovernment.org/favicon.ico",
+          "publicationName": "Open Access Government",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
           "domain": "en.wikipedia.org",
-          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -629,12 +729,16 @@
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12576410/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "BMB Reports",
+          "publicationYear": "2025"
         },
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11940185/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Brain Sciences (MDPI)",
+          "publicationYear": "2025"
         }
       ],
       "deliveredAt": [
@@ -651,12 +755,16 @@
         {
           "url": "https://pubmed.ncbi.nlm.nih.gov/39227505/",
           "domain": "pubmed.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pubmed.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Learn & Behavior",
+          "publicationYear": "2025"
         },
         {
           "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1456403/full",
           "domain": "www.frontiersin.org",
-          "faviconUrl": "https://www.frontiersin.org/favicon.ico"
+          "faviconUrl": "https://www.frontiersin.org/favicon.ico",
+          "publicationName": "Frontiers",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -673,12 +781,16 @@
         {
           "url": "https://www.nature.com/articles/srep05025",
           "domain": "www.nature.com",
-          "faviconUrl": "https://www.nature.com/favicon.ico"
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.azom.com/article.aspx?ArticleID=24886",
           "domain": "www.azom.com",
-          "faviconUrl": "https://www.azom.com/favicon.ico"
+          "faviconUrl": "https://www.azom.com/favicon.ico",
+          "publicationName": "AZoM",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -695,12 +807,16 @@
         {
           "url": "https://www.health.harvard.edu/mind-and-mood/tips-to-leverage-neuroplasticity-to-maintain-cognitive-fitness-as-you-age",
           "domain": "www.health.harvard.edu",
-          "faviconUrl": "https://www.health.harvard.edu/favicon.ico"
+          "faviconUrl": "https://www.health.harvard.edu/favicon.ico",
+          "publicationName": "Harvard Health Publishing",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390317/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Brain Sciences (MDPI)",
+          "publicationYear": "2025"
         }
       ],
       "deliveredAt": [
@@ -717,12 +833,16 @@
         {
           "url": "https://www.sciencedaily.com/releases/2011/11/111123133123.htm",
           "domain": "www.sciencedaily.com",
-          "faviconUrl": "https://www.sciencedaily.com/favicon.ico"
+          "faviconUrl": "https://www.sciencedaily.com/favicon.ico",
+          "publicationName": "ScienceDaily",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.ucdavis.edu/blog/chemists-provide-new-evidence-two-supercooled-liquid-water-states",
           "domain": "www.ucdavis.edu",
-          "faviconUrl": "https://www.ucdavis.edu/favicon.ico"
+          "faviconUrl": "https://www.ucdavis.edu/favicon.ico",
+          "publicationName": "UC Davis",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -739,12 +859,16 @@
         {
           "url": "https://www.gu.se/en/news/new-knowledge-about-the-worlds-rarest-element",
           "domain": "www.gu.se",
-          "faviconUrl": "https://www.gu.se/favicon.ico"
+          "faviconUrl": "https://www.gu.se/favicon.ico",
+          "publicationName": "University of Gothenburg",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://en.wikipedia.org/wiki/Astatine",
           "domain": "en.wikipedia.org",
-          "faviconUrl": "https://en.wikipedia.org/favicon.ico"
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -761,12 +885,16 @@
         {
           "url": "https://www.nature.com/articles/s41551-025-01380-1",
           "domain": "www.nature.com",
-          "faviconUrl": "https://www.nature.com/favicon.ico"
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://ufhealth.org/news/2025/surprising-finding-could-pave-way-for-universal-cancer-vaccine",
           "domain": "ufhealth.org",
-          "faviconUrl": "https://ufhealth.org/favicon.ico"
+          "faviconUrl": "https://ufhealth.org/favicon.ico",
+          "publicationName": "UF Health",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -783,12 +911,16 @@
         {
           "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2024/fda-amtagvi-til-therapy-melanoma",
           "domain": "www.cancer.gov",
-          "faviconUrl": "https://www.cancer.gov/favicon.ico"
+          "faviconUrl": "https://www.cancer.gov/favicon.ico",
+          "publicationName": "National Cancer Institute",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11163210/",
           "domain": "pmc.ncbi.nlm.nih.gov",
-          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico"
+          "faviconUrl": "https://pmc.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Molecular Therapy",
+          "publicationYear": "2024"
         }
       ],
       "deliveredAt": [
@@ -805,12 +937,16 @@
         {
           "url": "https://www.ox.ac.uk/news/2025-01-13-oxford-researchers-develop-blood-test-enable-early-detection-multiple-cancers",
           "domain": "www.ox.ac.uk",
-          "faviconUrl": "https://www.ox.ac.uk/favicon.ico"
+          "faviconUrl": "https://www.ox.ac.uk/favicon.ico",
+          "publicationName": "University of Oxford",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.nih.gov/news-events/news-releases/researchers-identify-new-blood-markers-may-detect-early-pancreatic-cancer",
           "domain": "www.nih.gov",
-          "faviconUrl": "https://www.nih.gov/favicon.ico"
+          "faviconUrl": "https://www.nih.gov/favicon.ico",
+          "publicationName": "National Institutes of Health",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -827,12 +963,16 @@
         {
           "url": "https://www.nature.com/articles/s44359-025-00128-z",
           "domain": "www.nature.com",
-          "faviconUrl": "https://www.nature.com/favicon.ico"
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.sciencedaily.com/releases/2025/02/250227125758.htm",
           "domain": "www.sciencedaily.com",
-          "faviconUrl": "https://www.sciencedaily.com/favicon.ico"
+          "faviconUrl": "https://www.sciencedaily.com/favicon.ico",
+          "publicationName": "ScienceDaily",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
@@ -849,12 +989,16 @@
         {
           "url": "https://www.technologyreview.com/2025/09/17/1123801/ai-virus-bacteriophage-life/",
           "domain": "www.technologyreview.com",
-          "faviconUrl": "https://www.technologyreview.com/favicon.ico"
+          "faviconUrl": "https://www.technologyreview.com/favicon.ico",
+          "publicationName": "MIT Technology Review",
+          "publicationYear": "n.d."
         },
         {
           "url": "https://www.sciencenews.org/article/ai-genome-bacteria-phage",
           "domain": "www.sciencenews.org",
-          "faviconUrl": "https://www.sciencenews.org/favicon.ico"
+          "faviconUrl": "https://www.sciencenews.org/favicon.ico",
+          "publicationName": "Science News",
+          "publicationYear": "n.d."
         }
       ],
       "deliveredAt": [
