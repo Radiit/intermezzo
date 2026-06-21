@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CardHeroComponent: View {
     let fact: Fact
+    @State private var showingSources = false
     
     private var formattedDate: String {
         guard let firstDelivery = fact.deliveredAt.first else { return "" }
@@ -57,16 +58,21 @@ struct CardHeroComponent: View {
                 
                 Spacer()
                 
-                Text("Read more \(Image(systemName: "arrow.up.forward"))")
-                    .font(.caption.bold())
-                    .foregroundColor(DSColors.Text.onAccent)
-                    .frame(width: 98, height: 24)
-                    .background(DSColors.Accent.primary)
-                    .cornerRadius(12)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
-                    )
+                Button {
+                    showingSources = true
+                } label: {
+                    Text("Read more \(Image(systemName: "arrow.up.forward"))")
+                        .font(.caption.bold())
+                        .foregroundColor(DSColors.Text.onAccent)
+                        .frame(width: 98, height: 24)
+                        .background(DSColors.Accent.primary)
+                        .cornerRadius(12)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.vertical, 38)
@@ -79,6 +85,9 @@ struct CardHeroComponent: View {
                 .scaledToFill()
         )
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        .sheet(isPresented: $showingSources) {
+            SourcesSheetView(fact: fact)
+        }
     }
 }
 

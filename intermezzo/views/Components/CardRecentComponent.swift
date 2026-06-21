@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CardRecentComponent: View {
     let fact: Fact
+    @State private var showingSources = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -44,13 +45,18 @@ struct CardRecentComponent: View {
             HStack {
                 // Sources Label
                 let sourcesCount = fact.sources?.count ?? 0
-                Label("\(sourcesCount) sources", systemImage: "books.vertical")
-                    .font(.caption2.bold())
-                    .foregroundColor(DSColors.Text.secondary)
-                    .padding(.horizontal, 10)
-                    .frame(height: 26)
-                    .background(DSColors.Surface.secondary)
-                    .clipShape(Capsule())
+                Button {
+                    showingSources = true
+                } label: {
+                    Label("\(sourcesCount) sources", systemImage: "books.vertical")
+                        .font(.caption2.bold())
+                        .foregroundColor(DSColors.Text.secondary)
+                        .padding(.horizontal, 10)
+                        .frame(height: 26)
+                        .background(DSColors.Surface.secondary)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
                 
                 Spacer()
                 
@@ -67,7 +73,9 @@ struct CardRecentComponent: View {
                         }
                     }
                     
-                    Button {} label: {
+                    Button {
+                        showingSources = true
+                    } label: {
                         ZStack {
                             Circle()
                                 .fill(DSColors.Surface.secondary)
@@ -90,6 +98,9 @@ struct CardRecentComponent: View {
             x: 0,
             y: 4
         )
+        .sheet(isPresented: $showingSources) {
+            SourcesSheetView(fact: fact)
+        }
     }
 }
 
