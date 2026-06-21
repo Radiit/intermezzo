@@ -49,7 +49,7 @@ struct HomeView: View {
     
     var body: some View {
         ZStack {
-            DSColors.Background.primary
+            Color(.systemGroupedBackground)
                 .ignoresSafeArea()
             
             ScrollView {
