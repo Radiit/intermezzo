@@ -8,27 +8,37 @@
 import SwiftUI
 
 struct CardHeroComponent: View {
+    let fact: Fact
+    
+    private var formattedDate: String {
+        guard let firstDelivery = fact.deliveredAt.first else { return "" }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = formatter.date(from: firstDelivery) {
+            let displayFormatter = DateFormatter()
+            displayFormatter.dateFormat = "MMM d" // e.g. "Apr 2"
+            return displayFormatter.string(from: date)
+        }
+        
+        let simpleFormatter = ISO8601DateFormatter()
+        if let date = simpleFormatter.date(from: firstDelivery) {
+            let displayFormatter = DateFormatter()
+            displayFormatter.dateFormat = "MMM d"
+            return displayFormatter.string(from: date)
+        }
+        
+        return ""
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            // Badge: FACT OF THE DAY
-            Text("FACT OF THE DAY")
-                .font(.caption2.bold())
-                .foregroundColor(DSColors.Text.onAccent)
-                .frame(width: 116, height: 21)
-                .background(DSColors.Accent.primary)
-                .cornerRadius(12)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 0.7)
-                )
-            
             // Content Section
             VStack(alignment: .leading, spacing: 8) {
-                Text("CROCODILE CARDIAC SYSTEM")
+                Text(fact.displayTitle)
                     .font(.caption2.bold())
                     .foregroundColor(DSColors.Text.secondary)
                 
-                Text("Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely - redirecting CO₂- rich")
+                Text(fact.fact)
                     .font(.body.bold())
                     .foregroundColor(DSColors.Text.onAccent)
                     .lineLimit(5)
@@ -39,7 +49,9 @@ struct CardHeroComponent: View {
             
             // Footer Section
             HStack {
-                Text("2 sources • Apr 2")
+                let sourcesCount = fact.sources?.count ?? 0
+                let dateStr = formattedDate
+                Text("\(sourcesCount) sources\(dateStr.isEmpty ? "" : " • " + dateStr)")
                     .font(.caption)
                     .foregroundColor(DSColors.Text.onAccent.opacity(0.8))
                 
@@ -71,6 +83,6 @@ struct CardHeroComponent: View {
 }
 
 #Preview {
-    CardHeroComponent()
+    CardHeroComponent(fact: FactLoader.shared.facts.first ?? .mock)
         .preferredColorScheme(.dark)
 }

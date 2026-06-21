@@ -11,61 +11,62 @@ import SwiftUI
 // MARK: - Timeline Entry Model
 struct FactEntry: TimelineEntry {
     let date: Date
-    let badge: String
-    let title: String
-    let content: String
-    let sourcesCount: Int
-    let detailPoints: [String]
+    let fact: Fact
 }
 
 // MARK: - Timeline Provider
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> FactEntry {
-        FactEntry(
-            date: Date(),
-            badge: "FACT OF THE DAY",
-            title: "CROCODILE CARDIAC SYSTEM",
-            content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            sourcesCount: 2,
-            detailPoints: [
-                "Redirects CO₂-rich blood",
-                "Bypasses lungs during long dives",
-                "Controlled by the Foramen of Panizza"
-            ]
+        let fallback = FactLoader.shared.facts.first ?? Fact(
+            id: "crocodile-cardiac-system",
+            categoryId: "life-sciences",
+            topic: "FACT OF THE DAY",
+            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+            deliveredAt: [],
+            count: 2,
+            sources: []
         )
+        return FactEntry(date: Date(), fact: fallback)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FactEntry) -> ()) {
-        let entry = FactEntry(
-            date: Date(),
-            badge: "FACT OF THE DAY",
-            title: "CROCODILE CARDIAC SYSTEM",
-            content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            sourcesCount: 2,
-            detailPoints: [
-                "Redirects CO₂-rich blood",
-                "Bypasses lungs during long dives",
-                "Controlled by the Foramen of Panizza"
-            ]
+        let fact = FactLoader.shared.facts.first ?? Fact(
+            id: "crocodile-cardiac-system",
+            categoryId: "life-sciences",
+            topic: "FACT OF THE DAY",
+            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+            deliveredAt: [],
+            count: 2,
+            sources: []
         )
+        let entry = FactEntry(date: Date(), fact: fact)
         completion(entry)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
-        let entries = [
-            FactEntry(
-                date: Date(),
-                badge: "FACT OF THE DAY",
-                title: "CROCODILE CARDIAC SYSTEM",
-                content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-                sourcesCount: 2,
-                detailPoints: [
-                    "Redirects CO₂-rich blood",
-                    "Bypasses lungs during long dives",
-                    "Controlled by the Foramen of Panizza"
-                ]
+        var entries: [FactEntry] = []
+        let currentDate = Date()
+        let facts = FactLoader.shared.facts
+        
+        if facts.isEmpty {
+            let fallback = Fact(
+                id: "no-facts-available",
+                categoryId: "life-sciences",
+                topic: "INFO",
+                fact: "No facts loaded in the system.",
+                deliveredAt: [],
+                count: 0,
+                sources: []
             )
-        ]
+            entries.append(FactEntry(date: currentDate, fact: fallback))
+        } else {
+            // Schedule the next 5 facts, rotating every 1 hour
+            for index in 0..<min(facts.count, 5) {
+                if let entryDate = Calendar.current.date(byAdding: .hour, value: index, to: currentDate) {
+                    entries.append(FactEntry(date: entryDate, fact: facts[index]))
+                }
+            }
+        }
         
         let timeline = Timeline(entries: entries, policy: .atEnd)
         completion(timeline)
@@ -82,13 +83,13 @@ struct intermezzoWidgetEntryView : View {
             VStack {
                 switch family {
                 case .systemSmall:
-                    SmallWidgetView(entry: entry)
+                    SmallWidgetView(fact: entry.fact)
                 case .systemMedium:
-                    MediumWidgetView(entry: entry)
+                    MediumWidgetView(fact: entry.fact)
                 case .systemLarge:
-                    LargeWidgetView(entry: entry)
+                    LargeWidgetView(fact: entry.fact)
                 default:
-                    SmallWidgetView(entry: entry)
+                    SmallWidgetView(fact: entry.fact)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -124,26 +125,27 @@ struct intermezzoWidgetEntryView : View {
 // MARK: - Subviews for Different Sizes
 
 struct SmallWidgetView: View {
-    var entry: FactEntry
+    var fact: Fact
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             // Badge
-            Text(entry.badge)
+            Text(fact.displayTopic)
                 .font(.system(size: 8, weight: .bold))
                 .foregroundColor(.white)
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
                 .background(Color(red: 0.42, green: 0.36, blue: 0.91))
                 .cornerRadius(6)
+                .lineLimit(1)
             
             VStack(alignment: .leading, spacing: 4) {
-                Text(entry.title)
+                Text(fact.displayTitle)
                     .font(.system(size: 10, weight: .bold))
                     .foregroundColor(.white.opacity(0.8))
                     .lineLimit(1)
                 
-                Text(entry.content)
+                Text(fact.fact)
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundColor(.white)
                     .lineLimit(4)
@@ -158,34 +160,37 @@ struct SmallWidgetView: View {
 }
 
 struct MediumWidgetView: View {
-    var entry: FactEntry
+    var fact: Fact
     
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             // Header
             HStack {
-                Text(entry.badge)
+                Text(fact.displayTopic)
                     .font(.system(size: 9, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(Color(red: 0.42, green: 0.36, blue: 0.91))
                     .cornerRadius(8)
+                    .lineLimit(1)
                 
                 Spacer()
                 
-                Text("\(entry.sourcesCount) sources")
+                let sourcesCount = fact.sources?.count ?? 0
+                Text("\(sourcesCount) sources")
                     .font(.system(size: 10, weight: .bold))
                     .foregroundColor(.white.opacity(0.8))
             }
             
             // Content
             VStack(alignment: .leading, spacing: 4) {
-                Text(entry.title)
+                Text(fact.displayTitle)
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(.white.opacity(0.8))
+                    .lineLimit(1)
                 
-                Text(entry.content)
+                Text(fact.fact)
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(.white)
                     .lineLimit(3)
@@ -200,54 +205,60 @@ struct MediumWidgetView: View {
 }
 
 struct LargeWidgetView: View {
-    var entry: FactEntry
+    var fact: Fact
     
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             // Header
             HStack {
-                Text(entry.badge)
+                Text(fact.displayTopic)
                     .font(.system(size: 10, weight: .bold))
                     .foregroundColor(.white)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Color(red: 0.42, green: 0.36, blue: 0.91))
                     .cornerRadius(8)
+                    .lineLimit(1)
                 
                 Spacer()
                 
-                Text("\(entry.sourcesCount) sources")
+                let sourcesCount = fact.sources?.count ?? 0
+                Text("\(sourcesCount) sources")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(.white.opacity(0.8))
             }
             
             // Content
             VStack(alignment: .leading, spacing: 6) {
-                Text(entry.title)
+                Text(fact.displayTitle)
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(.white.opacity(0.8))
+                    .lineLimit(1)
                 
-                Text(entry.content)
+                Text(fact.fact)
                     .font(.system(size: 15, weight: .bold))
                     .foregroundColor(.white)
                     .lineLimit(3)
             }
             
             // Details list
-            VStack(alignment: .leading, spacing: 6) {
-                Text("KEY POINTS:")
-                    .font(.system(size: 10, weight: .black))
-                    .foregroundColor(.white.opacity(0.6))
-                
-                ForEach(entry.detailPoints, id: \.self) { point in
-                    HStack(alignment: .top, spacing: 6) {
-                        Text("•")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundColor(Color(red: 0.42, green: 0.36, blue: 0.91))
-                        Text(point)
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundColor(.white.opacity(0.9))
-                            .lineLimit(1)
+            let details = fact.detailPoints
+            if !details.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("KEY POINTS:")
+                        .font(.system(size: 10, weight: .black))
+                        .foregroundColor(.white.opacity(0.6))
+                    
+                    ForEach(details.prefix(3), id: \.self) { point in
+                        HStack(alignment: .top, spacing: 6) {
+                            Text("•")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(Color(red: 0.42, green: 0.36, blue: 0.91))
+                            Text(point)
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundColor(.white.opacity(0.9))
+                                .lineLimit(1)
+                        }
                     }
                 }
             }
@@ -280,11 +291,15 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        badge: "FACT OF THE DAY",
-        title: "CROCODILE CARDIAC SYSTEM",
-        content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt.",
-        sourcesCount: 2,
-        detailPoints: []
+        fact: FactLoader.shared.facts.first ?? Fact(
+            id: "crocodile-cardiac-system",
+            categoryId: "life-sciences",
+            topic: "FACT OF THE DAY",
+            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt.",
+            deliveredAt: [],
+            count: 2,
+            sources: []
+        )
     )
 }
 
@@ -293,11 +308,15 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        badge: "FACT OF THE DAY",
-        title: "CROCODILE CARDIAC SYSTEM",
-        content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-        sourcesCount: 2,
-        detailPoints: []
+        fact: FactLoader.shared.facts.first ?? Fact(
+            id: "crocodile-cardiac-system",
+            categoryId: "life-sciences",
+            topic: "FACT OF THE DAY",
+            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+            deliveredAt: [],
+            count: 2,
+            sources: []
+        )
     )
 }
 
@@ -306,14 +325,18 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        badge: "FACT OF THE DAY",
-        title: "CROCODILE CARDIAC SYSTEM",
-        content: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-        sourcesCount: 2,
-        detailPoints: [
-            "Redirects CO₂-rich blood",
-            "Bypasses lungs during long dives",
-            "Controlled by the Foramen of Panizza"
-        ]
+        fact: FactLoader.shared.facts.first ?? Fact(
+            id: "crocodile-cardiac-system",
+            categoryId: "life-sciences",
+            topic: "FACT OF THE DAY",
+            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+            deliveredAt: [],
+            count: 2,
+            sources: [
+                FactSource(url: "https://example.com", domain: "example.com", faviconUrl: nil),
+                FactSource(url: "https://example.org", domain: "example.org", faviconUrl: nil)
+            ]
+        )
     )
 }
+

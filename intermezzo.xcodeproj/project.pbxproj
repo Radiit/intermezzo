@@ -49,8 +49,9 @@
 			membershipExceptions = (
 				AppIntent.swift,
 				Assets.xcassets,
+				facts.json,
+				"intermezzoWidget-Info.plist",
 				intermezzoWidget.swift,
-				intermezzoWidget-Info.plist,
 				intermezzoWidgetBundle.swift,
 				intermezzoWidgetControl.swift,
 				intermezzoWidgetLiveActivity.swift,
@@ -60,7 +61,7 @@
 		C6F680C02FE583080070DB2D /* Exceptions for "intermezzoWidget" folder in "intermezzoWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				intermezzoWidget-Info.plist,
+				"intermezzoWidget-Info.plist",
 			);
 			target = C6F6809F2FE5585D0070DB2B /* intermezzoWidgetExtension */;
 		};

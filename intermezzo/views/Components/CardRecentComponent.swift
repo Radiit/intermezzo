@@ -7,28 +7,94 @@
 
 import SwiftUI
 
-struct CardOtdComponent {
+struct CardRecentComponent: View {
+    let fact: Fact
+
     var body: some View {
-        VStack {
-            HStack {
-                Image("profile")
+        VStack(spacing: 12) {
+            HStack(alignment: .center, spacing: 12) {
+                Image("kucing")
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 120, height: 120)
-                    .clipShape(Circle())
-                    .overlay(
-                        Circle()
-                            .stroke(.white, lineWidth: 3)
+                    .frame(width: 91, height: 84)
+                    .clipShape(
+                        RoundedRectangle(
+                            cornerRadius: 21,
+                            style: .continuous
+                        )
                     )
-                    .shadow(radius: 5)
+                
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(fact.displayTitle)
+                        .font(.caption2.bold())
+                        .foregroundStyle(DSColors.Text.secondary)
+                        .lineLimit(1)
+                    
+                    Text(fact.fact)
+                        .font(.callout)
+                        .foregroundStyle(DSColors.Text.primary)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            
+            Divider()
+            
+            HStack {
+                // Sources Label
+                let sourcesCount = fact.sources?.count ?? 0
+                Label("\(sourcesCount) sources", systemImage: "books.vertical")
+                    .font(.caption2.bold())
+                    .foregroundColor(DSColors.Text.secondary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 26)
+                    .background(DSColors.Surface.secondary)
+                    .clipShape(Capsule())
+                
+                Spacer()
+                
+                // Action Buttons
+                HStack(spacing: 8) {
+                    Button {} label: {
+                        ZStack {
+                            Circle()
+                                .fill(DSColors.Surface.secondary)
+                                .frame(width: 28, height: 28)
+                            Image(systemName: "bookmark")
+                                .font(.caption2)
+                                .foregroundColor(DSColors.Text.primary)
+                        }
+                    }
+                    
+                    Button {} label: {
+                        ZStack {
+                            Circle()
+                                .fill(DSColors.Surface.secondary)
+                                .frame(width: 28, height: 28)
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption2.bold())
+                                .foregroundColor(DSColors.Text.primary)
+                        }
+                    }
+                }
             }
         }
+        .padding(16)
+        .frame(width: 366, height: 179)
+        .background(DSColors.Surface.primary)
+        .cornerRadius(18)
+        .shadow(
+            color: Color(.sRGBLinear, white: 0, opacity: 0.15),
+            radius: 8,
+            x: 0,
+            y: 4
+        )
     }
-    
 }
 
-
 #Preview {
-    CardHeroComponent()
-        .preferredColorScheme(.dark)
+    CardRecentComponent(fact: FactLoader.shared.facts.first ?? .mock)
+//        .preferredColorScheme(.dark)
+        .padding()
 }

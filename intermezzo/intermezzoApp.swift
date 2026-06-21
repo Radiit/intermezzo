@@ -18,7 +18,7 @@ struct intermezzoApp: App {
 
 #Preview {
     RootTabView()
-        .preferredColorScheme(.dark)
+//        .preferredColorScheme(.dark)
 }
 
 struct RootTabView: View {
