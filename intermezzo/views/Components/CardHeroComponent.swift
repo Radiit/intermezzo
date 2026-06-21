@@ -58,21 +58,17 @@ struct CardHeroComponent: View {
                 
                 Spacer()
                 
-                Button {
-                    showingSources = true
-                } label: {
-                    Text("Read more \(Image(systemName: "arrow.up.forward"))")
-                        .font(.caption.bold())
-                        .foregroundColor(DSColors.Text.onAccent)
-                        .frame(width: 98, height: 24)
-                        .background(DSColors.Accent.primary)
-                        .cornerRadius(12)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
-                        )
-                }
-                .buttonStyle(.plain)
+                // Read more label (Static Badge)
+                Text("Read more \(Image(systemName: "arrow.up.forward"))")
+                    .font(.caption.bold())
+                    .foregroundColor(DSColors.Text.onAccent)
+                    .frame(width: 98, height: 24)
+                    .background(DSColors.Accent.primary)
+                    .cornerRadius(12)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
+                    )
             }
         }
         .padding(.vertical, 38)
@@ -85,6 +81,10 @@ struct CardHeroComponent: View {
                 .scaledToFill()
         )
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        .contentShape(Rectangle())
+        .onTapGesture {
+            showingSources = true
+        }
         .sheet(isPresented: $showingSources) {
             SourcesSheetView(fact: fact)
         }

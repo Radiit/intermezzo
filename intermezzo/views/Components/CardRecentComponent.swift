@@ -9,7 +9,9 @@ import SwiftUI
 
 struct CardRecentComponent: View {
     let fact: Fact
+    @Environment(BookmarkManager.self) private var bookmarkManager
     @State private var showingSources = false
+    @State private var isAnimating = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -43,47 +45,51 @@ struct CardRecentComponent: View {
             Divider()
             
             HStack {
-                // Sources Label
+                // Sources Label (Static Badge)
                 let sourcesCount = fact.sources?.count ?? 0
-                Button {
-                    showingSources = true
-                } label: {
-                    Label("\(sourcesCount) sources", systemImage: "books.vertical")
-                        .font(.caption2.bold())
-                        .foregroundColor(DSColors.Text.secondary)
-                        .padding(.horizontal, 10)
-                        .frame(height: 26)
-                        .background(DSColors.Surface.secondary)
-                        .clipShape(Capsule())
-                }
-                .buttonStyle(.plain)
+                Label("\(sourcesCount) sources", systemImage: "books.vertical")
+                    .font(.caption2.bold())
+                    .foregroundColor(DSColors.Text.secondary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 26)
+                    .background(DSColors.Surface.secondary)
+                    .clipShape(Capsule())
                 
                 Spacer()
                 
                 // Action Buttons
                 HStack(spacing: 8) {
-                    Button {} label: {
-                        ZStack {
-                            Circle()
-                                .fill(DSColors.Surface.secondary)
-                                .frame(width: 28, height: 28)
-                            Image(systemName: "bookmark")
-                                .font(.caption2)
-                                .foregroundColor(DSColors.Text.primary)
-                        }
-                    }
-                    
+                    let isBookmarked = bookmarkManager.isBookmarked(fact)
                     Button {
-                        showingSources = true
+                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        bookmarkManager.toggleBookmark(fact)
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+                            isAnimating = true
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                            isAnimating = false
+                        }
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(DSColors.Surface.secondary)
+                                .fill(isBookmarked ? DSColors.Accent.tint : DSColors.Surface.secondary)
                                 .frame(width: 28, height: 28)
-                            Image(systemName: "arrow.up.right")
-                                .font(.caption2.bold())
-                                .foregroundColor(DSColors.Text.primary)
+                            Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                                .font(.caption2)
+                                .foregroundColor(isBookmarked ? DSColors.Accent.primary : DSColors.Text.primary)
                         }
+                    }
+                    .scaleEffect(isAnimating ? 1.3 : 1.0)
+                    .buttonStyle(.plain)
+                    
+                    // Detail Indicator (Static Icon)
+                    ZStack {
+                        Circle()
+                            .fill(DSColors.Surface.secondary)
+                            .frame(width: 28, height: 28)
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption2.bold())
+                            .foregroundColor(DSColors.Text.primary)
                     }
                 }
             }
@@ -98,6 +104,10 @@ struct CardRecentComponent: View {
             x: 0,
             y: 4
         )
+        .contentShape(Rectangle())
+        .onTapGesture {
+            showingSources = true
+        }
         .sheet(isPresented: $showingSources) {
             SourcesSheetView(fact: fact)
         }
@@ -106,6 +116,7 @@ struct CardRecentComponent: View {
 
 #Preview {
     CardRecentComponent(fact: FactLoader.shared.facts.first ?? .mock)
+        .environment(BookmarkManager.shared)
 //        .preferredColorScheme(.dark)
         .padding()
 }
