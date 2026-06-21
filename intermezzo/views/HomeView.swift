@@ -9,6 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var selectedGenre = "All"
+    @State private var rotation = FactRotationService.shared
     
     private var filteredFacts: [Fact] {
         let allFacts = FactLoader.shared.facts
@@ -22,16 +23,24 @@ struct HomeView: View {
     }
     
     private var heroFact: Fact? {
-        filteredFacts.first
+        guard !filteredFacts.isEmpty else { return nil }
+        let index = rotation.effectiveOffset % filteredFacts.count
+        return filteredFacts[index]
+    }
+    
+    private var recentFact: Fact? {
+        guard filteredFacts.count > 1 else { return nil }
+        let index = (rotation.effectiveOffset + 1) % filteredFacts.count
+        return filteredFacts[index]
     }
     
     private var feedFacts: [Fact] {
-        if selectedGenre == "All" {
-            guard filteredFacts.count > 2 else { return [] }
-            return Array(filteredFacts.dropFirst(2).prefix(5))
-        } else {
-            guard filteredFacts.count > 1 else { return [] }
-            return Array(filteredFacts.dropFirst().prefix(5))
+        let count = filteredFacts.count
+        guard count > 3 else { return [] }
+        let start = (rotation.effectiveOffset + 2) % count
+        return (0..<3).compactMap { i in
+            let idx = (start + i) % count
+            return filteredFacts[idx]
         }
     }
     
@@ -54,6 +63,10 @@ struct HomeView: View {
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    // Subtle marker to ensure transitions trigger on rotation
+                    Color.clear
+                        .frame(height: 0)
+                        .id("rotation-trigger-\(rotation.effectiveOffset)")
                     // Header Section
                     VStack(alignment: .leading, spacing: 0) {
                         Text(greetingText)
@@ -70,6 +83,11 @@ struct HomeView: View {
                     if let hero = heroFact {
                         CardHeroComponent(fact: hero)
                             .padding(.horizontal, 18)
+                            .id("hero-\(rotation.effectiveOffset)")
+                            .transition(.asymmetric(
+                                insertion: .move(edge: .trailing).combined(with: .opacity),
+                                removal: .move(edge: .leading).combined(with: .opacity)
+                            ))
                             .scrollTransition { content, phase in
                                 content
                                     .opacity(phase.isIdentity ? 1.0 : 0.8)
@@ -86,10 +104,10 @@ struct HomeView: View {
                     }
                     
                     // Genre Section
-                    GenreComponent(selectedGenre: $selectedGenre)
+                    GenreComponent(selectedGenre: $selectedGenre, rotationOffset: rotation.effectiveOffset)
                     
                     // Recent Section (All tag only)
-                    if selectedGenre == "All", let secondFact = filteredFacts.dropFirst().first {
+                    if selectedGenre == "All", let recent = recentFact {
                         HStack {
                             Text("Latest")
                                 .font(.headline)
@@ -108,8 +126,13 @@ struct HomeView: View {
                         }
                         .padding(.horizontal, 18)
                         
-                        CardRecentComponent(fact: secondFact)
+                        CardRecentComponent(fact: recent)
                             .padding(.horizontal, 18)
+                            .id("recent-\(rotation.effectiveOffset)")
+                            .transition(.asymmetric(
+                                insertion: .move(edge: .trailing).combined(with: .opacity),
+                                removal: .move(edge: .leading).combined(with: .opacity)
+                            ))
                     }
                     
                     // Feed Section
@@ -129,6 +152,11 @@ struct HomeView: View {
                                     }
                             }
                         }
+                        .id("feed-\(rotation.effectiveOffset)")
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .trailing).combined(with: .opacity),
+                            removal: .move(edge: .leading).combined(with: .opacity)
+                        ))
                         .padding(.horizontal, 18)
                     }
                 }
@@ -136,6 +164,12 @@ struct HomeView: View {
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.82), value: selectedGenre)
+        .animation(.easeInOut(duration: 0.6), value: rotation.effectiveOffset)
+        .onAppear { rotation.startRotating() }
+        .onDisappear { rotation.stopRotating() }
+        .onChange(of: selectedGenre) { _, _ in
+            rotation.resetSession()
+        }
     }
 }
 

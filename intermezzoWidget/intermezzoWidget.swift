@@ -17,30 +17,39 @@ struct FactEntry: TimelineEntry {
 // MARK: - Timeline Provider
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> FactEntry {
-        let fallback = FactLoader.shared.facts.first ?? Fact(
-            id: "crocodile-cardiac-system",
-            categoryId: "life-sciences",
-            topic: "FACT OF THE DAY",
-            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            deliveredAt: [],
-            count: 2,
-            sources: []
-        )
-        return FactEntry(date: Date(), fact: fallback)
+        let facts = FactLoader.shared.facts
+        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
+        let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
+        let fact = facts.isEmpty
+            ? Fact(
+                id: "crocodile-cardiac-system",
+                categoryId: "life-sciences",
+                topic: "FACT OF THE DAY",
+                fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+                deliveredAt: [],
+                count: 2,
+                sources: []
+            )
+            : facts[offset]
+        return FactEntry(date: Date(), fact: fact)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FactEntry) -> ()) {
-        let fact = FactLoader.shared.facts.first ?? Fact(
-            id: "crocodile-cardiac-system",
-            categoryId: "life-sciences",
-            topic: "FACT OF THE DAY",
-            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            deliveredAt: [],
-            count: 2,
-            sources: []
-        )
-        let entry = FactEntry(date: Date(), fact: fact)
-        completion(entry)
+        let facts = FactLoader.shared.facts
+        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
+        let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
+        let fact = facts.isEmpty
+            ? Fact(
+                id: "crocodile-cardiac-system",
+                categoryId: "life-sciences",
+                topic: "FACT OF THE DAY",
+                fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+                deliveredAt: [],
+                count: 2,
+                sources: []
+            )
+            : facts[offset]
+        completion(FactEntry(date: Date(), fact: fact))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
@@ -60,10 +69,14 @@ struct Provider: TimelineProvider {
             )
             entries.append(FactEntry(date: currentDate, fact: fallback))
         } else {
-            // Schedule the next 5 facts, rotating every 1 hour
-            for index in 0..<min(facts.count, 5) {
-                if let entryDate = Calendar.current.date(byAdding: .hour, value: index, to: currentDate) {
-                    entries.append(FactEntry(date: entryDate, fact: facts[index]))
+            // Daily rotation: start from a different fact each day
+            let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: currentDate) ?? 1
+            let offset = (dayOfYear - 1) % facts.count
+            // Schedule ALL facts in a full rotation cycle, one every 30 minutes
+            for index in 0..<facts.count {
+                let factIndex = (offset + index) % facts.count
+                if let entryDate = Calendar.current.date(byAdding: .minute, value: index * 30, to: currentDate) {
+                    entries.append(FactEntry(date: entryDate, fact: facts[factIndex]))
                 }
             }
         }

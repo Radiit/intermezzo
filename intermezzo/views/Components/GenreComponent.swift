@@ -15,6 +15,7 @@ struct CategoryItem: Identifiable {
 
 struct GenreComponent: View {
     @Binding var selectedGenre: String
+    var rotationOffset: Int = 0
     
     private var categoriesList: [CategoryItem] {
         var list = [CategoryItem(id: "All", name: "All", color: DSColors.Accent.primary)]
@@ -24,6 +25,12 @@ struct GenreComponent: View {
             if count >= 3 {
                 list.append(CategoryItem(id: cat.id, name: cat.name, color: Color(hex: cat.color)))
             }
+        }
+        if list.count > 1 {
+            let items = Array(list.dropFirst())
+            let offset = rotationOffset % items.count
+            let rotated = Array(items[offset...] + items[..<offset])
+            list = [list[0]] + rotated
         }
         return list
     }
