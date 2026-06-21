@@ -79,16 +79,6 @@ struct Card: View {
                         }
                         .scaleEffect(isAnimating ? 1.3 : 1.0)
                         .buttonStyle(.plain)
-                        
-                        // Detail Indicator (Static Icon)
-                        ZStack {
-                            Circle()
-                                .fill(DSColors.Surface.secondary)
-                                .frame(width: 28, height: 28)
-                            Image(systemName: "arrow.up.right")
-                                .font(.caption2.bold())
-                                .foregroundColor(DSColors.Text.primary)
-                        }
                     }
                 }
             }

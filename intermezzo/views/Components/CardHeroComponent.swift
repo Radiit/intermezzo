@@ -56,19 +56,19 @@ struct CardHeroComponent: View {
                     .font(.caption)
                     .foregroundColor(DSColors.Text.onAccent.opacity(0.8))
                 
-                Spacer()
-                
-                // Read more label (Static Badge)
-                Text("Read more \(Image(systemName: "arrow.up.forward"))")
-                    .font(.caption.bold())
-                    .foregroundColor(DSColors.Text.onAccent)
-                    .frame(width: 98, height: 24)
-                    .background(DSColors.Accent.primary)
-                    .cornerRadius(12)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
-                    )
+//                Spacer()
+//                
+//                // Read more label (Static Badge)
+//                Text("Read more \(Image(systemName: "arrow.up.forward"))")
+//                    .font(.caption.bold())
+//                    .foregroundColor(DSColors.Text.onAccent)
+//                    .frame(width: 98, height: 24)
+//                    .background(DSColors.Accent.primary)
+//                    .cornerRadius(12)
+//                    .overlay(
+//                        RoundedRectangle(cornerRadius: 12)
+//                            .stroke(DSColors.Text.onAccent.opacity(0.5), lineWidth: 1)
+//                    )
             }
         }
         .padding(.vertical, 38)
