@@ -19,6 +19,8 @@ public struct FactSource: Codable, Hashable {
     public let url: String
     public let domain: String
     public let faviconUrl: String?
+    public let publicationName: String?
+    public let publicationYear: String?
 }
 
 public struct Fact: Codable, Identifiable, Hashable {
@@ -176,7 +178,7 @@ extension Fact {
         deliveredAt: ["2026-03-23T01:31:00+08:00"],
         count: 4,
         sources: [
-            FactSource(url: "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/", domain: "smithsonianmag.com", faviconUrl: nil)
+            FactSource(url: "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/", domain: "smithsonianmag.com", faviconUrl: nil, publicationName: "Smithsonian Magazine", publicationYear: "2013")
         ]
     )
 }
