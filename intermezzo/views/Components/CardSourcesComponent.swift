@@ -34,7 +34,7 @@ struct CardSourcesComponent: View {
         HStack(alignment: .center, spacing: 12) {
             // Source Favicon
             ZStack {
-                Color(UIColor.systemGray6)
+                DSColors.Surface.secondary
                 
                 if let faviconStr = source.faviconUrl, let url = URL(string: faviconStr) {
                     AsyncImage(url: url) { phase in
@@ -107,7 +107,7 @@ struct CardSourcesComponent: View {
     private var noSourcesCard: some View {
         HStack(alignment: .center, spacing: 12) {
             ZStack {
-                Color(UIColor.systemGray6)
+                DSColors.Surface.secondary
                 Image(systemName: "globe")
                     .font(.system(size: 14))
                     .foregroundColor(DSColors.Text.secondary)
@@ -177,7 +177,7 @@ struct SourcesSheetView: View {
                     }
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background(DSColors.Background.primary)
             .navigationTitle(fact.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

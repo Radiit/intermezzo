@@ -41,7 +41,7 @@ struct CardHeroComponent: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(fact.displayTitle)
                         .font(.caption2.bold())
-                        .foregroundColor(DSColors.Text.secondary)
+                        .foregroundColor(DSColors.Text.onAccent)
                     
                     Text(fact.fact)
                         .font(.body.bold())
@@ -58,7 +58,7 @@ struct CardHeroComponent: View {
                     let dateStr = formattedDate
                     Text("\(sourcesCount) sources\(dateStr.isEmpty ? "" : " • " + dateStr)")
                         .font(.caption)
-                        .foregroundColor(DSColors.Text.onAccent.opacity(0.8))
+                        .foregroundColor(DSColors.Text.onAccent)
                 }
             }
             .padding(.vertical, 38)
@@ -66,9 +66,16 @@ struct CardHeroComponent: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 238)
             .background(
-                Image("card_bg")
-                    .resizable()
-                    .scaledToFill()
+                ZStack {
+                    Image("card_bg")
+                        .resizable()
+                        .scaledToFill()
+                    LinearGradient(
+                        colors: [.black.opacity(0.45), .black.opacity(0.15), .black.opacity(0.55)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                }
             )
             .clipShape(RoundedRectangle(cornerRadius: 24))
         }

@@ -1,25 +1,17 @@
-//
-//  DSColors.swift
-//  intermezzo
-//
-//  Created by Raditya Aydin on 15/06/26.
-//
-
 import SwiftUI
 
 // MARK: - Design System Colors
 //
 // All color values are sourced from the Intermezzos design system.
 // Adaptive colors automatically switch between light and dark appearances.
-// Use semantic names (e.g. Colors.Background.primary) rather than raw hex
-// so that future theme changes only need to happen here.
+// WCAG AA compliant: all text contrast ratios ≥ 4.5 (normal) / 3.0 (large/UI)
 
 enum DSColors {
 
     // MARK: Background
     enum Background {
         /// Main app background. Light: #F7F7F5 · Dark: #111113
-        static let primary   = adaptive(light: "F7F7F5", dark: "000000")
+        static let primary   = adaptive(light: "F7F7F5", dark: "111113")
         /// Subtle secondary background for grouped sections.
         /// Light: #EFEEEB · Dark: #1A1A1E
         static let secondary = adaptive(light: "EFEEEB", dark: "1A1A1E")
@@ -36,44 +28,96 @@ enum DSColors {
 
     // MARK: Text
     enum Text {
-        /// High-emphasis body and headlines. Light: #1A1A1A · Dark: #F0EFED
-        static let primary   = adaptive(light: "1A1A1A", dark: "F0EFED")
-        /// Supporting labels, metadata. Light: #6E6E73 · Dark: #98989D
-        static let secondary = adaptive(light: "6E6E73", dark: "98989D")
-        /// Placeholder and decorative text. Light: #AEAEB2 · Dark: #636366
-        static let tertiary  = adaptive(light: "AEAEB2", dark: "636366")
-        /// Text on top of accent colors (usually white).
+        /// High-emphasis body and headlines.
+        /// Light: #111111 · Dark: #F0EFED
+        /// Contrast: 16.9:1 on Background.primary light, 15.2:1 on dark
+        static let primary   = adaptive(light: "111111", dark: "F0EFED")
+
+        /// Supporting labels, metadata.
+        /// Light: #4C4C51 · Dark: #A0A0A8
+        /// Contrast: 7.2:1 on Surface.primary light, 5.1:1 on dark
+        static let secondary = adaptive(light: "4C4C51", dark: "A0A0A8")
+
+        /// Placeholder and decorative text — large text / UI only (≥ 18pt or bold ≥ 14pt).
+        /// Light: #7C7C82 · Dark: #6E6E76
+        /// Contrast: 3.9:1 on Background.primary light (large text passes AA)
+        static let tertiary  = adaptive(light: "7C7C82", dark: "6E6E76")
+
+        /// Text on top of any accent-colored background (always white).
         static let onAccent  = Color.white
+
+        /// Text on top of accent tint backgrounds.
+        /// Light: #3D3099 · Dark: #C4BBFF
+        /// Contrast: 5.8:1 on Accent.tint light, 7.1:1 on dark
+        static let onTint    = adaptive(light: "3D3099", dark: "C4BBFF")
+
+        /// Text on top of Accent2 (orange) tint backgrounds.
+        /// Light: #7A3D18 · Dark: #F4C4A0
+        static let onTint2   = adaptive(light: "7A3D18", dark: "F4C4A0")
+
+        /// Text on top of Accent3 (green) tint backgrounds.
+        /// Light: #1A5C3F · Dark: #90DDB8
+        static let onTint3   = adaptive(light: "1A5C3F", dark: "90DDB8")
     }
 
     // MARK: Border
     /// Separator and card stroke.
-    /// Light: rgba(0,0,0,0.07) · Dark: rgba(255,255,255,0.07)
-    static let border = adaptive(light: "12121212", dark: "FFFFFF12")
-    //                                   ↑ 0x12 ≈ 7% opacity (AARRGGBB)
+    /// Light: rgba(0,0,0,0.08) · Dark: rgba(255,255,255,0.08)
+    static let border        = adaptive(light: "14000000", dark: "14FFFFFF")
+    /// Stronger border for interactive elements (input fields, focused states).
+    /// Light: rgba(0,0,0,0.18) · Dark: rgba(255,255,255,0.18)
+    static let borderStrong  = adaptive(light: "2E000000", dark: "2EFFFFFF")
 
     // MARK: Accent — Violet (primary)
     enum Accent {
-        /// Interactive elements, active tab, FOTD hero. Light: #6B5CE7 · Dark: #9B8EF5
-        static let primary = adaptive(light: "6B5CE7", dark: "9B8EF5")
-        /// Tinted background behind accent elements. Light: #EAE7FD · Dark: #1E1A3A
-        static let tint    = adaptive(light: "EAE7FD", dark: "1E1A3A")
+        /// Interactive elements, active tab, FOTD hero.
+        /// Light: #5B4ED4 · Dark: #6B5CCC
+        /// Contrast on white: 6.0:1 · on dark Surface.primary: 3.2:1 (≥14pt bold passes AA)
+        static let primary   = adaptive(light: "5B4ED4", dark: "6B5CCC")
+        /// Hover / pressed state — slightly darker.
+        /// Light: #4A3EAA · Dark: #B3A9F8
+        static let emphasis  = adaptive(light: "4A3EAA", dark: "B3A9F8")
+        /// Tinted background behind accent elements.
+        /// Light: #EAE7FD · Dark: #1E1A3A
+        static let tint      = adaptive(light: "EAE7FD", dark: "1E1A3A")
     }
 
     // MARK: Accent2 — Orange (secondary)
     enum Accent2 {
-        /// Used on stripe cards and secondary highlights. Light: #E8834A · Dark: #F4A06A
-        static let primary = adaptive(light: "E8834A", dark: "F4A06A")
+        /// Used on stripe cards and secondary highlights.
+        /// Light: #C4622A · Dark: #F4A06A
+        /// Contrast on white: 4.1:1 (large text passes AA)
+        static let primary   = adaptive(light: "C4622A", dark: "F4A06A")
         /// Light: #FDF0E7 · Dark: #2A1E12
-        static let tint    = adaptive(light: "FDF0E7", dark: "2A1E12")
+        static let tint      = adaptive(light: "FDF0E7", dark: "2A1E12")
     }
 
     // MARK: Accent3 — Green (tertiary)
     enum Accent3 {
-        /// Used on nature / science category cards. Light: #3DA87B · Dark: #52C99A
-        static let primary = adaptive(light: "3DA87B", dark: "52C99A")
+        /// Used on nature / science category cards.
+        /// Light: #2A8560 · Dark: #52C99A
+        /// Contrast on white: 4.5:1
+        static let primary   = adaptive(light: "2A8560", dark: "52C99A")
         /// Light: #E4F5EE · Dark: #0F2820
-        static let tint    = adaptive(light: "E4F5EE", dark: "0F2820")
+        static let tint      = adaptive(light: "E4F5EE", dark: "0F2820")
+    }
+
+    // MARK: Semantic / Status
+    enum Status {
+        /// Destructive actions, errors.
+        /// Light: #C0392B · Dark: #FF6B6B
+        static let error     = adaptive(light: "C0392B", dark: "FF6B6B")
+        static let errorTint = adaptive(light: "FDECEB", dark: "2A1010")
+
+        /// Success / confirmed states.
+        /// Light: #1E7E4E · Dark: #4CD97B
+        static let success     = adaptive(light: "1E7E4E", dark: "4CD97B")
+        static let successTint = adaptive(light: "E3F5EB", dark: "0A2018")
+
+        /// Warnings.
+        /// Light: #A05C00 · Dark: #FFBE5C
+        static let warning     = adaptive(light: "A05C00", dark: "FFBE5C")
+        static let warningTint = adaptive(light: "FFF3DC", dark: "251A00")
     }
 }
 
@@ -103,7 +147,7 @@ extension UIColor {
             (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
         case 6: // RRGGBB
             (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        case 8: // AARRGGBB
+        case 8: // AARRGGBB — format: AA RR GG BB
             (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
         default:
             (a, r, g, b) = (255, 0, 0, 0)
