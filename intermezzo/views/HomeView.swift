@@ -57,122 +57,124 @@ struct HomeView: View {
     }
     
     var body: some View {
-        ZStack {
-            DSColors.Background.primary
-                .ignoresSafeArea()
-            
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    // Subtle marker to ensure transitions trigger on rotation
-                    Color.clear
-                        .frame(height: 0)
-                        .id("rotation-trigger-\(rotation.effectiveOffset)")
-                    // Header Section
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(greetingText)
-                            .font(.callout.bold())
-                            .foregroundStyle(DSColors.Accent.primary)
-                        
-                        Text("Intermezzos")
-                            .font(.largeTitle.bold())
-                            .foregroundStyle(DSColors.Text.primary)
-                    }
-                    .padding(.horizontal, 18)
-                    
-                    // Hero Card
-                    if let hero = heroFact {
-                        CardHeroComponent(fact: hero)
-                            .padding(.horizontal, 18)
-                            .id("hero-\(rotation.effectiveOffset)")
-                            .transition(.asymmetric(
-                                insertion: .move(edge: .trailing).combined(with: .opacity),
-                                removal: .move(edge: .leading).combined(with: .opacity)
-                            ))
-                            .scrollTransition { content, phase in
-                                content
-                                    .opacity(phase.isIdentity ? 1.0 : 0.8)
-                                    .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
-                            }
-                    } else {
-                        ContentUnavailableView(
-                            "No Facts",
-                            systemImage: "doc.text.magnifyingglass",
-                            description: Text("No facts found for \(selectedGenre)")
-                        )
-                        .frame(height: 238)
+        NavigationStack {
+            ZStack {
+                DSColors.Background.primary
+                    .ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        // Subtle marker to ensure transitions trigger on rotation
+                        Color.clear
+                            .frame(height: 0)
+                            .id("rotation-trigger-\(rotation.effectiveOffset)")
+                        // Header Section
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(greetingText)
+                                .font(.callout.bold())
+                                .foregroundStyle(DSColors.Accent.primary)
+                            
+                            Text("Intermezzos")
+                                .font(.largeTitle.bold())
+                                .foregroundStyle(DSColors.Text.primary)
+                        }
                         .padding(.horizontal, 18)
-                    }
-                    
-                    // Genre Section
-                    GenreComponent(selectedGenre: $selectedGenre, rotationOffset: rotation.effectiveOffset)
-                    
-                    // Recent Section (All tag only)
-                    if selectedGenre == "All", let recent = recentFact {
-                        HStack {
-                            Text("Latest")
+                        
+                        // Hero Card
+                        if let hero = heroFact {
+                            CardHeroComponent(fact: hero)
+                                .padding(.horizontal, 18)
+                                .id("hero-\(rotation.effectiveOffset)")
+                                .transition(.asymmetric(
+                                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                                    removal: .move(edge: .leading).combined(with: .opacity)
+                                ))
+                                .scrollTransition { content, phase in
+                                    content
+                                        .opacity(phase.isIdentity ? 1.0 : 0.8)
+                                        .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
+                                }
+                        } else {
+                            ContentUnavailableView(
+                                "No Facts",
+                                systemImage: "doc.text.magnifyingglass",
+                                description: Text("No facts found for \(selectedGenre)")
+                            )
+                            .frame(height: 238)
+                            .padding(.horizontal, 18)
+                        }
+                        
+                        // Genre Section
+                        GenreComponent(selectedGenre: $selectedGenre, rotationOffset: rotation.effectiveOffset)
+                        
+                        // Recent Section (All tag only)
+                        if selectedGenre == "All", let recent = recentFact {
+                            HStack {
+                                Text("Latest")
+                                    .font(.headline)
+                                    .foregroundStyle(DSColors.Text.primary)
+                                
+                                Spacer()
+                                
+                                NavigationLink {
+                                    AllFactsView()
+                                } label: {
+                                    Text("More")
+                                        .font(.callout.bold())
+                                        .foregroundStyle(DSColors.Accent.primary)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                            .padding(.horizontal, 18)
+                            
+                            CardRecentComponent(fact: recent)
+                                .padding(.horizontal, 18)
+                                .id("recent-\(rotation.effectiveOffset)")
+                                .transition(.asymmetric(
+                                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                                    removal: .move(edge: .leading).combined(with: .opacity)
+                                ))
+                        }
+                        
+                        // Feed Section
+                        if !feedFacts.isEmpty {
+                            Text("Other Intermezzos")
                                 .font(.headline)
                                 .foregroundStyle(DSColors.Text.primary)
+                                .padding(.horizontal, 18)
                             
-                            Spacer()
-                            
-                            Button {
-                                // Action
-                            } label: {
-                                Text("More")
-                                    .font(.callout.bold())
-                                    .foregroundStyle(DSColors.Accent.primary)
+                            VStack(spacing: 16) {
+                                ForEach(feedFacts) { fact in
+                                    Card(fact: fact)
+                                        .scrollTransition { content, phase in
+                                            content
+                                                .opacity(phase.isIdentity ? 1.0 : 0.8)
+                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
+                                        }
+                                }
                             }
-                            .buttonStyle(.plain)
-                        }
-                        .padding(.horizontal, 18)
-                        
-                        CardRecentComponent(fact: recent)
-                            .padding(.horizontal, 18)
-                            .id("recent-\(rotation.effectiveOffset)")
+                            .id("feed-\(rotation.effectiveOffset)")
                             .transition(.asymmetric(
                                 insertion: .move(edge: .trailing).combined(with: .opacity),
                                 removal: .move(edge: .leading).combined(with: .opacity)
                             ))
-                    }
-                    
-                    // Feed Section
-                    if !feedFacts.isEmpty {
-                        Text("Other Intermezzos")
-                            .font(.headline)
-                            .foregroundStyle(DSColors.Text.primary)
                             .padding(.horizontal, 18)
-                        
-                        VStack(spacing: 16) {
-                            ForEach(feedFacts) { fact in
-                                Card(fact: fact)
-                                    .scrollTransition { content, phase in
-                                        content
-                                            .opacity(phase.isIdentity ? 1.0 : 0.8)
-                                            .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
-                                    }
-                            }
                         }
-                        .id("feed-\(rotation.effectiveOffset)")
-                        .transition(.asymmetric(
-                            insertion: .move(edge: .trailing).combined(with: .opacity),
-                            removal: .move(edge: .leading).combined(with: .opacity)
-                        ))
-                        .padding(.horizontal, 18)
                     }
+                    .padding(.vertical, 20)
                 }
-                .padding(.vertical, 20)
+                .refreshable {
+                    try? await Task.sleep(nanoseconds: 300_000_000)
+                    rotation.advanceRotation(by: 3)
+                }
             }
-            .refreshable {
-                try? await Task.sleep(nanoseconds: 300_000_000)
-                rotation.advanceRotation(by: 3)
+            .animation(.spring(response: 0.35, dampingFraction: 0.82), value: selectedGenre)
+            .animation(.easeInOut(duration: 0.6), value: rotation.effectiveOffset)
+            .onAppear { rotation.startRotating() }
+            .onDisappear { rotation.stopRotating() }
+            .onChange(of: selectedGenre) { _, _ in
+                rotation.resetSession()
             }
-        }
-        .animation(.spring(response: 0.35, dampingFraction: 0.82), value: selectedGenre)
-        .animation(.easeInOut(duration: 0.6), value: rotation.effectiveOffset)
-        .onAppear { rotation.startRotating() }
-        .onDisappear { rotation.stopRotating() }
-        .onChange(of: selectedGenre) { _, _ in
-            rotation.resetSession()
         }
     }
 }

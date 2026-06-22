@@ -41,6 +41,12 @@ struct SplashScreenView: View {
                     endRadius: max(geo.size.width, geo.size.height) * 0.65
                 )
 
+                LinearGradient(
+                    colors: [.black.opacity(0.45), .black.opacity(0.15), .black.opacity(0.55)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+
                 // Character — scale to screen, origin at SVG center (512, 520)
                 let s = min(geo.size.width, geo.size.height) / 1024
                 let ox = geo.size.width / 2
