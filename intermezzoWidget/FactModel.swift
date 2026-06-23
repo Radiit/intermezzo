@@ -33,6 +33,10 @@ public struct Fact: Codable, Identifiable, Hashable {
     public let sources: [FactSource]?
     public let sourceVerified: Bool? = nil  // nil = pre-existing, true = URL verified, false = unreachable
     
+    enum CodingKeys: String, CodingKey {
+        case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
+    }
+    
     // Computed property for topic badge (uppercase)
     public var displayTopic: String {
         topic.uppercased()
