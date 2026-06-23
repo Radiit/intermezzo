@@ -77,7 +77,7 @@ public class FactLoader {
     // MARK: - URLs
     private static let remoteURL = URL(string:
         "https://raw.githubusercontent.com/radityaaydin/intermezzo/main/intermezzo/viewmodels/facts.json"
-    )!
+    )
     private static let appGroupID = "group.app.intermezzo"
     
     private static let cacheURL: URL = {
