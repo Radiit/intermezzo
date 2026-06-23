@@ -24,6 +24,9 @@ struct intermezzoApp: App {
                     .environment(bookmarkManager)
             }
             .onAppear {
+                Task {
+                    await FactLoader.shared.fetchRemoteIfNewer()
+                }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
                     withAnimation(.easeOut(duration: 0.4)) {
                         showSplash = false

@@ -76,3 +76,6 @@ fastlane/test_output
 # the libCodeInjection.dylib file somewhere in the project. This path
 # should be excluded.
 iOSInjectionProject/
+
+# CodeWhale agent state
+.deepseek/

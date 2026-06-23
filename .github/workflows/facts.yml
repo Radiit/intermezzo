@@ -1,0 +1,43 @@
+name: Generate Weekly Facts
+
+on:
+  schedule:
+    # Every Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+  # Manual trigger for testing
+  workflow_dispatch:
+  # Test branch — runs on push so we can verify before merging to prod
+  push:
+    branches:
+      - feat/auto-facts
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generate facts
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python scripts/generate_facts.py
+
+      - name: Auto-commit changes
+        if: success()
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: auto-generate weekly facts [skip ci]'
+          file_pattern: 'intermezzo/viewmodels/facts.json'
+          commit_user_name: 'intermezzo-bot'
+          commit_user_email: 'bot@intermezzo.app'

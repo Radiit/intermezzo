@@ -73,42 +73,60 @@ public struct FactData: Codable {
 public class FactLoader {
     public static let shared = FactLoader()
     
-    public let facts: [Fact]
-    public let categories: [Category]
-    private let categoryMap: [String: Category]
+    // MARK: - URLs
+    private static let remoteURL = URL(string:
+        "https://raw.githubusercontent.com/radityaaydin/intermezzo/main/intermezzo/viewmodels/facts.json"
+    )!
+    private static let appGroupID = "group.app.intermezzo"
+    
+    private static let cacheURL: URL = {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return docs.appendingPathComponent("facts.json")
+    }()
+    
+    private static let appGroupURL: URL? = {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID)?
+            .appendingPathComponent("facts.json")
+    }()
+    
+    // MARK: - State
+    public private(set) var facts: [Fact] = []
+    public private(set) var categories: [Category] = []
+    private var categoryMap: [String: Category] = [:]
     
     private init() {
+        loadFromBestSource()
+    }
+    
+    // MARK: - Loading
+    
+    private func loadFromBestSource() {
         var foundURL: URL? = nil
         
-        // 1. Try class bundle
-        let classBundle = Bundle(for: FactLoader.self)
-        if let url = classBundle.url(forResource: "facts", withExtension: "json") {
+        // 1. App Group container (populated by main app fetch)
+        if let url = Self.appGroupURL, FileManager.default.fileExists(atPath: url.path) {
             foundURL = url
         }
         
-        // 2. Try main bundle
+        // 2. Documents cache
+        if foundURL == nil, FileManager.default.fileExists(atPath: Self.cacheURL.path) {
+            foundURL = Self.cacheURL
+        }
+        
+        // 3. Class bundle (widget target)
+        if foundURL == nil {
+            let classBundle = Bundle(for: FactLoader.self)
+            if let url = classBundle.url(forResource: "facts", withExtension: "json") {
+                foundURL = url
+            }
+        }
+        
+        // 4. Main bundle
         if foundURL == nil, let url = Bundle.main.url(forResource: "facts", withExtension: "json") {
             foundURL = url
         }
         
-        // 3. Try absolute path fallback for local simulator/preview (Instant & safe)
-        #if targetEnvironment(simulator)
-        if foundURL == nil {
-            let paths = [
-                "/Users/radityaaydin/repos/intermezzo/intermezzoWidget/facts.json",
-                "/Users/radityaaydin/repos/intermezzo/intermezzo/viewmodels/facts.json"
-            ]
-            for path in paths {
-                if FileManager.default.fileExists(atPath: path) {
-                    foundURL = URL(fileURLWithPath: path)
-                    break
-                }
-            }
-        }
-        #endif
-        
         guard let url = foundURL else {
-            print("Error: facts.json not found in any bundle or fallback path")
             self.facts = []
             self.categories = []
             self.categoryMap = [:]
@@ -117,13 +135,12 @@ public class FactLoader {
         
         do {
             let data = try Data(contentsOf: url)
-            let decoder = JSONDecoder()
-            let decodedData = try decoder.decode(FactData.self, from: data)
-            self.facts = decodedData.delivered
-            self.categories = decodedData.categories
+            let decoded = try JSONDecoder().decode(FactData.self, from: data)
+            self.facts = decoded.delivered
+            self.categories = decoded.categories
             
             var map: [String: Category] = [:]
-            for category in decodedData.categories {
+            for category in decoded.categories {
                 map[category.id] = category
             }
             self.categoryMap = map
@@ -132,6 +149,44 @@ public class FactLoader {
             self.facts = []
             self.categories = []
             self.categoryMap = [:]
+        }
+    }
+    
+    // MARK: - Remote Fetch
+    
+    /// Fetches facts.json from GitHub Raw. If remote version is newer than cache,
+    /// saves to both Documents cache and App Group container, then reloads.
+    public func fetchRemoteIfNewer() async {
+        guard let url = Self.remoteURL else { return }
+        
+        do {
+            let (data, response) = try await URLSession.shared.data(from: url)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return }
+            
+            let remote = try JSONDecoder().decode(FactData.self, from: data)
+            
+            // Check version: only reload if remote is newer
+            let currentVersion: Int
+            if let cacheData = try? Data(contentsOf: Self.cacheURL),
+               let cached = try? JSONDecoder().decode(FactData.self, from: cacheData) {
+                currentVersion = cached.version
+            } else {
+                currentVersion = 0
+            }
+            
+            guard remote.version > currentVersion else { return }
+            
+            // Save to cache + App Group
+            try data.write(to: Self.cacheURL, options: .atomic)
+            if let appGroup = Self.appGroupURL {
+                try data.write(to: appGroup, options: .atomic)
+            }
+            
+            // Reload
+            loadFromBestSource()
+            
+        } catch {
+            print("FactLoader: fetch error — \(error)")
         }
     }
     
@@ -155,7 +210,7 @@ extension Color {
         case 8: // ARGB (32-bit)
             (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
         default:
-            (a, r, g, b) = (1, 1, 1, 0)
+            (a, r, g, b) = (255, 0, 0, 0)
         }
 
         self.init(
