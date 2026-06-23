@@ -53,6 +53,17 @@ struct Card: View {
                         .background(DSColors.Surface.secondary)
                         .clipShape(Capsule())
                     
+                    // Unverified source badge
+                    if fact.sourceVerified == false {
+                        Label("Unverified", systemImage: "exclamationmark.triangle")
+                            .font(.caption2.bold())
+                            .foregroundColor(DSColors.Status.warning)
+                            .padding(.horizontal, 10)
+                            .frame(height: 26)
+                            .background(DSColors.Status.warningTint)
+                            .clipShape(Capsule())
+                    }
+                    
                     Spacer()
                     
                     // Action Buttons

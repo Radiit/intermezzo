@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1003,6 +1003,203 @@
       ],
       "deliveredAt": [
         "2026-03-24T10:21:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "rubber-hand-illusion",
+      "categoryId": "psychology-perception",
+      "topic": "Body Ownership Illusions",
+      "fact": "The rubber hand illusion demonstrates how easily the brain can be tricked into perceiving a fake hand as part of the body. By simultaneously stroking a visible rubber hand and the participant's hidden real hand, the brain integrates the visual and tactile cues, creating a sense of ownership over the rubber hand. This illusion reveals that body ownership is not fixed but constructed by multisensory integration.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Rubber_hand_illusion",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:35.870862+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "deepest-ocean-point-mariana-trench",
+      "categoryId": "earth-ocean",
+      "topic": "Oceanography/Deep Sea",
+      "fact": "The deepest point in the ocean, the Challenger Deep in the Mariana Trench, reaches about 10,994 meters (36,070 feet) below sea level. At this depth, the pressure is over 1,000 times atmospheric pressure, yet life exists there, including xenophyophores, amphipods, and even snailfish. For comparison, if Mount Everest were placed at the bottom, its summit would still be more than 2 kilometers underwater.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Challenger_Deep",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:38.517385+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "blindsight-vision-without-awareness",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Visual Perception",
+      "fact": "People with blindsight, caused by damage to the primary visual cortex, can accurately navigate an obstacle course or catch a ball without consciously seeing anything. Their eyes still send signals to other brain regions, enabling 'unconscious' vision. This phenomenon reveals that visual awareness and visual processing are separate functions in the brain.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Blindsight",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:41.158361+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "axolotl-regeneration-genome",
+      "categoryId": "life-sciences",
+      "topic": "Regenerative Biology/Axolotl",
+      "fact": "The axolotl, a type of salamander, can regenerate entire limbs, parts of its brain, heart, and even sections of its spinal cord with perfect function and no scarring. Its genome is 10 times larger than the human genome, and scientists have identified a key gene called 'pax3' that is crucial for this regeneration. Understanding this process could one day lead to breakthroughs in human regenerative medicine.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Axolotl",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:43.783468+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "cancer-killed-by-cold",
+      "categoryId": "medicine-health",
+      "topic": "Oncology/Cryoablation",
+      "fact": "Cryoablation, a treatment that freezes cancer cells to -40°C, can cure certain early-stage cancers like small kidney tumors with a success rate over 90%. The extreme cold forms ice crystals that rupture cell membranes and trigger apoptosis, effectively killing the tumor without major surgery.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Cryoablation",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:46.804479+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "lycurgus-cup-nanotechnology",
+      "categoryId": "history-archaeology",
+      "topic": "Ancient Technology/Nanotechnology",
+      "fact": "The Lycurgus Cup, a 4th-century Roman glass cup, changes color from green to red depending on the angle of light. This effect is due to nanoparticles of gold and silver suspended in the glass, making it one of the earliest known examples of nanotechnology. The cup is on display at the British Museum.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lycurgus_Cup",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:49.003554+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "jupiter-core-dilution",
+      "categoryId": "space-physics",
+      "topic": "Planetary Science/Gas Giants",
+      "fact": "Jupiter's core is not solid but a diffuse, fuzzy mixture of rock and metallic hydrogen, spanning about half the planet's radius. This surprising structure challenges the traditional model of gas giants with small, solid cores, and was revealed by data from NASA's Juno spacecraft. The core's dilution suggests that Jupiter may have collided with a massive protoplanet early in its history.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Jupiter#Core",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nasa.gov/feature/jpl/nasa-s-juno-mission-reveals-jupiter-s-diluted-core",
+          "domain": "nasa.gov",
+          "faviconUrl": "https://www.nasa.gov/favicon.ico",
+          "publicationName": "NASA",
+          "publicationYear": "2020"
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:52.415344+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "first-virus-computer-repair",
+      "categoryId": "technology-computing",
+      "topic": "Computer Science/Computer Viruses",
+      "fact": "The first computer virus, 'Elk Cloner,' was created in 1982 by 15-year-old high school student Rich Skrenta as a prank. It spread via floppy disks on Apple II systems and displayed a poem on infected machines. This was before the term 'virus' was even coined for malicious software.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Elk_Cloner",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:55.254039+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "borwein-integral-pattern-break",
+      "categoryId": "mathematics-logic",
+      "topic": "Calculus/Patterns in Integrals",
+      "fact": "The Borwein integral appears to follow a pattern where the product of sinc functions equals π/2, but the pattern breaks at the 8th step. For the integral ∫₀^∞ ∏_{k=0}^{n} sin(a_k x)/(a_k x) dx with a_k = 1/(2k+1), the result is π/2 for n=0 through 6, but for n=7 it is slightly less. This surprising counterexample warns against trusting apparent patterns in mathematics.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Borwein_integral",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:04:58.337879+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "nitinol-shape-memory-alloy",
+      "categoryId": "materials-chemistry",
+      "topic": "Materials Science/Shape Memory Alloys",
+      "fact": "Nitinol, a nickel-titanium alloy discovered in 1965, can 'remember' a pre-set shape. After being bent or deformed, it returns to its original shape when heated above a specific temperature. This shape-memory effect is due to a reversible phase transformation between martensite and austenite crystal structures. Nitinol is used in stents, eyeglass frames, and even spacecraft antennas that unfold in space.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Nitinol",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "deliveredAt": [
+        "2026-06-23T18:05:01.709412+08:00"
       ],
       "count": 1
     }

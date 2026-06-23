@@ -59,6 +59,16 @@ struct CardHeroComponent: View {
                     Text("\(sourcesCount) sources\(dateStr.isEmpty ? "" : " • " + dateStr)")
                         .font(.caption)
                         .foregroundColor(DSColors.Text.onAccent)
+                    
+                    if fact.sourceVerified == false {
+                        Label("Unverified", systemImage: "exclamationmark.triangle")
+                            .font(.caption2.bold())
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 10)
+                            .frame(height: 26)
+                            .background(DSColors.Status.warning.opacity(0.35))
+                            .clipShape(Capsule())
+                    }
                 }
             }
             .padding(.vertical, 38)

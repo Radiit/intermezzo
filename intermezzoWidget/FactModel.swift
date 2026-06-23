@@ -31,6 +31,7 @@ public struct Fact: Codable, Identifiable, Hashable {
     public let deliveredAt: [String]
     public let count: Int
     public let sources: [FactSource]?
+    public let sourceVerified: Bool? = nil  // nil = pre-existing, true = URL verified, false = unreachable
     
     // Computed property for topic badge (uppercase)
     public var displayTopic: String {

@@ -19,6 +19,7 @@ import time
 import random
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from typing import Optional
 
 from openai import OpenAI
 
@@ -132,7 +133,7 @@ def generate_one_fact(
     category_id: str,
     category_name: str,
     existing_ids: set,
-) -> dict | None:
+) -> Optional[dict]:
     """Generate a single fact. Returns None after MAX_RETRIES failures."""
     for attempt in range(1, MAX_RETRIES + 1):
         try:
@@ -174,7 +175,7 @@ def generate_one_fact(
             tz = timezone(timedelta(hours=8))  # Asia/Makassar
             fact["deliveredAt"] = [datetime.now(tz).isoformat()]
             fact["count"] = 1
-            fact["_source_verified"] = source_ok  # internal flag, stripped before save
+            fact["sourceVerified"] = source_ok  # persisted to facts.json, surfaces to UI
 
             return fact
 
@@ -212,7 +213,7 @@ def main() -> None:
         print(f"  [{category_name}]")
         fact = generate_one_fact(client, category_id, category_name, existing_ids)
         if fact:
-            source_status = "✓" if fact.pop("_source_verified", False) else "⚠ unverified"
+            source_status = "✓" if fact.get("sourceVerified", False) else "⚠ unverified"
             new_facts.append(fact)
             existing_ids.add(fact["id"])
             print(f"    {source_status} {fact['id']}")
