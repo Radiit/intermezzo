@@ -108,6 +108,22 @@ def load_facts() -> dict:
         return json.load(f)
 
 
+# Shape of facts.json. Bump ONLY on incompatible changes, together with
+# FactStore.supportedSchemaVersion in intermezzoWidget/FactModel.swift and the
+# Fact / FactData models + CodingKeys. Older app builds ignore data whose
+# schemaVersion is higher than they support. `version` is the content revision.
+SCHEMA_VERSION = 1
+
+
+def ensure_schema(data: dict) -> None:
+    """Stamp schemaVersion; refuse to write into a file with a newer schema."""
+    current = data.get("schemaVersion", 1)
+    if current > SCHEMA_VERSION:
+        print(f"ERROR: facts.json schemaVersion {current} > script SCHEMA_VERSION {SCHEMA_VERSION}")
+        sys.exit(1)
+    data["schemaVersion"] = SCHEMA_VERSION
+
+
 def save_facts(data: dict) -> None:
     """Write facts.json preserving indentation."""
     with open(FACTS_FILE, "w") as f:
@@ -197,6 +213,7 @@ def main() -> None:
     client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL)
 
     data = load_facts()
+    ensure_schema(data)
     existing_ids = {f["id"] for f in data["delivered"]}
     new_facts = []
 

@@ -7,15 +7,20 @@
 
 import Foundation
 import SwiftUI
+import WidgetKit
 
-public struct Category: Codable, Hashable {
+// Model types are explicitly `nonisolated` because the app target defaults to
+// MainActor isolation while the widget target does not. Keeping them
+// nonisolated + Sendable lets us decode off the main thread in both targets.
+
+public nonisolated struct Category: Codable, Hashable, Sendable {
     public let id: String
     public let name: String
     public let color: String
     public let description: String
 }
 
-public struct FactSource: Codable, Hashable {
+public nonisolated struct FactSource: Codable, Hashable, Sendable {
     public let url: String
     public let domain: String
     public let faviconUrl: String?
@@ -23,7 +28,7 @@ public struct FactSource: Codable, Hashable {
     public let publicationYear: String?
 }
 
-public struct Fact: Codable, Identifiable, Hashable {
+public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     public let id: String
     public let categoryId: String
     public let topic: String
@@ -31,22 +36,25 @@ public struct Fact: Codable, Identifiable, Hashable {
     public let deliveredAt: [String]
     public let count: Int
     public let sources: [FactSource]?
-    public let sourceVerified: Bool? = nil  // nil = pre-existing, true = URL verified, false = unreachable
-    
+    // `var`, not `let`: a `let` with an initial value is never decoded by Codable,
+    // so the JSON value was silently dropped. nil = pre-existing, true = URL verified,
+    // false = unreachable.
+    public var sourceVerified: Bool? = nil
+
     enum CodingKeys: String, CodingKey {
         case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
     }
-    
+
     // Computed property for topic badge (uppercase)
     public var displayTopic: String {
         topic.uppercased()
     }
-    
+
     // Computed property for capitalized display title
     public var displayTitle: String {
         id.replacingOccurrences(of: "-", with: " ").uppercased()
     }
-    
+
     // Helper to get sentence detail points
     public var detailPoints: [String] {
         let sentences = fact.components(separatedBy: ". ")
@@ -57,144 +65,297 @@ public struct Fact: Codable, Identifiable, Hashable {
                 sentence.hasSuffix(".") ? sentence : sentence + "."
             }
     }
-    
+
     // Computed property for category color hex code
-    public var categoryColorHex: String {
+    @MainActor public var categoryColorHex: String {
         FactLoader.shared.categoryColor(for: categoryId)
     }
-    
+
     // SwiftUI Color computed property
-    public var color: Color {
+    @MainActor public var color: Color {
         Color(hex: categoryColorHex)
     }
 }
 
-public struct FactData: Codable {
+public nonisolated struct FactData: Codable, Sendable {
+    /// Shape of the JSON. Bumped only on incompatible changes. Missing = 1.
+    public let schemaVersion: Int
+    /// Content revision. Bumped by `generate_facts.py` on every new batch.
     public let version: Int
     public let categories: [Category]
     public let delivered: [Fact]
+
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion, version, categories, delivered
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? 1
+        version = try c.decode(Int.self, forKey: .version)
+        categories = try c.decode([Category].self, forKey: .categories)
+        delivered = try c.decode([Fact].self, forKey: .delivered)
+    }
 }
 
-public class FactLoader {
-    public static let shared = FactLoader()
-    
-    // MARK: - URLs
-    private static let remoteURL = URL(string:
+// MARK: - Store (files + network, no UI state)
+
+/// File and network access for facts.json. Nonisolated so both the app
+/// (via `FactLoader`) and the widget's `TimelineProvider` can use it off the main thread.
+public nonisolated enum FactStore {
+    /// Highest `schemaVersion` this build understands. Remote data with a higher
+    /// value is ignored until the app is updated.
+    public static let supportedSchemaVersion = 1
+
+    static let appGroupID = "group.app.intermezzo"
+    private static let productionURL = URL(string:
         "https://raw.githubusercontent.com/radityaaydin/intermezzo/main/intermezzo/viewmodels/facts.json"
     )
-    private static let appGroupID = "group.app.intermezzo"
-    
-    private static let cacheURL: URL = {
+    private static let etagKey = "FactStore.remoteETag"
+    private static let lastCheckKey = "FactStore.lastRemoteCheck"
+
+    /// Remote source. In DEBUG builds it can be overridden for testing with the
+    /// launch argument `-FactsRemoteURL http://localhost:8000/facts.json`.
+    static var remoteURL: URL? {
+        #if DEBUG
+        if let override = UserDefaults.standard.string(forKey: "FactsRemoteURL"),
+           let url = URL(string: override) {
+            return url
+        }
+        #endif
+        return productionURL
+    }
+
+    /// Shared between app and widget when the App Group is entitled.
+    private static var sharedDefaults: UserDefaults {
+        UserDefaults(suiteName: appGroupID) ?? .standard
+    }
+
+    static var cacheURL: URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         return docs.appendingPathComponent("facts.json")
-    }()
-    
-    private static let appGroupURL: URL? = {
+    }
+
+    static var appGroupURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID)?
             .appendingPathComponent("facts.json")
-    }()
-    
+    }
+
+    /// Time of the last successful response (200 or 304) from the remote.
+    public static var lastRemoteCheck: Date? {
+        sharedDefaults.object(forKey: lastCheckKey) as? Date
+    }
+
+    public static func isRemoteCheckStale(maxAge: TimeInterval) -> Bool {
+        guard let last = lastRemoteCheck else { return true }
+        return Date().timeIntervalSince(last) >= maxAge
+    }
+
+    // MARK: Local
+
+    private final class BundleToken {}
+
+    /// Reads every local copy (App Group, Documents, bundles) and returns the one
+    /// with the highest content `version`. Picking the max (instead of the first
+    /// file found) means an app update that ships newer bundled data wins over a
+    /// stale cache.
+    public static func loadBestLocal() -> FactData? {
+        var candidates: [URL] = []
+        if let url = appGroupURL { candidates.append(url) }
+        candidates.append(cacheURL)
+        if let url = Bundle(for: BundleToken.self).url(forResource: "facts", withExtension: "json") {
+            candidates.append(url)
+        }
+        if let url = Bundle.main.url(forResource: "facts", withExtension: "json") {
+            candidates.append(url)
+        }
+
+        var best: FactData?
+        for url in candidates where FileManager.default.fileExists(atPath: url.path) {
+            do {
+                let data = try Data(contentsOf: url)
+                guard let decoded = try decodeSupported(data) else {
+                    print("FactStore: skipping \(url.lastPathComponent) — unsupported schema")
+                    continue
+                }
+                if decoded.version > (best?.version ?? Int.min) {
+                    best = decoded
+                }
+            } catch {
+                print("FactStore: error decoding \(url.path): \(error)")
+            }
+        }
+        return best
+    }
+
+    private struct Header: Decodable {
+        let schemaVersion: Int?
+    }
+
+    /// Decodes facts.json, or returns nil when its schema is newer than this build
+    /// supports. The schema is checked first with a tiny header decode, so an
+    /// incompatible future shape is rejected instead of throwing.
+    static func decodeSupported(_ data: Data) throws -> FactData? {
+        let header = try JSONDecoder().decode(Header.self, from: data)
+        guard (header.schemaVersion ?? 1) <= supportedSchemaVersion else { return nil }
+        return try JSONDecoder().decode(FactData.self, from: data)
+    }
+
+    // MARK: Remote
+
+    public enum RemoteResult: Sendable {
+        /// 304 — the stored ETag still matches.
+        case notModified
+        /// 200, but not newer than what is already loaded.
+        case notNewer(remoteVersion: Int)
+        /// 200 with a schemaVersion this build cannot read.
+        case unsupportedSchema
+        /// New data was written to disk.
+        case updated(FactData)
+    }
+
+    public enum FetchError: Error {
+        case noURL
+        case badStatus(Int)
+    }
+
+    /// Conditional GET (If-None-Match). On newer, supported data it writes to the
+    /// App Group container and the Documents cache. Runs off the main actor.
+    @concurrent
+    public static func fetchRemote(currentVersion: Int) async throws -> RemoteResult {
+        guard let url = remoteURL else { throw FetchError.noURL }
+
+        // Ignore URLCache so our own ETag logic decides; otherwise URLSession can
+        // turn a 304 into a cached 200 and we would re-decode every time.
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        let defaults = sharedDefaults
+        if let etag = defaults.string(forKey: etagKey) {
+            request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+        }
+
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw FetchError.badStatus(-1) }
+
+        if http.statusCode == 304 {
+            defaults.set(Date(), forKey: lastCheckKey)
+            return .notModified
+        }
+        guard http.statusCode == 200 else { throw FetchError.badStatus(http.statusCode) }
+
+        guard let remote = try decodeSupported(data) else {
+            // Do not store the ETag: once the app supports this schema it must
+            // download the body again instead of getting a 304.
+            defaults.set(Date(), forKey: lastCheckKey)
+            return .unsupportedSchema
+        }
+
+        if remote.version > currentVersion {
+            try persist(data)
+        }
+
+        // Store the ETag only after the body is safely on disk (or not needed).
+        if let etag = http.value(forHTTPHeaderField: "ETag") {
+            defaults.set(etag, forKey: etagKey)
+        }
+        defaults.set(Date(), forKey: lastCheckKey)
+
+        return remote.version > currentVersion ? .updated(remote) : .notNewer(remoteVersion: remote.version)
+    }
+
+    private static func persist(_ data: Data) throws {
+        if let appGroup = appGroupURL {
+            try data.write(to: appGroup, options: .atomic)
+        }
+        try data.write(to: cacheURL, options: .atomic)
+    }
+}
+
+// MARK: - Loader (observable UI state)
+
+@MainActor
+@Observable
+public final class FactLoader {
+    public static let shared = FactLoader()
+
+    /// Foreground refresh throttle (app). Cold launch always checks.
+    public nonisolated static let foregroundRefreshInterval: TimeInterval = 6 * 60 * 60
+
     // MARK: - State
     public private(set) var facts: [Fact] = []
     public private(set) var categories: [Category] = []
-    private var categoryMap: [String: Category] = [:]
-    
+    /// Content version of the data currently shown.
+    public private(set) var version: Int = 0
+
+    @ObservationIgnored private var categoryMap: [String: Category] = [:]
+    @ObservationIgnored private var inFlight: Task<Void, Never>?
+
     private init() {
-        loadFromBestSource()
+        if let data = FactStore.loadBestLocal() {
+            apply(data)
+        } else {
+            print("FactLoader: no local facts.json found")
+        }
     }
-    
-    // MARK: - Loading
-    
-    private func loadFromBestSource() {
-        var foundURL: URL? = nil
-        
-        // 1. App Group container (populated by main app fetch)
-        if let url = Self.appGroupURL, FileManager.default.fileExists(atPath: url.path) {
-            foundURL = url
+
+    private func apply(_ data: FactData) {
+        facts = data.delivered
+        categories = data.categories
+        version = data.version
+        categoryMap = Dictionary(data.categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    // MARK: - Remote Fetch
+
+    /// Fetches only if the last successful remote check is older than `maxAge`.
+    public func refreshIfStale(maxAge: TimeInterval = FactLoader.foregroundRefreshInterval) async {
+        var maxAge = maxAge
+        #if DEBUG
+        // Testing: `-FactsRefreshInterval 0` checks on every foreground.
+        if let override = UserDefaults.standard.object(forKey: "FactsRefreshInterval") as? String,
+           let seconds = TimeInterval(override) {
+            maxAge = seconds
         }
-        
-        // 2. Documents cache
-        if foundURL == nil, FileManager.default.fileExists(atPath: Self.cacheURL.path) {
-            foundURL = Self.cacheURL
-        }
-        
-        // 3. Class bundle (widget target)
-        if foundURL == nil {
-            let classBundle = Bundle(for: FactLoader.self)
-            if let url = classBundle.url(forResource: "facts", withExtension: "json") {
-                foundURL = url
-            }
-        }
-        
-        // 4. Main bundle
-        if foundURL == nil, let url = Bundle.main.url(forResource: "facts", withExtension: "json") {
-            foundURL = url
-        }
-        
-        guard let url = foundURL else {
-            self.facts = []
-            self.categories = []
-            self.categoryMap = [:]
+        #endif
+        guard FactStore.isRemoteCheckStale(maxAge: maxAge) else { return }
+        await fetchRemoteIfNewer()
+    }
+
+    /// Conditional fetch of facts.json. If the remote content version is newer than
+    /// the one loaded, it is saved, published to observers and the widget is reloaded.
+    /// Concurrent calls share one request.
+    public func fetchRemoteIfNewer() async {
+        if let inFlight {
+            await inFlight.value
             return
         }
-        
-        do {
-            let data = try Data(contentsOf: url)
-            let decoded = try JSONDecoder().decode(FactData.self, from: data)
-            self.facts = decoded.delivered
-            self.categories = decoded.categories
-            
-            var map: [String: Category] = [:]
-            for category in decoded.categories {
-                map[category.id] = category
-            }
-            self.categoryMap = map
-        } catch {
-            print("Error decoding facts.json: \(error)")
-            self.facts = []
-            self.categories = []
-            self.categoryMap = [:]
-        }
+        let task = Task { await performFetch() }
+        inFlight = task
+        await task.value
+        inFlight = nil
     }
-    
-    // MARK: - Remote Fetch
-    
-    /// Fetches facts.json from GitHub Raw. If remote version is newer than cache,
-    /// saves to both Documents cache and App Group container, then reloads.
-    public func fetchRemoteIfNewer() async {
-        guard let url = Self.remoteURL else { return }
-        
+
+    private func performFetch() async {
         do {
-            let (data, response) = try await URLSession.shared.data(from: url)
-            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return }
-            
-            let remote = try JSONDecoder().decode(FactData.self, from: data)
-            
-            // Check version: only reload if remote is newer
-            let currentVersion: Int
-            if let cacheData = try? Data(contentsOf: Self.cacheURL),
-               let cached = try? JSONDecoder().decode(FactData.self, from: cacheData) {
-                currentVersion = cached.version
-            } else {
-                currentVersion = 0
+            // Network + decode run off the main actor (@concurrent); only the
+            // Sendable FactData result comes back here.
+            let result = try await FactStore.fetchRemote(currentVersion: version)
+            switch result {
+            case .updated(let data):
+                apply(data)
+                WidgetCenter.shared.reloadAllTimelines()
+                print("FactLoader: updated to version \(data.version)")
+            case .notModified:
+                print("FactLoader: remote not modified (304)")
+            case .notNewer(let remoteVersion):
+                print("FactLoader: remote version \(remoteVersion) is not newer than \(version)")
+            case .unsupportedSchema:
+                print("FactLoader: remote schemaVersion newer than supported (\(FactStore.supportedSchemaVersion)); ignored")
             }
-            
-            guard remote.version > currentVersion else { return }
-            
-            // Save to cache + App Group
-            try data.write(to: Self.cacheURL, options: .atomic)
-            if let appGroup = Self.appGroupURL {
-                try data.write(to: appGroup, options: .atomic)
-            }
-            
-            // Reload
-            loadFromBestSource()
-            
         } catch {
             print("FactLoader: fetch error — \(error)")
         }
     }
-    
+
     public func categoryColor(for id: String) -> String {
         return categoryMap[id]?.color ?? "#6B5CFF" // Fallback color
     }

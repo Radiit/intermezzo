@@ -20,11 +20,14 @@ public final class FactRotationService {
         recalculateDailyOffset()
         let interval: TimeInterval = 30
         timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
-            guard let self else { return }
-            let factCount = FactLoader.shared.facts.count
-            guard factCount > 0 else { return }
-            sessionOffset += 1
-            effectiveOffset = (dailyOffset + sessionOffset) % factCount
+            // Scheduled on the main run loop, so the callback runs on the main actor.
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                let factCount = FactLoader.shared.facts.count
+                guard factCount > 0 else { return }
+                self.sessionOffset += 1
+                self.effectiveOffset = (self.dailyOffset + self.sessionOffset) % factCount
+            }
         }
         timer?.tolerance = interval * 0.1
     }
