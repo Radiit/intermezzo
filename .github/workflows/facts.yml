@@ -1,8 +1,15 @@
 name: Generate Weekly Facts
 
-# Weekly batch → pull request → human review → merge to main.
+# Weekly batch → pull request → validation → automatic merge to main.
+# There is no human review; validate_facts.py is the gate, and every batch stays
+# in git history as a PR that is easy to revert.
 # The app downloads facts.json from main, so merging the PR is what publishes it.
-# Facts carry future deliveredAt dates (one per day); the app hides them until then.
+# Weekly facts carry future deliveredAt dates (one per day); the app hides them until then.
+#
+# Modes (workflow_dispatch input `mode`; schedules pick one automatically):
+#   weekly   7 new facts, released one per day         (Mondays 00:00 UTC)
+#   backfill `count` new facts, visible at once        (manual, to fill the pool)
+#   recheck  re-verify sources of facts not checked in 90 days (1st of month, 02:00 UTC)
 #
 # One-time repo setting required:
 #   Settings → Actions → General → Workflow permissions →
@@ -14,9 +21,19 @@ name: Generate Weekly Facts
 
 on:
   schedule:
-    # Every Monday at 00:00 UTC (08:00 WITA). The batch starts releasing the next day.
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * 1'   # weekly batch
+    - cron: '0 2 1 * *'   # monthly source re-check
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to run'
+        type: choice
+        options: [weekly, backfill, recheck]
+        default: weekly
+      count:
+        description: 'Facts to add (backfill only, 1-50)'
+        type: number
+        default: 20
 
 permissions:
   contents: write
@@ -30,7 +47,9 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    env:
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 2 1 * *' && 'recheck' || 'weekly') }}
 
     steps:
       - name: Checkout main
@@ -46,6 +65,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
+      - name: Run script tests
+        run: python -m unittest discover -s scripts/tests -t scripts
+
       - name: Keep a copy of the current facts.json
         run: cp intermezzo/viewmodels/facts.json "$RUNNER_TEMP/base.json"
 
@@ -54,7 +76,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FACTS_SUMMARY: ${{ runner.temp }}/summary.md
-        run: python scripts/generate_facts.py
+          BACKFILL_COUNT: ${{ inputs.count }}
+        run: |
+          case "$MODE" in
+            weekly)   python scripts/generate_facts.py ;;
+            backfill) python scripts/generate_facts.py --backfill "${BACKFILL_COUNT:-20}" ;;
+            recheck)  python scripts/recheck_facts.py ;;
+            *) echo "::error::unknown mode $MODE"; exit 1 ;;
+          esac
 
       # PRs opened with GITHUB_TOKEN do not trigger other workflows, so the
       # validation that facts-validate.yml runs on human PRs is repeated here.
@@ -62,17 +91,26 @@ jobs:
         if: steps.generate.outputs.new_count != '0'
         run: python scripts/validate_facts.py --base "$RUNNER_TEMP/base.json"
 
-      - name: Open or update review PR
+      - name: Open or update PR
+        id: cpr
         if: steps.generate.outputs.new_count != '0'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: bot/weekly-facts
           base: main
           add-paths: intermezzo/viewmodels/facts.json
-          commit-message: 'facts: weekly batch v${{ steps.generate.outputs.version }}'
-          title: 'facts: weekly batch v${{ steps.generate.outputs.version }} (${{ steps.generate.outputs.new_count }} new)'
+          commit-message: 'facts: ${{ env.MODE }} batch v${{ steps.generate.outputs.version }}'
+          title: 'facts: ${{ env.MODE }} batch v${{ steps.generate.outputs.version }} (${{ steps.generate.outputs.new_count }} facts)'
           body-path: ${{ runner.temp }}/summary.md
           labels: facts
           author: 'intermezzo-bot <bot@intermezzo.app>'
           committer: 'intermezzo-bot <bot@intermezzo.app>'
           delete-branch: true
+
+      # Validation above is the gate. A merged batch can always be reverted
+      # (bump `version` in the revert, or apps will not re-download).
+      - name: Merge PR
+        if: steps.cpr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --squash --delete-branch

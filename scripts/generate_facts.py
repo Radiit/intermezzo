@@ -15,7 +15,8 @@ rate-limited), then for each candidate:
                  The app hides facts until their deliveredAt date.
 
 Accepted facts are appended to facts.json and `version` is bumped. In CI the
-result is opened as a pull request for human review (see .github/workflows/facts.yml).
+result is opened as a pull request and merged automatically once validation
+passes; there is no human review (see .github/workflows/facts.yml).
 
 Cost: free. GitHub Models gives every account rate-limited inference at no
 cost. A run makes at most ~2 requests per attempt (draft + fact-check).
@@ -30,6 +31,7 @@ Environment variables:
                        (shipped with sourceVerified=false → ⚠ badge in the app)
 """
 
+import argparse
 import difflib
 import json
 import os
@@ -69,7 +71,7 @@ ALLOW_UNVERIFIED = os.environ.get("ALLOW_UNVERIFIED") == "1"
 RELEASE_TZ = timezone(timedelta(hours=8))  # Asia/Makassar
 RELEASE_HOUR = 7                           # facts unlock at 07:00 local time
 
-USER_AGENT = "Intermezzo/1.0 (+https://github.com/radityaaydin/intermezzo)"
+USER_AGENT = "Intermezzo/1.0 (+https://github.com/Radiit/intermezzo)"
 
 CATEGORIES = {
     "space-physics":       "Space & Physics",
@@ -192,7 +194,7 @@ def save_facts(data: dict) -> None:
 # ── Dedup ──────────────────────────────────────────────────────────────────
 
 def normalize(text: str) -> str:
-    return re.sub(r"[^a-z0-9 ]+", " ", text.lower()).strip()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", text.lower())).strip()
 
 
 def find_near_duplicate(candidate: dict, existing: List[dict]) -> Optional[str]:
@@ -206,6 +208,23 @@ def find_near_duplicate(candidate: dict, existing: List[dict]) -> Optional[str]:
         if ratio >= DUPLICATE_THRESHOLD:
             return other["id"]
     return None
+
+
+# ── Model call ─────────────────────────────────────────────────────────────
+
+def chat(client: OpenAI, **kwargs):
+    """chat.completions.create with a clear failure when the endpoint is wrong.
+
+    The OpenAI client returns the raw body as a `str` when the server answers
+    with a non-JSON content type (a wrong URL, a proxy, a login page). Without
+    this check that surfaces as "'str' object has no attribute 'choices'".
+    """
+    response = client.chat.completions.create(**kwargs)
+    if not hasattr(response, "choices"):
+        fail(f"{MODELS_BASE_URL} returned a non-chat response "
+             f"({type(response).__name__}): {str(response)[:300]!r}. "
+             "Check the endpoint URL, the model name and the token's `models: read` permission.")
+    return response
 
 
 # ── Source fact-check ──────────────────────────────────────────────────────
@@ -253,6 +272,22 @@ def fetch_page_text(url: str) -> Optional[str]:
     return text or None
 
 
+MAX_QUOTE_CHARS = 300
+
+
+def trim_quote(quote: str) -> str:
+    """Keep a source quote short: at most MAX_QUOTE_CHARS, cut at a word boundary."""
+    quote = re.sub(r"\s+", " ", quote).strip().strip('"“”')
+    if len(quote) <= MAX_QUOTE_CHARS:
+        return quote
+    cut = quote[: MAX_QUOTE_CHARS - 3].rsplit(" ", 1)[0]
+    return cut + "…"
+
+
+def today_utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 def quote_in_page(quote: str, page_text: str) -> bool:
     """Guard against the checker inventing a quote: it must appear in the page."""
     q = normalize(quote)
@@ -269,7 +304,8 @@ def fact_check(client: OpenAI, fact: dict) -> Tuple[bool, str]:
     if not page_text:
         return False, f"source unreachable: {url}"
 
-    response = client.chat.completions.create(
+    response = chat(
+        client,
         model=MODEL,
         messages=[
             {"role": "system", "content": FACT_CHECK_PROMPT},
@@ -295,7 +331,8 @@ REQUIRED_FIELDS = {"id", "categoryId", "topic", "fact", "sources"}
 
 def generate_candidate(client: OpenAI, category_id: str, category_name: str,
                        existing_topics: List[str]) -> Optional[dict]:
-    response = client.chat.completions.create(
+    response = chat(
+        client,
         model=MODEL,
         messages=[
             {"role": "system", "content": FACT_SYSTEM_PROMPT},
@@ -353,13 +390,13 @@ def write_summary(path: str, data: dict, accepted: List[dict], rejected: List[Tu
     lines = [
         f"## Weekly facts — version {data['version']}",
         "",
-        f"{len(accepted)} new facts, released one per day. Review each claim against its quote before merging.",
+        f"{len(accepted)} new facts, released one per day. This PR is merged automatically once validation passes; each claim is listed with the source quote the checker used.",
         "",
         "| Release | Category | Fact | Source check |",
         "|---|---|---|---|",
     ]
     for f in accepted:
-        rel = f["deliveredAt"][0][:10]
+        rel = f["deliveredAt"][0][:10] if f.get("deliveredAt") else "undated"
         url = f["sources"][0]["url"] if f.get("sources") else ""
         check = "✅" if f.get("sourceVerified") else "⚠️ unverified"
         note = f.pop("_check_note", "").replace("|", "\\|")
@@ -395,7 +432,26 @@ def fail(message: str) -> None:
 FATAL_STATUS = {401, 402, 403, 404}
 
 
-def main() -> None:
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Generate new Intermezzo facts.")
+    parser.add_argument(
+        "--backfill", type=int, metavar="N",
+        help="Add up to N facts that are visible immediately (no release date). "
+             "Used to fill the pool; ignores the scheduled-ahead buffer.")
+    args = parser.parse_args(argv)
+    if args.backfill is not None and not 1 <= args.backfill <= 50:
+        parser.error("--backfill must be between 1 and 50")
+    return args
+
+
+def main(argv: Optional[List[str]] = None) -> None:
+    args = parse_args(argv)
+    backfill = args.backfill is not None
+    target = args.backfill if backfill else BATCH_SIZE
+    max_attempts = target * 3 if backfill else MAX_ATTEMPTS
+    # Weekly runs take at most 2 per category; a backfill spreads wider.
+    per_category_cap = max(2, -(-target // 10) + 1) if backfill else 2
+
     if not GITHUB_TOKEN:
         fail("GITHUB_TOKEN not set. Locally: export GITHUB_TOKEN=$(gh auth token)")
 
@@ -406,12 +462,12 @@ def main() -> None:
     now = datetime.now(RELEASE_TZ)
 
     ahead = scheduled_ahead(existing, now)
-    if ahead >= MAX_BUFFER_DAYS:
+    if not backfill and ahead >= MAX_BUFFER_DAYS:
         print(f"{ahead} facts already scheduled (limit {MAX_BUFFER_DAYS}). Nothing to do.")
         set_output(new_count=0, version=data["version"])
         return
 
-    print(f"Intermezzo Fact Generator — model {MODEL}, target {BATCH_SIZE} facts, {ahead} already scheduled\n")
+    print(f"Intermezzo Fact Generator — model {MODEL}, target {target} facts{' (backfill, undated)' if backfill else ''}, {ahead} already scheduled\n")
 
     accepted: List[dict] = []
     rejected: List[Tuple[str, str]] = []
@@ -421,14 +477,14 @@ def main() -> None:
 
     attempts = 0
     rate_limit_hits = 0
-    while len(accepted) < BATCH_SIZE and attempts < MAX_ATTEMPTS:
+    while len(accepted) < target and attempts < max_attempts:
         category_id = order[attempts % len(order)]
         attempts += 1
-        if sum(1 for f in accepted if f["categoryId"] == category_id) >= 2:
+        if sum(1 for f in accepted if f["categoryId"] == category_id) >= per_category_cap:
             continue
         name = CATEGORIES[category_id]
         topics = [f"{f['id']} ({f['topic']})" for f in existing + accepted if f["categoryId"] == category_id]
-        print(f"  [{name}] attempt {attempts}/{MAX_ATTEMPTS}")
+        print(f"  [{name}] attempt {attempts}/{max_attempts}")
         try:
             fact = generate_candidate(client, category_id, name, topics)
             if fact is None:
@@ -445,6 +501,9 @@ def main() -> None:
                 rejected.append((fact["id"], note))
                 continue
             fact["sourceVerified"] = verified
+            fact["checkedAt"] = today_utc()
+            if verified:
+                fact["sourceQuote"] = trim_quote(note)
             fact["_check_note"] = note
             accepted.append(fact)
             print(f"    {'✓' if verified else '⚠'} {fact['id']}")
@@ -472,9 +531,15 @@ def main() -> None:
         fail(f"No new facts accepted after {attempts} attempts "
              f"({len(rejected)} rejected, {rate_limit_hits} rate limits). Check the log above.")
 
-    for fact, slot in zip(accepted, release_slots(existing, len(accepted), now)):
-        fact["deliveredAt"] = [slot.isoformat(timespec="seconds")]
-        fact["count"] = 1
+    if backfill:
+        # Undated: visible at once, never shown as a past "fact of the day".
+        for fact in accepted:
+            fact["deliveredAt"] = []
+            fact["count"] = 1
+    else:
+        for fact, slot in zip(accepted, release_slots(existing, len(accepted), now)):
+            fact["deliveredAt"] = [slot.isoformat(timespec="seconds")]
+            fact["count"] = 1
 
     data["version"] += 1
     summary_path = os.environ.get("FACTS_SUMMARY")
@@ -486,8 +551,11 @@ def main() -> None:
     existing.extend(accepted)
     save_facts(data)
     set_output(new_count=len(accepted), version=data["version"])
-    first, last = accepted[0]["deliveredAt"][0][:10], accepted[-1]["deliveredAt"][0][:10]
-    print(f"\n✅ {len(accepted)} new facts scheduled {first} → {last}. Version {data['version']}.")
+    if backfill:
+        print(f"\n✅ {len(accepted)} facts added (undated). Version {data['version']}.")
+    else:
+        first, last = accepted[0]["deliveredAt"][0][:10], accepted[-1]["deliveredAt"][0][:10]
+        print(f"\n✅ {len(accepted)} new facts scheduled {first} → {last}. Version {data['version']}.")
 
 
 if __name__ == "__main__":

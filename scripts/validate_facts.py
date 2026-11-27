@@ -9,6 +9,8 @@ intermezzoWidget/FactModel.swift), plus pipeline rules:
   - every fact has the required fields with the right types
   - ids are unique, categoryIds exist, deliveredAt is ISO 8601 with a timezone
   - source URLs are https
+  - sourceQuote (optional) is at most 300 characters, checkedAt (optional) is YYYY-MM-DD
+  - deliveredAt may be empty: such a fact is visible at once and has no release day
 
 With --base <old facts.json> (e.g. the version on main) it also checks that
 `version` went up whenever categories/facts changed, and that no fact was removed.
@@ -21,6 +23,7 @@ Exit code 1 on any error. Python 3.9+, standard library only.
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from typing import List
@@ -39,6 +42,7 @@ FACT_FIELDS = {
     "deliveredAt": list,
     "count": int,
 }
+MAX_QUOTE_CHARS = 300
 CATEGORY_FIELDS = {"id": str, "name": str, "color": str, "description": str}
 
 
@@ -89,6 +93,14 @@ def validate(data: dict) -> List[str]:
                 errors.append(f"{where}: deliveredAt {value!r} has no timezone")
         if "sourceVerified" in fact and not isinstance(fact["sourceVerified"], bool):
             errors.append(f"{where}.sourceVerified must be a bool")
+        if "sourceQuote" in fact:
+            quote = fact["sourceQuote"]
+            if not isinstance(quote, str) or not quote.strip() or len(quote) > MAX_QUOTE_CHARS:
+                errors.append(f"{where}.sourceQuote must be a non-empty string of at most {MAX_QUOTE_CHARS} characters")
+        if "checkedAt" in fact:
+            checked = fact["checkedAt"]
+            if not isinstance(checked, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
+                errors.append(f"{where}.checkedAt must be a YYYY-MM-DD date")
         sources = fact.get("sources")
         if sources is not None:
             if not isinstance(sources, list):
