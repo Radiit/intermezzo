@@ -2,24 +2,41 @@
 """
 Intermezzo — Weekly Fact Generator
 ====================================
-Generates 10 new facts per run using DeepSeek API (V4-Flash via deepseek-chat).
-Verifies source URLs return 200 before accepting. Appends to facts.json.
-Designed to run inside GitHub Actions (cron: weekly Monday 00:00 UTC).
+Generates a weekly batch of facts with DeepSeek, then for each candidate:
 
-Cost: ~$0.002 per run (10 facts × ~350 tokens output × $0.28/1M output tokens).
+  1. Dedup     — the prompt lists existing topics for the category, and a fuzzy
+                 text match rejects near-duplicates that slip through.
+  2. Fact-check — downloads the cited source page and asks the model whether the
+                 page supports the claim. The model must return a verbatim quote,
+                 and the quote must really appear in the page text.
+  3. Schedule  — "drip release": each accepted fact gets a future deliveredAt
+                 date, one per day, so a weekly run gives users a new fact daily.
+                 The app hides facts until their deliveredAt date.
+
+Accepted facts are appended to facts.json and `version` is bumped. In CI the
+result is opened as a pull request for human review (see .github/workflows/facts.yml).
+
+Cost: well under $0.01 per run with deepseek-chat.
 
 Environment variables:
-  DEEPSEEK_API_KEY — required, set in GitHub Secrets
+  DEEPSEEK_API_KEY   — required
+  FACTS_SUMMARY      — optional path; a Markdown review summary is written there
+  GITHUB_OUTPUT      — set by GitHub Actions; receives new_count and version
+  ALLOW_UNVERIFIED=1 — keep facts whose source could not be confirmed
+                       (shipped with sourceVerified=false → ⚠ badge in the app)
 """
 
+import difflib
 import json
 import os
+import random
+import re
 import sys
 import time
-import random
 import urllib.request
-from datetime import datetime, timezone, timedelta
-from typing import Optional
+from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
+from typing import List, Optional, Tuple
 
 from openai import OpenAI
 
@@ -32,10 +49,20 @@ MODEL = "deepseek-chat"  # DeepSeek-V4-Flash (cheapest, $0.14/$0.28 per 1M)
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACTS_FILE = os.path.join(REPO_ROOT, "intermezzo", "viewmodels", "facts.json")
 
-BATCH_SIZE = 10        # facts per run
-MAX_RETRIES = 3        # per category attempt
-REQUEST_TIMEOUT = 10   # seconds for source URL verification
-RETRY_DELAY = 2        # seconds between retries
+BATCH_SIZE = 7             # facts per weekly run = one release per day
+MAX_ATTEMPTS = 20          # total generation attempts per run
+MAX_BUFFER_DAYS = 14       # skip the run if this many facts are already scheduled
+REQUEST_TIMEOUT = 15       # seconds for source page download
+MAX_PAGE_BYTES = 2_000_000
+PAGE_TEXT_FOR_CHECK = 15_000   # characters of page text sent to the fact-checker
+RETRY_DELAY = 2            # seconds between failed attempts
+DUPLICATE_THRESHOLD = 0.75 # difflib ratio on normalized fact text
+ALLOW_UNVERIFIED = os.environ.get("ALLOW_UNVERIFIED") == "1"
+
+RELEASE_TZ = timezone(timedelta(hours=8))  # Asia/Makassar
+RELEASE_HOUR = 7                           # facts unlock at 07:00 local time
+
+USER_AGENT = "Intermezzo/1.0 (+https://github.com/radityaaydin/intermezzo)"
 
 CATEGORIES = {
     "space-physics":       "Space & Physics",
@@ -97,6 +124,29 @@ Category description:
 - psychology-perception: Cognitive biases, perception, and how the mind works"""
 
 
+
+FACT_CHECK_PROMPT = """You are a strict fact-checker. You get a CLAIM and the TEXT of the web page cited as its source.
+Decide whether the page text itself supports every factual element of the claim (numbers, names, dates, mechanisms).
+Do not use outside knowledge: if the page does not state it, it is not supported.
+
+Return ONLY JSON:
+{
+  "supported": true or false,
+  "quote": "a verbatim sentence copied exactly from the page text that best supports the claim, or empty string",
+  "reason": "one short sentence"
+}"""
+
+
+def dedup_prompt(existing_topics: List[str]) -> str:
+    if not existing_topics:
+        return ""
+    listing = "\n".join(f"- {t}" for t in existing_topics[-150:])
+    return f"""
+
+These facts already exist in this category. Do NOT repeat them or write a close variant of any of them:
+{listing}"""
+
+
 # ── Core Logic ─────────────────────────────────────────────────────────────
 
 def load_facts() -> dict:
@@ -108,86 +158,224 @@ def load_facts() -> dict:
         return json.load(f)
 
 
+# Shape of facts.json. Bump ONLY on incompatible changes, together with
+# FactStore.supportedSchemaVersion in intermezzoWidget/FactModel.swift and the
+# Fact / FactData models + CodingKeys. Older app builds ignore data whose
+# schemaVersion is higher than they support. `version` is the content revision.
+SCHEMA_VERSION = 1
+
+
+def ensure_schema(data: dict) -> None:
+    """Stamp schemaVersion; refuse to write into a file with a newer schema."""
+    current = data.get("schemaVersion", 1)
+    if current > SCHEMA_VERSION:
+        print(f"ERROR: facts.json schemaVersion {current} > script SCHEMA_VERSION {SCHEMA_VERSION}")
+        sys.exit(1)
+    data["schemaVersion"] = SCHEMA_VERSION
+
+
 def save_facts(data: dict) -> None:
     """Write facts.json preserving indentation."""
     with open(FACTS_FILE, "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    version = data["version"]
-    count = len(data["delivered"])
-    print(f"\nSaved facts.json: version {version}, {count} total facts")
+        f.write("\n")
+    print(f"\nSaved facts.json: version {data['version']}, {len(data['delivered'])} total facts")
 
 
-def verify_url(url: str) -> bool:
-    """HEAD request — returns True if URL responds 200-299."""
-    try:
-        req = urllib.request.Request(url, method="HEAD")
-        req.add_header("User-Agent", "Intermezzo/1.0 (+https://github.com/radityaaydin/intermezzo)")
-        resp = urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT)
-        return 200 <= resp.status < 300
-    except Exception:
-        return False
+# ── Dedup ──────────────────────────────────────────────────────────────────
+
+def normalize(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", text.lower()).strip()
 
 
-def generate_one_fact(
-    client: OpenAI,
-    category_id: str,
-    category_name: str,
-    existing_ids: set,
-) -> Optional[dict]:
-    """Generate a single fact. Returns None after MAX_RETRIES failures."""
-    for attempt in range(1, MAX_RETRIES + 1):
-        try:
-            response = client.chat.completions.create(
-                model=MODEL,
-                messages=[
-                    {"role": "system", "content": FACT_SYSTEM_PROMPT},
-                    {"role": "user", "content": category_prompt(category_id, category_name)},
-                ],
-                response_format={"type": "json_object"},
-                temperature=0.8,
-                max_tokens=600,
-            )
-            fact = json.loads(response.choices[0].message.content)
-
-            # Validate required fields
-            required = {"id", "categoryId", "topic", "fact", "sources"}
-            missing = required - fact.keys()
-            if missing:
-                print(f"    Retry {attempt}/{MAX_RETRIES}: missing fields {missing}")
-                time.sleep(RETRY_DELAY)
-                continue
-
-            # Check duplicate
-            if fact["id"] in existing_ids:
-                print(f"    Retry {attempt}/{MAX_RETRIES}: duplicate ID '{fact['id']}'")
-                time.sleep(RETRY_DELAY)
-                continue
-
-            # Verify first source URL exists
-            source_ok = False
-            if fact.get("sources"):
-                url = fact["sources"][0].get("url", "")
-                source_ok = verify_url(url)
-                if not source_ok:
-                    print(f"    ⚠ Source URL not reachable: {url}")
-
-            # Add delivery metadata
-            tz = timezone(timedelta(hours=8))  # Asia/Makassar
-            fact["deliveredAt"] = [datetime.now(tz).isoformat()]
-            fact["count"] = 1
-            fact["sourceVerified"] = source_ok  # persisted to facts.json, surfaces to UI
-
-            return fact
-
-        except json.JSONDecodeError:
-            print(f"    Retry {attempt}/{MAX_RETRIES}: invalid JSON response")
-        except Exception as e:
-            print(f"    Retry {attempt}/{MAX_RETRIES}: {type(e).__name__}: {e}")
-
-        time.sleep(RETRY_DELAY)
-
+def find_near_duplicate(candidate: dict, existing: List[dict]) -> Optional[str]:
+    """Return the id of an existing fact that is too similar, if any."""
+    cand_text = normalize(candidate.get("fact", ""))
+    cand_id = candidate.get("id", "")
+    for other in existing:
+        if other.get("id") == cand_id:
+            return other["id"]
+        ratio = difflib.SequenceMatcher(None, cand_text, normalize(other.get("fact", ""))).ratio()
+        if ratio >= DUPLICATE_THRESHOLD:
+            return other["id"]
     return None
 
+
+# ── Source fact-check ──────────────────────────────────────────────────────
+
+class _TextExtractor(HTMLParser):
+    """Visible text from HTML, skipping script/style/nav chrome."""
+    SKIP = {"script", "style", "noscript", "svg", "nav", "footer", "header"}
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: List[str] = []
+        self.depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.depth > 0:
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.depth == 0:
+            self.parts.append(data)
+
+
+def fetch_page_text(url: str) -> Optional[str]:
+    """GET the page and return its visible text, or None if unreachable."""
+    if not url.startswith("https://"):
+        return None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+            if not (200 <= resp.status < 300):
+                return None
+            raw = resp.read(MAX_PAGE_BYTES)
+            charset = resp.headers.get_content_charset() or "utf-8"
+        html = raw.decode(charset, errors="ignore")
+    except Exception as e:
+        print(f"    ⚠ Could not fetch source: {type(e).__name__}: {e}")
+        return None
+    parser = _TextExtractor()
+    parser.feed(html)
+    text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+    return text or None
+
+
+def quote_in_page(quote: str, page_text: str) -> bool:
+    """Guard against the checker inventing a quote: it must appear in the page."""
+    q = normalize(quote)
+    return len(q) >= 20 and q in normalize(page_text)
+
+
+def fact_check(client: OpenAI, fact: dict) -> Tuple[bool, str]:
+    """Returns (verified, note). verified=True only if the source page supports the claim."""
+    sources = fact.get("sources") or []
+    if not sources:
+        return False, "no source"
+    url = sources[0].get("url", "")
+    page_text = fetch_page_text(url)
+    if not page_text:
+        return False, f"source unreachable: {url}"
+
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": FACT_CHECK_PROMPT},
+            {"role": "user", "content": f"CLAIM:\n{fact['fact']}\n\nPAGE TEXT ({url}):\n{page_text[:PAGE_TEXT_FOR_CHECK]}"},
+        ],
+        response_format={"type": "json_object"},
+        temperature=0,
+        max_tokens=400,
+    )
+    verdict = json.loads(response.choices[0].message.content)
+    quote = verdict.get("quote", "") or ""
+    if not verdict.get("supported"):
+        return False, f"not supported: {verdict.get('reason', '')}"
+    if not quote_in_page(quote, page_text):
+        return False, "checker quote not found in page"
+    return True, quote
+
+
+# ── Generation ─────────────────────────────────────────────────────────────
+
+REQUIRED_FIELDS = {"id", "categoryId", "topic", "fact", "sources"}
+
+
+def generate_candidate(client: OpenAI, category_id: str, category_name: str,
+                       existing_topics: List[str]) -> Optional[dict]:
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": FACT_SYSTEM_PROMPT},
+            {"role": "user", "content": category_prompt(category_id, category_name) + dedup_prompt(existing_topics)},
+        ],
+        response_format={"type": "json_object"},
+        temperature=0.8,
+        max_tokens=600,
+    )
+    fact = json.loads(response.choices[0].message.content)
+    missing = REQUIRED_FIELDS - fact.keys()
+    if missing:
+        print(f"    ✗ missing fields {missing}")
+        return None
+    fact["categoryId"] = category_id  # never trust the model to echo it correctly
+    return fact
+
+
+# ── Drip schedule ──────────────────────────────────────────────────────────
+
+def parse_date(value: str) -> Optional[datetime]:
+    try:
+        dt = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=RELEASE_TZ)
+
+
+def release_date(fact: dict) -> Optional[datetime]:
+    dates = [d for d in (parse_date(v) for v in fact.get("deliveredAt", [])) if d]
+    return min(dates) if dates else None
+
+
+def release_slots(existing: List[dict], count: int, now: datetime) -> List[datetime]:
+    """One slot per day at RELEASE_HOUR, starting after the last scheduled fact
+    (or tomorrow, whichever is later)."""
+    tomorrow = (now.astimezone(RELEASE_TZ) + timedelta(days=1)).replace(
+        hour=RELEASE_HOUR, minute=0, second=0, microsecond=0)
+    last = max((d for d in (release_date(f) for f in existing) if d), default=None)
+    start = tomorrow
+    if last is not None:
+        after_last = (last.astimezone(RELEASE_TZ) + timedelta(days=1)).replace(
+            hour=RELEASE_HOUR, minute=0, second=0, microsecond=0)
+        start = max(start, after_last)
+    return [start + timedelta(days=i) for i in range(count)]
+
+
+def scheduled_ahead(existing: List[dict], now: datetime) -> int:
+    return sum(1 for f in existing if (release_date(f) or now) > now)
+
+
+# ── Reporting ──────────────────────────────────────────────────────────────
+
+def write_summary(path: str, data: dict, accepted: List[dict], rejected: List[Tuple[str, str]]) -> None:
+    lines = [
+        f"## Weekly facts — version {data['version']}",
+        "",
+        f"{len(accepted)} new facts, released one per day. Review each claim against its quote before merging.",
+        "",
+        "| Release | Category | Fact | Source check |",
+        "|---|---|---|---|",
+    ]
+    for f in accepted:
+        rel = f["deliveredAt"][0][:10]
+        url = f["sources"][0]["url"] if f.get("sources") else ""
+        check = "✅" if f.get("sourceVerified") else "⚠️ unverified"
+        note = f.pop("_check_note", "").replace("|", "\\|")
+        text = f["fact"].replace("|", "\\|")
+        lines.append(f"| {rel} | {f['categoryId']} | **{f['id']}**<br>{text} | {check} [source]({url})<br><sub>{note}</sub> |")
+    if rejected:
+        lines += ["", "<details><summary>Rejected candidates</summary>", ""]
+        lines += [f"- `{cid}` — {why}" for cid, why in rejected]
+        lines += ["", "</details>"]
+    with open(path, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def set_output(**values) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    if not path:
+        return
+    with open(path, "a") as fh:
+        for k, v in values.items():
+            fh.write(f"{k}={v}\n")
+
+
+# ── Main ───────────────────────────────────────────────────────────────────
 
 def main() -> None:
     if not DEEPSEEK_API_KEY:
@@ -195,58 +383,81 @@ def main() -> None:
         sys.exit(1)
 
     client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL)
-
     data = load_facts()
-    existing_ids = {f["id"] for f in data["delivered"]}
-    new_facts = []
+    ensure_schema(data)
+    existing: List[dict] = data["delivered"]
+    now = datetime.now(RELEASE_TZ)
 
-    # Shuffle categories for variety across weeks
-    cats = list(CATEGORIES.items())
-    random.shuffle(cats)
-
-    print(f"Intermezzo Fact Generator — targeting {BATCH_SIZE} facts across {len(cats)} categories\n")
-
-    for category_id, category_name in cats:
-        if len(new_facts) >= BATCH_SIZE:
-            break
-
-        print(f"  [{category_name}]")
-        fact = generate_one_fact(client, category_id, category_name, existing_ids)
-        if fact:
-            source_status = "✓" if fact.get("sourceVerified", False) else "⚠ unverified"
-            new_facts.append(fact)
-            existing_ids.add(fact["id"])
-            print(f"    {source_status} {fact['id']}")
-        else:
-            print(f"    ✗ Failed after {MAX_RETRIES} retries")
-
-    if not new_facts:
-        print("\nNo new facts generated. Nothing to commit.")
+    ahead = scheduled_ahead(existing, now)
+    if ahead >= MAX_BUFFER_DAYS:
+        print(f"{ahead} facts already scheduled (limit {MAX_BUFFER_DAYS}). Nothing to do.")
+        set_output(new_count=0, version=data["version"])
         return
 
-    # Append to delivered
-    data["delivered"].extend(new_facts)
+    print(f"Intermezzo Fact Generator — target {BATCH_SIZE} facts, {ahead} already scheduled\n")
+
+    accepted: List[dict] = []
+    rejected: List[Tuple[str, str]] = []
+    # Favor categories with the fewest facts, with some randomness for variety.
+    counts = {cid: sum(1 for f in existing if f["categoryId"] == cid) for cid in CATEGORIES}
+    order = sorted(CATEGORIES, key=lambda c: (counts[c], random.random()))
+
+    attempts = 0
+    while len(accepted) < BATCH_SIZE and attempts < MAX_ATTEMPTS:
+        category_id = order[attempts % len(order)]
+        attempts += 1
+        if sum(1 for f in accepted if f["categoryId"] == category_id) >= 2:
+            continue
+        name = CATEGORIES[category_id]
+        topics = [f"{f['id']} ({f['topic']})" for f in existing + accepted if f["categoryId"] == category_id]
+        print(f"  [{name}] attempt {attempts}/{MAX_ATTEMPTS}")
+        try:
+            fact = generate_candidate(client, category_id, name, topics)
+            if fact is None:
+                time.sleep(RETRY_DELAY)
+                continue
+            dup = find_near_duplicate(fact, existing + accepted)
+            if dup:
+                print(f"    ✗ duplicate of '{dup}'")
+                rejected.append((fact["id"], f"near-duplicate of `{dup}`"))
+                continue
+            verified, note = fact_check(client, fact)
+            if not verified and not ALLOW_UNVERIFIED:
+                print(f"    ✗ {note}")
+                rejected.append((fact["id"], note))
+                continue
+            fact["sourceVerified"] = verified
+            fact["_check_note"] = note
+            accepted.append(fact)
+            print(f"    {'✓' if verified else '⚠'} {fact['id']}")
+        except json.JSONDecodeError:
+            print("    ✗ invalid JSON response")
+            time.sleep(RETRY_DELAY)
+        except Exception as e:
+            print(f"    ✗ {type(e).__name__}: {e}")
+            time.sleep(RETRY_DELAY)
+
+    if not accepted:
+        print("\nNo new facts accepted. Nothing to commit.")
+        set_output(new_count=0, version=data["version"])
+        return
+
+    for fact, slot in zip(accepted, release_slots(existing, len(accepted), now)):
+        fact["deliveredAt"] = [slot.isoformat(timespec="seconds")]
+        fact["count"] = 1
+
     data["version"] += 1
+    summary_path = os.environ.get("FACTS_SUMMARY")
+    if summary_path:
+        write_summary(summary_path, data, accepted, rejected)
+    for fact in accepted:
+        fact.pop("_check_note", None)
 
-    # Move unverified facts to the tracking list
-    unverified = [
-        f["id"] for f in new_facts
-        if not any(source.get("url", "").startswith("http") for source in f.get("sources", []))
-        # facts without working URLs get flagged
-    ]
-    # Actually, we already verified URLs above. The _source_verified flag was consumed.
-    # Still check for obviously broken URLs the LLM might slip through.
-    for f in new_facts:
-        if f.get("sources"):
-            url = f["sources"][0].get("url", "")
-            if not url.startswith("https://"):
-                if "notYetIndependentlyVerified" not in data:
-                    data["notYetIndependentlyVerified"] = []
-                if f["id"] not in data["notYetIndependentlyVerified"]:
-                    data["notYetIndependentlyVerified"].append(f["id"])
-
+    existing.extend(accepted)
     save_facts(data)
-    print(f"\n✅ Generated {len(new_facts)} new facts. Version {data['version'] - 1} → {data['version']}.")
+    set_output(new_count=len(accepted), version=data["version"])
+    first, last = accepted[0]["deliveredAt"][0][:10], accepted[-1]["deliveredAt"][0][:10]
+    print(f"\n✅ {len(accepted)} new facts scheduled {first} → {last}. Version {data['version']}.")
 
 
 if __name__ == "__main__":

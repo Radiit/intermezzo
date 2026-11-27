@@ -11,6 +11,7 @@ import SwiftUI
 struct intermezzoApp: App {
     @State private var bookmarkManager = BookmarkManager.shared
     @State private var showSplash = true
+    @Environment(\.scenePhase) private var scenePhase
     
     var body: some Scene {
         WindowGroup {
@@ -24,6 +25,7 @@ struct intermezzoApp: App {
                     .environment(bookmarkManager)
             }
             .onAppear {
+                // Cold launch: always check (cheap with ETag → 304).
                 Task {
                     await FactLoader.shared.fetchRemoteIfNewer()
                 }
@@ -31,6 +33,14 @@ struct intermezzoApp: App {
                 // animation ends (≈2.9 s of rendered frames).
                 DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
                     dismissSplash()
+                }
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                // Returning to foreground: check at most every 6 hours.
+                guard newPhase == .active else { return }
+                FactLoader.shared.refreshReleasedFacts()
+                Task {
+                    await FactLoader.shared.refreshIfStale()
                 }
             }
         }

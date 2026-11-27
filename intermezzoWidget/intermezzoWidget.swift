@@ -17,7 +17,7 @@ struct FactEntry: TimelineEntry {
 // MARK: - Timeline Provider
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> FactEntry {
-        let facts = FactLoader.shared.facts
+        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
         let fact = facts.isEmpty
@@ -35,7 +35,7 @@ struct Provider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FactEntry) -> ()) {
-        let facts = FactLoader.shared.facts
+        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
         let fact = facts.isEmpty
@@ -52,11 +52,38 @@ struct Provider: TimelineProvider {
         completion(FactEntry(date: Date(), fact: fact))
     }
 
+    /// The widget fetches on its own only when nobody (app or widget) has reached
+    /// the remote for this long.
+    static let widgetRefreshInterval: TimeInterval = 24 * 60 * 60
+
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
+        // Read the App Group file fresh on every timeline request: the widget
+        // process outlives reloadAllTimelines(), so a cached singleton would stay stale.
+        let local = FactStore.loadBestLocal()
+
+        guard FactStore.isRemoteCheckStale(maxAge: Self.widgetRefreshInterval) else {
+            completion(Self.makeTimeline(facts: local?.delivered ?? [], now: Date()))
+            return
+        }
+
+        nonisolated(unsafe) let completion = completion
+        Task {
+            var facts = local?.delivered ?? []
+            do {
+                if case .updated(let fresh) = try await FactStore.fetchRemote(currentVersion: local?.version ?? 0) {
+                    facts = fresh.delivered
+                }
+            } catch {
+                print("Widget: fetch error — \(error)")
+            }
+            completion(Self.makeTimeline(facts: facts, now: Date()))
+        }
+    }
+
+    private static func makeTimeline(facts allFacts: [Fact], now currentDate: Date) -> Timeline<FactEntry> {
         var entries: [FactEntry] = []
-        let currentDate = Date()
-        let facts = FactLoader.shared.facts
-        
+        let facts = FactStore.released(allFacts, at: currentDate)
+
         if facts.isEmpty {
             let fallback = Fact(
                 id: "no-facts-available",
@@ -80,9 +107,14 @@ struct Provider: TimelineProvider {
                 }
             }
         }
-        
-        let timeline = Timeline(entries: entries, policy: .atEnd)
-        completion(timeline)
+
+        // Ask for a new timeline as soon as the next scheduled fact unlocks,
+        // if that comes before the end of this rotation.
+        let end = entries.last?.date ?? currentDate
+        if let next = FactStore.nextRelease(in: allFacts, after: currentDate), next < end {
+            return Timeline(entries: entries.filter { $0.date < next }, policy: .after(next))
+        }
+        return Timeline(entries: entries, policy: .atEnd)
     }
 }
 
@@ -265,7 +297,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactLoader.shared.facts.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",
@@ -282,7 +314,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactLoader.shared.facts.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",
@@ -299,7 +331,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactLoader.shared.facts.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",

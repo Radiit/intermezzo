@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""
+Validate intermezzo/viewmodels/facts.json before it reaches users.
+
+Checks the same shape the iOS app decodes (FactData / Fact in
+intermezzoWidget/FactModel.swift), plus pipeline rules:
+
+  - schemaVersion is an int and not higher than SCHEMA_VERSION
+  - every fact has the required fields with the right types
+  - ids are unique, categoryIds exist, deliveredAt is ISO 8601 with a timezone
+  - source URLs are https
+
+With --base <old facts.json> (e.g. the version on main) it also checks that
+`version` went up whenever categories/facts changed, and that no fact was removed.
+
+Usage:
+  python3 scripts/validate_facts.py [--base path/to/base.json] [path/to/facts.json]
+Exit code 1 on any error. Python 3.9+, standard library only.
+"""
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime
+from typing import List
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_FILE = os.path.join(REPO_ROOT, "intermezzo", "viewmodels", "facts.json")
+
+# Keep in sync with generate_facts.SCHEMA_VERSION and FactStore.supportedSchemaVersion.
+SCHEMA_VERSION = 1
+
+FACT_FIELDS = {
+    "id": str,
+    "categoryId": str,
+    "topic": str,
+    "fact": str,
+    "deliveredAt": list,
+    "count": int,
+}
+CATEGORY_FIELDS = {"id": str, "name": str, "color": str, "description": str}
+
+
+def validate(data: dict) -> List[str]:
+    errors: List[str] = []
+
+    schema = data.get("schemaVersion", 1)
+    if not isinstance(schema, int) or schema > SCHEMA_VERSION:
+        errors.append(f"schemaVersion {schema!r} is not an int <= {SCHEMA_VERSION}")
+    if not isinstance(data.get("version"), int):
+        errors.append("version must be an int")
+
+    categories = data.get("categories")
+    if not isinstance(categories, list) or not categories:
+        errors.append("categories must be a non-empty list")
+        categories = []
+    category_ids = set()
+    for i, cat in enumerate(categories):
+        for key, typ in CATEGORY_FIELDS.items():
+            if not isinstance(cat.get(key), typ):
+                errors.append(f"categories[{i}].{key} must be {typ.__name__}")
+        category_ids.add(cat.get("id"))
+
+    facts = data.get("delivered")
+    if not isinstance(facts, list):
+        return errors + ["delivered must be a list"]
+
+    seen = set()
+    for i, fact in enumerate(facts):
+        where = f"delivered[{i}] ({fact.get('id', '?')})"
+        for key, typ in FACT_FIELDS.items():
+            if not isinstance(fact.get(key), typ):
+                errors.append(f"{where}.{key} must be {typ.__name__}")
+        if fact.get("id") in seen:
+            errors.append(f"{where}: duplicate id")
+        seen.add(fact.get("id"))
+        if fact.get("categoryId") not in category_ids:
+            errors.append(f"{where}: unknown categoryId {fact.get('categoryId')!r}")
+        if not str(fact.get("fact", "")).strip():
+            errors.append(f"{where}: empty fact text")
+        for value in fact.get("deliveredAt") or []:
+            try:
+                parsed = datetime.fromisoformat(value)
+            except (TypeError, ValueError):
+                errors.append(f"{where}: deliveredAt {value!r} is not ISO 8601")
+                continue
+            if parsed.tzinfo is None:
+                errors.append(f"{where}: deliveredAt {value!r} has no timezone")
+        if "sourceVerified" in fact and not isinstance(fact["sourceVerified"], bool):
+            errors.append(f"{where}.sourceVerified must be a bool")
+        sources = fact.get("sources")
+        if sources is not None:
+            if not isinstance(sources, list):
+                errors.append(f"{where}.sources must be a list")
+            else:
+                for j, src in enumerate(sources):
+                    if not isinstance(src.get("url"), str) or not src["url"].startswith("https://"):
+                        errors.append(f"{where}.sources[{j}].url must be an https URL")
+                    if not isinstance(src.get("domain"), str):
+                        errors.append(f"{where}.sources[{j}].domain must be a string")
+    return errors
+
+
+def compare(base: dict, data: dict) -> List[str]:
+    errors: List[str] = []
+    content_changed = any(base.get(k) != data.get(k) for k in ("categories", "delivered"))
+    if content_changed and isinstance(base.get("version"), int) and isinstance(data.get("version"), int):
+        if data["version"] <= base["version"]:
+            errors.append(f"version must increase (base {base['version']}, now {data['version']}) "
+                          "or the app will not download the change")
+    new_ids = {f.get("id") for f in data.get("delivered", [])}
+    removed = [f.get("id") for f in base.get("delivered", []) if f.get("id") not in new_ids]
+    if removed:
+        errors.append(f"facts removed compared to base: {', '.join(map(str, removed))}")
+    return errors
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("file", nargs="?", default=DEFAULT_FILE)
+    parser.add_argument("--base", help="facts.json to compare against (e.g. from main)")
+    args = parser.parse_args()
+
+    try:
+        with open(args.file) as fh:
+            data = json.load(fh)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"❌ {args.file}: {e}")
+        sys.exit(1)
+
+    errors = validate(data)
+    if args.base:
+        with open(args.base) as fh:
+            errors += compare(json.load(fh), data)
+
+    if errors:
+        print(f"❌ {len(errors)} problem(s) in {args.file}:")
+        for err in errors:
+            print(f"  - {err}")
+        sys.exit(1)
+    print(f"✅ {args.file}: schemaVersion {data.get('schemaVersion', 1)}, "
+          f"version {data['version']}, {len(data['delivered'])} facts")
+
+
+if __name__ == "__main__":
+    main()
