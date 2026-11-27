@@ -17,7 +17,7 @@ struct FactEntry: TimelineEntry {
 // MARK: - Timeline Provider
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> FactEntry {
-        let facts = FactStore.loadBestLocal()?.delivered ?? []
+        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
         let fact = facts.isEmpty
@@ -35,7 +35,7 @@ struct Provider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FactEntry) -> ()) {
-        let facts = FactStore.loadBestLocal()?.delivered ?? []
+        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
         let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
         let fact = facts.isEmpty
@@ -80,8 +80,9 @@ struct Provider: TimelineProvider {
         }
     }
 
-    private static func makeTimeline(facts: [Fact], now currentDate: Date) -> Timeline<FactEntry> {
+    private static func makeTimeline(facts allFacts: [Fact], now currentDate: Date) -> Timeline<FactEntry> {
         var entries: [FactEntry] = []
+        let facts = FactStore.released(allFacts, at: currentDate)
 
         if facts.isEmpty {
             let fallback = Fact(
@@ -107,6 +108,12 @@ struct Provider: TimelineProvider {
             }
         }
 
+        // Ask for a new timeline as soon as the next scheduled fact unlocks,
+        // if that comes before the end of this rotation.
+        let end = entries.last?.date ?? currentDate
+        if let next = FactStore.nextRelease(in: allFacts, after: currentDate), next < end {
+            return Timeline(entries: entries.filter { $0.date < next }, policy: .after(next))
+        }
         return Timeline(entries: entries, policy: .atEnd)
     }
 }
@@ -329,7 +336,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactStore.loadBestLocal()?.delivered.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",
@@ -346,7 +353,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactStore.loadBestLocal()?.delivered.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",
@@ -363,7 +370,7 @@ struct intermezzoWidget: Widget {
 } timeline: {
     FactEntry(
         date: Date(),
-        fact: FactStore.loadBestLocal()?.delivered.first ?? Fact(
+        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
             id: "crocodile-cardiac-system",
             categoryId: "life-sciences",
             topic: "FACT OF THE DAY",

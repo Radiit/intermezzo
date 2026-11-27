@@ -1,24 +1,37 @@
 name: Generate Weekly Facts
 
+# Weekly batch → pull request → human review → merge to main.
+# The app downloads facts.json from main, so merging the PR is what publishes it.
+# Facts carry future deliveredAt dates (one per day); the app hides them until then.
+#
+# One-time repo setting required:
+#   Settings → Actions → General → Workflow permissions →
+#   "Allow GitHub Actions to create and approve pull requests"
+
 on:
   schedule:
-    # Every Monday at 00:00 UTC
+    # Every Monday at 00:00 UTC (08:00 WITA). The batch starts releasing the next day.
     - cron: '0 0 * * 1'
-  # Manual trigger for testing
   workflow_dispatch:
-  # Test branch — runs on push so we can verify before merging to prod
-  push:
-    branches:
-      - feat/auto-facts
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-facts
+  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
-      - name: Checkout repo
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -28,16 +41,33 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
+      - name: Keep a copy of the current facts.json
+        run: cp intermezzo/viewmodels/facts.json "$RUNNER_TEMP/base.json"
+
       - name: Generate facts
+        id: generate
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          FACTS_SUMMARY: ${{ runner.temp }}/summary.md
         run: python scripts/generate_facts.py
 
-      - name: Auto-commit changes
-        if: success()
-        uses: stefanzweifel/git-auto-commit-action@v5
+      # PRs opened with GITHUB_TOKEN do not trigger other workflows, so the
+      # validation that facts-validate.yml runs on human PRs is repeated here.
+      - name: Validate
+        if: steps.generate.outputs.new_count != '0'
+        run: python scripts/validate_facts.py --base "$RUNNER_TEMP/base.json"
+
+      - name: Open or update review PR
+        if: steps.generate.outputs.new_count != '0'
+        uses: peter-evans/create-pull-request@v7
         with:
-          commit_message: 'chore: auto-generate weekly facts [skip ci]'
-          file_pattern: 'intermezzo/viewmodels/facts.json'
-          commit_user_name: 'intermezzo-bot'
-          commit_user_email: 'bot@intermezzo.app'
+          branch: bot/weekly-facts
+          base: main
+          add-paths: intermezzo/viewmodels/facts.json
+          commit-message: 'facts: weekly batch v${{ steps.generate.outputs.version }}'
+          title: 'facts: weekly batch v${{ steps.generate.outputs.version }} (${{ steps.generate.outputs.new_count }} new)'
+          body-path: ${{ runner.temp }}/summary.md
+          labels: facts
+          author: 'intermezzo-bot <bot@intermezzo.app>'
+          committer: 'intermezzo-bot <bot@intermezzo.app>'
+          delete-branch: true

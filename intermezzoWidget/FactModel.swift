@@ -45,6 +45,12 @@ public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
         case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
     }
 
+    /// Earliest `deliveredAt` date. The pipeline schedules facts in the future
+    /// ("drip release"); a fact is hidden until this date. nil = always visible.
+    public var releaseDate: Date? {
+        deliveredAt.compactMap { try? Date($0, strategy: .iso8601) }.min()
+    }
+
     // Computed property for topic badge (uppercase)
     public var displayTopic: String {
         topic.uppercased()
@@ -149,6 +155,18 @@ public nonisolated enum FactStore {
     public static func isRemoteCheckStale(maxAge: TimeInterval) -> Bool {
         guard let last = lastRemoteCheck else { return true }
         return Date().timeIntervalSince(last) >= maxAge
+    }
+
+    // MARK: Release schedule
+
+    /// Facts whose release date has passed (or that have none), in file order.
+    public static func released(_ facts: [Fact], at now: Date = .now) -> [Fact] {
+        facts.filter { ($0.releaseDate ?? .distantPast) <= now }
+    }
+
+    /// The next moment a hidden fact becomes visible, if any.
+    public static func nextRelease(in facts: [Fact], after now: Date = .now) -> Date? {
+        facts.compactMap(\.releaseDate).filter { $0 > now }.min()
     }
 
     // MARK: Local
@@ -281,11 +299,13 @@ public final class FactLoader {
     public nonisolated static let foregroundRefreshInterval: TimeInterval = 6 * 60 * 60
 
     // MARK: - State
+    /// Facts visible right now (release date passed).
     public private(set) var facts: [Fact] = []
     public private(set) var categories: [Category] = []
     /// Content version of the data currently shown.
     public private(set) var version: Int = 0
 
+    @ObservationIgnored private var allFacts: [Fact] = []
     @ObservationIgnored private var categoryMap: [String: Category] = [:]
     @ObservationIgnored private var inFlight: Task<Void, Never>?
 
@@ -298,10 +318,21 @@ public final class FactLoader {
     }
 
     private func apply(_ data: FactData) {
-        facts = data.delivered
+        allFacts = data.delivered
+        facts = FactStore.released(allFacts)
         categories = data.categories
         version = data.version
         categoryMap = Dictionary(data.categories.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// Re-applies the release schedule, so a fact scheduled for today appears
+    /// without new data. Cheap; call when the app becomes active.
+    public func refreshReleasedFacts(now: Date = .now) {
+        let visible = FactStore.released(allFacts, at: now)
+        if visible.map(\.id) != facts.map(\.id) {
+            facts = visible
+            print("FactLoader: \(visible.count)/\(allFacts.count) facts released")
+        }
     }
 
     // MARK: - Remote Fetch
@@ -343,7 +374,7 @@ public final class FactLoader {
             case .updated(let data):
                 apply(data)
                 WidgetCenter.shared.reloadAllTimelines()
-                print("FactLoader: updated to version \(data.version)")
+                print("FactLoader: updated to version \(data.version), \(facts.count)/\(allFacts.count) facts released")
             case .notModified:
                 print("FactLoader: remote not modified (304)")
             case .notNewer(let remoteVersion):

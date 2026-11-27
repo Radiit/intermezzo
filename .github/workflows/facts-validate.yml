@@ -1,0 +1,28 @@
+name: Validate Facts
+
+# Runs on pull requests that edit facts.json or the pipeline scripts by hand.
+# (The weekly bot PR is validated inside facts.yml.)
+
+on:
+  pull_request:
+    paths:
+      - 'intermezzo/viewmodels/facts.json'
+      - 'scripts/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate against base branch
+        run: |
+          git show "origin/${{ github.base_ref }}:intermezzo/viewmodels/facts.json" > "$RUNNER_TEMP/base.json"
+          python scripts/validate_facts.py --base "$RUNNER_TEMP/base.json"
