@@ -1,239 +1,115 @@
 import SwiftUI
+import UIKit
 
+/// Splash: Blender-rendered mascot animation (scripts/blender/splash_mascot.py)
+/// played as an RGBA frame sequence and dithered at runtime, over the same
+/// dithered mesh as the hero card. Blender's motion blur becomes dot trails.
+///
+/// Timing: 30 fps, clocked from the first *rendered* tick, not from onAppear.
+/// The first frame waits on Metal shader compilation; a clock started at onAppear
+/// would skip the opening (the 3D lens turn). (Counting ticks instead runs at the
+/// display rate — TimelineView re-evaluates on every state change.)
+/// `onFinished` fires after the last frame holds briefly; the app dismisses then.
 struct SplashScreenView: View {
-    @State private var glassProgressL: CGFloat = 0
-    @State private var glassProgressR: CGFloat = 0
-    @State private var glassOpacityL: CGFloat = 0
-    @State private var glassOpacityR: CGFloat = 0
-    @State private var eyeScale: CGFloat = 0
-    @State private var eyeOpacity: CGFloat = 0
-    @State private var pupilOpacity: CGFloat = 0
-    @State private var bridgeOpacity: CGFloat = 0
-    @State private var armsOpacity: CGFloat = 0
-    @State private var mouthOpacity: CGFloat = 0
-    @State private var mouthOffsetY: CGFloat = 20
-    @State private var starOpacity: CGFloat = 0
-    @State private var starScale: CGFloat = 0.5
-    @State private var blinkScale: CGFloat = 1
-    @State private var breathOffset: CGFloat = 0
-    @State private var blinkTimer: Timer?
+    var onFinished: () -> Void = {}
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var firstTick: Date?
+    @State private var finished = false
+    @State private var wordmarkOpacity: CGFloat = 0
+    @State private var wordmarkOffsetY: CGFloat = 12
+
+    private static let frameCount = 78
+    private static let fps = 30.0
+    /// The render's orthographic frame spans 1040 SVG units of the 1024-unit icon,
+    /// centered 20 units above the mascot origin (see the Blender camera).
+    private static let frameSVGUnits: CGFloat = 1040
+    private static let frameCenterOffsetSVG: CGFloat = -20
 
     var body: some View {
         GeometryReader { geo in
+            let s = min(geo.size.width, geo.size.height) / 1024
+            let side = Self.frameSVGUnits * s
+            let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
+
             ZStack {
-                // Background
-                LinearGradient(
-                    colors: [
-                        Color(red: 109/255, green: 91/255, blue: 208/255),
-                        Color(red: 91/255, green: 63/255, blue: 196/255),
-                        Color(red: 63/255, green: 44/255, blue: 158/255)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                RadialGradient(
-                    colors: [
-                        Color(red: 155/255, green: 138/255, blue: 240/255).opacity(0.5),
-                        Color(red: 155/255, green: 138/255, blue: 240/255).opacity(0)
-                    ],
-                    center: UnitPoint(x: 0.3, y: 0.25),
-                    startRadius: 0,
-                    endRadius: max(geo.size.width, geo.size.height) * 0.65
-                )
+                DitherMesh(color: DSColors.Brand.violet, scrim: false)
 
-                LinearGradient(
-                    colors: [.black.opacity(0.45), .black.opacity(0.15), .black.opacity(0.55)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
+                TimelineView(.periodic(from: .now, by: 1 / Self.fps)) { context in
+                    SplashFrame(index: frameIndex(at: context.date))
+                        .frame(width: side, height: side)
+                        .ditherAlpha()
+                        .onChange(of: context.date) { _, date in tick(date) }
+                }
+                .frame(width: side, height: side)
+                .position(x: center.x, y: center.y + Self.frameCenterOffsetSVG * s)
+                .accessibilityHidden(true)
 
-                // Character — scale to screen, origin at SVG center (512, 520)
-                let s = min(geo.size.width, geo.size.height) / 1024
-                let ox = geo.size.width / 2
-                let oy = geo.size.height / 2
-
-                Canvas { ctx, size in } // spacer
-                
-                characterView(s: s, ox: ox, oy: oy, geo: geo)
+                // Wordmark lands with the mascot's "Oh!" (frames 25–33).
+                Text("Intermezzos")
+                    .font(DSType.display)
+                    .tracking(DSType.displayTracking)
+                    .foregroundStyle(.white)
+                    .position(x: center.x, y: center.y + 330 * s + 84)
+                    .offset(y: wordmarkOffsetY)
+                    .opacity(wordmarkOpacity)
+                    .accessibilityAddTraits(.isHeader)
             }
         }
         .ignoresSafeArea()
-        .onAppear(perform: startAnimations)
-        .onDisappear { blinkTimer?.invalidate() }
+
     }
 
-    // semua elemen diposisikan manual dari center layar
-    private func characterView(s: CGFloat, ox: CGFloat, oy: CGFloat, geo: GeometryProxy) -> some View {
-        // SVG origin: translate(512, 520) — jadi center karakter ada di (512,520) dari pojok kiri atas 1024x1024
-        // Di layar: kita shift origin ke tengah layar
-        let svgCX: CGFloat = 512
-        let svgCY: CGFloat = 520
-        let screenCX = geo.size.width / 2
-        let screenCY = geo.size.height / 2
+    /// Hold on the last pose this long before handing off.
+    private static let hold: TimeInterval = 0.3
+    /// Wordmark lands with the mascot's "Oh!".
+    private static let wordmarkFrame = 28
 
-        // helper: convert SVG absolute coords to screen coords
-        func x(_ svgX: CGFloat) -> CGFloat { screenCX + (svgX - svgCX) * s }
-        func y(_ svgY: CGFloat) -> CGFloat { screenCY + (svgY - svgCY) * s + breathOffset * s }
-        func sz(_ v: CGFloat) -> CGFloat { v * s }
-
-        let purple = Color(red: 63/255, green: 44/255, blue: 158/255)
-
-        return ZStack {
-            // Left glasses
-            RoundedRectangle(cornerRadius: sz(62))
-                .trim(from: 0, to: glassProgressL)
-                .stroke(Color.white, lineWidth: sz(40))
-                .frame(width: sz(240), height: sz(240))
-                .position(x: x(512 - 330 + 120), y: y(520 - 130 + 120))
-                .opacity(glassOpacityL)
-
-            // Right glasses
-            RoundedRectangle(cornerRadius: sz(62))
-                .trim(from: 0, to: glassProgressR)
-                .stroke(Color.white, lineWidth: sz(40))
-                .frame(width: sz(240), height: sz(240))
-                .position(x: x(512 + 90 + 120), y: y(520 - 130 + 120))
-                .opacity(glassOpacityR)
-
-            // Bridge
-            RoundedRectangle(cornerRadius: sz(18))
-                .fill(Color.white)
-                .frame(width: sz(180), height: sz(36))
-                .position(x: x(512), y: y(520 - 30 + 18))
-                .opacity(bridgeOpacity)
-
-            // Left arm
-            RoundedRectangle(cornerRadius: sz(17))
-                .fill(Color.white)
-                .frame(width: sz(90), height: sz(34))
-                .rotationEffect(.degrees(-10))
-                .position(x: x(512 - 410 + 45), y: y(520 - 30 + 17))
-                .opacity(armsOpacity)
-
-            // Right arm
-            RoundedRectangle(cornerRadius: sz(17))
-                .fill(Color.white)
-                .frame(width: sz(90), height: sz(34))
-                .rotationEffect(.degrees(10))
-                .position(x: x(512 + 320 + 45), y: y(520 - 30 + 17))
-                .opacity(armsOpacity)
-
-            // Left eye white
-            Circle()
-                .fill(Color.white)
-                .frame(width: sz(116), height: sz(116))
-                .scaleEffect(eyeScale)
-                .position(x: x(512 - 210), y: y(520 - 10))
-                .opacity(eyeOpacity)
-
-            // Left pupil
-            Circle()
-                .fill(purple)
-                .frame(width: sz(52), height: sz(52))
-                .scaleEffect(x: 1, y: blinkScale)
-                .position(x: x(512 - 210), y: y(520 - 10))
-                .opacity(pupilOpacity)
-
-            // Right eye white
-            Circle()
-                .fill(Color.white)
-                .frame(width: sz(116), height: sz(116))
-                .scaleEffect(eyeScale)
-                .position(x: x(512 + 210), y: y(520 - 10))
-                .opacity(eyeOpacity)
-
-            // Right pupil
-            Circle()
-                .fill(purple)
-                .frame(width: sz(52), height: sz(52))
-                .scaleEffect(x: 1, y: blinkScale)
-                .position(x: x(512 + 210), y: y(520 - 10))
-                .opacity(pupilOpacity)
-
-            // Mouth
-            Ellipse()
-                .fill(Color.white)
-                .frame(width: sz(140), height: sz(170))
-                .position(x: x(512), y: y(520 + 195 + 85) + mouthOffsetY * s)
-                .opacity(mouthOpacity)
-
-            // Star
-            StarShape()
-                .fill(Color.white)
-                .frame(width: sz(180), height: sz(180))
-                .scaleEffect(starScale)
-                .position(x: x(512 + 35), y: y(520 - 285))
-                .opacity(starOpacity)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    private var duration: TimeInterval {
+        reduceMotion ? 0.6 : Double(Self.frameCount) / Self.fps + Self.hold
     }
 
-    private func startAnimations() {
-        withAnimation(.linear(duration: 0.1).delay(0.1)) { glassOpacityL = 1 }
-        withAnimation(.linear(duration: 0.6).delay(0.1)) { glassProgressL = 1 }
-
-        withAnimation(.linear(duration: 0.1).delay(0.2)) { glassOpacityR = 1 }
-        withAnimation(.linear(duration: 0.6).delay(0.2)) { glassProgressR = 1 }
-
-        withAnimation(.interpolatingSpring(mass: 1, stiffness: 160, damping: 10).delay(0.45)) {
-            eyeScale = 1; eyeOpacity = 1
-        }
-
-        withAnimation(.easeOut(duration: 0.3).delay(0.55)) { bridgeOpacity = 1; pupilOpacity = 1 }
-        withAnimation(.easeOut(duration: 0.3).delay(0.6)) { armsOpacity = 1 }
-
-        withAnimation(.easeOut(duration: 0.4).delay(0.7)) {
-            mouthOpacity = 1; mouthOffsetY = 0
-        }
-
-        withAnimation(.easeOut(duration: 0.3).delay(0.85)) { starOpacity = 1 }
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-            withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
-                starScale = 0.58
-            }
-        }
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            startBlinkCycle()
-            withAnimation(.easeInOut(duration: 1.75).repeatForever(autoreverses: true)) {
-                breathOffset = -8
-            }
-        }
+    private func frameIndex(at date: Date) -> Int {
+        // Reduce Motion: settled final pose only.
+        guard !reduceMotion, let t0 = firstTick else { return reduceMotion ? Self.frameCount : 1 }
+        return min(Self.frameCount, Int(date.timeIntervalSince(t0) * Self.fps) + 1)
     }
 
-    private func startBlinkCycle() {
-        blinkTimer?.invalidate()
-        blinkTimer = Timer.scheduledTimer(withTimeInterval: 4.0, repeats: true) { _ in
-            withAnimation(.easeInOut(duration: 0.15)) { blinkScale = 0.05 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                withAnimation(.easeInOut(duration: 0.15)) { blinkScale = 1 }
+    private func tick(_ date: Date) {
+        if firstTick == nil { firstTick = date }
+        if wordmarkOpacity == 0, reduceMotion || frameIndex(at: date) >= Self.wordmarkFrame {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .smooth(duration: 0.5)) {
+                wordmarkOpacity = 1
+                wordmarkOffsetY = 0
             }
+        }
+        if !finished, let t0 = firstTick, date.timeIntervalSince(t0) >= duration {
+            finished = true
+            onFinished()
         }
     }
 }
 
-// Star shape
-struct StarShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let cx = rect.midX, cy = rect.midY
-        let r: CGFloat = min(rect.width, rect.height) / 2
-        var path = Path()
-        path.move(to: CGPoint(x: cx, y: cy - r))
-        path.addCurve(to: CGPoint(x: cx + r, y: cy),
-                      control1: CGPoint(x: cx + r * 0.14, y: cy - r * 0.37),
-                      control2: CGPoint(x: cx + r * 0.21, y: cy - r * 0.23))
-        path.addCurve(to: CGPoint(x: cx, y: cy + r),
-                      control1: CGPoint(x: cx + r * 0.21, y: cy + r * 0.23),
-                      control2: CGPoint(x: cx + r * 0.14, y: cy + r * 0.37))
-        path.addCurve(to: CGPoint(x: cx - r, y: cy),
-                      control1: CGPoint(x: cx - r * 0.14, y: cy + r * 0.37),
-                      control2: CGPoint(x: cx - r * 0.21, y: cy + r * 0.23))
-        path.addCurve(to: CGPoint(x: cx, y: cy - r),
-                      control1: CGPoint(x: cx - r * 0.21, y: cy - r * 0.23),
-                      control2: CGPoint(x: cx - r * 0.14, y: cy - r * 0.37))
-        path.closeSubpath()
-        return path
+/// One PNG frame from the bundle. Decoded on demand (≈0.9 MB each once decoded),
+/// so the sequence never sits in memory all at once.
+private struct SplashFrame: View {
+    let index: Int
+
+    var body: some View {
+        if let image = Self.load(index) {
+            Image(uiImage: image)
+                .resizable()
+                .interpolation(.medium)
+                .scaledToFit()
+        } else {
+            Color.clear
+        }
+    }
+
+    private static func load(_ index: Int) -> UIImage? {
+        let name = String(format: "splash_%04d", index)
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png") else { return nil }
+        return UIImage(contentsOfFile: url.path)
     }
 }
 

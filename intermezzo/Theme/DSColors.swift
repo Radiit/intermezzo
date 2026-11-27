@@ -68,12 +68,33 @@ enum DSColors {
     /// Light: rgba(0,0,0,0.18) · Dark: rgba(255,255,255,0.18)
     static let borderStrong  = adaptive(light: "2E000000", dark: "2EFFFFFF")
 
+    // MARK: Elevation
+    /// Card drop shadow. Light: rgba(0,0,0,0.06) · Dark: none (dark relies on `border`).
+    static let shadow        = adaptive(light: "0F000000", dark: "00000000")
+
+    // MARK: Inverse (selected chips)
+    /// Fill for selected chips — inverts the scheme for maximum contrast.
+    /// Light: #111111 · Dark: #F0EFED
+    static let inverseFill   = adaptive(light: "111111", dark: "F0EFED")
+    /// Text on `inverseFill`. Light: #FFFFFF · Dark: #111113 (≥ 15:1 both modes)
+    static let onInverse     = adaptive(light: "FFFFFF", dark: "111113")
+
+    // MARK: Brand (fixed, not adaptive)
+    /// Splash and other always-dark brand moments look the same in light and dark mode.
+    enum Brand {
+        /// Splash base violet. #6D5BD0
+        static let violet = Color(UIColor(hex: "6D5BD0"))
+        /// Splash pupils. #3F2C9E
+        static let violetDeep = Color(UIColor(hex: "3F2C9E"))
+    }
+
     // MARK: Accent — Violet (primary)
     enum Accent {
         /// Interactive elements, active tab, FOTD hero.
-        /// Light: #5B4ED4 · Dark: #6B5CCC
-        /// Contrast on white: 6.0:1 · on dark Surface.primary: 3.2:1 (≥14pt bold passes AA)
-        static let primary   = adaptive(light: "5B4ED4", dark: "6B5CCC")
+        /// Light: #5B4ED4 · Dark: #8B7CF0
+        /// Contrast on white: 6.0:1 · on dark Background.primary: 5.6:1 (AA for body text)
+        /// Dark value brightened from #6B5CCC (3.2:1) so accent text passes AA on dark.
+        static let primary   = adaptive(light: "5B4ED4", dark: "8B7CF0")
         /// Hover / pressed state — slightly darker.
         /// Light: #4A3EAA · Dark: #B3A9F8
         static let emphasis  = adaptive(light: "4A3EAA", dark: "B3A9F8")

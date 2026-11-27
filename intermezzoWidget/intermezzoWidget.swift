@@ -87,50 +87,93 @@ struct Provider: TimelineProvider {
 }
 
 // MARK: - Widget Entry View
+//
+// Visual language matches the app: category color carried by an ordered-dither
+// dot field (template mask, see scripts/icon/make_widget_assets.py), fact set in
+// serif, no labels. White text stays ≥ 4.5:1 on both tones for every category hue:
+// base = color + 45–60% black, dots = color + 20% black (lightest hue #B8830F → 4.9:1).
 struct intermezzoWidgetEntryView : View {
     var entry: Provider.Entry
     @Environment(\.widgetFamily) var family
 
     var body: some View {
-        GeometryReader { geometry in
-            VStack {
-                switch family {
-                case .systemSmall:
-                    SmallWidgetView(fact: entry.fact)
-                case .systemMedium:
-                    MediumWidgetView(fact: entry.fact)
-                case .systemLarge:
-                    LargeWidgetView(fact: entry.fact)
-                default:
-                    SmallWidgetView(fact: entry.fact)
-                }
+        Group {
+            switch family {
+            case .systemMedium:
+                MediumWidgetView(fact: entry.fact)
+            case .systemLarge:
+                LargeWidgetView(fact: entry.fact)
+            default:
+                SmallWidgetView(fact: entry.fact)
             }
-            .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .containerBackground(for: .widget) {
-            backgroundImage(for: family)
+            WidgetBackdrop(color: entry.fact.color, family: family)
         }
     }
-    
-    @ViewBuilder
-    func backgroundImage(for family: WidgetFamily) -> some View {
+}
+
+/// Category-tinted base + dithered dot field. In accented/tinted Home Screen
+/// modes the system drops the container background, so nothing here carries meaning.
+private struct WidgetBackdrop: View {
+    let color: Color
+    let family: WidgetFamily
+
+    private var maskName: String {
         switch family {
-        case .systemSmall:
-            Image("widget_@1")
+        case .systemMedium: "widget_dither_medium"
+        case .systemLarge: "widget_dither_large"
+        default: "widget_dither_small"
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [color.mix(with: .black, by: 0.45), color.mix(with: .black, by: 0.6)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            Image(maskName)
+                .renderingMode(.template)
                 .resizable()
+                .interpolation(.none) // keep dots square when scaled to the device's widget size
                 .scaledToFill()
-        case .systemMedium:
-            Image("widget_@2")
+                .foregroundStyle(color.mix(with: .black, by: 0.2))
+        }
+    }
+}
+
+// MARK: - Shared pieces
+
+private enum WidgetType {
+    static func fact(_ size: CGFloat) -> Font {
+        .system(size: size, weight: .semibold, design: .serif)
+    }
+    static let meta = Font.system(size: 12, weight: .semibold)
+}
+
+/// Brand mark (the mascot's glasses) + optional sources count.
+private struct WidgetFooter: View {
+    let fact: Fact
+    var showSources = true
+
+    var body: some View {
+        HStack(alignment: .center) {
+            Image("widget_glyph")
+                .renderingMode(.template)
                 .resizable()
-                .scaledToFill()
-        case .systemLarge:
-            Image("widget_@3")
-                .resizable()
-                .scaledToFill()
-        default:
-            Image("widget_@1")
-                .resizable()
-                .scaledToFill()
+                .scaledToFit()
+                .frame(height: 12)
+                .foregroundStyle(.white.opacity(0.9))
+                .accessibilityLabel("Intermezzos")
+            Spacer(minLength: 8)
+            if showSources {
+                let count = fact.sources?.count ?? 0
+                Text(count == 1 ? "1 source" : "\(count) sources")
+                    .font(WidgetType.meta)
+                    .foregroundStyle(.white.opacity(0.8))
+            }
         }
     }
 }
@@ -139,147 +182,65 @@ struct intermezzoWidgetEntryView : View {
 
 struct SmallWidgetView: View {
     var fact: Fact
-    
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            // Badge
-            Text(fact.displayTopic)
-                .font(.system(size: 8, weight: .bold))
-                .foregroundColor(.white)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(Color(red: 0.42, green: 0.36, blue: 0.91))
-                .cornerRadius(6)
-                .lineLimit(1)
-            
-            VStack(alignment: .leading, spacing: 4) {
-                Text(fact.displayTitle)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-                    .lineLimit(1)
-                
-                Text(fact.fact)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundColor(.white)
-                    .lineLimit(4)
-                    .multilineTextAlignment(.leading)
-            }
-            
-            Spacer()
+        VStack(alignment: .leading, spacing: 0) {
+            Text(fact.fact)
+                .font(WidgetType.fact(15))
+                .foregroundStyle(.white)
+                .lineSpacing(1)
+                .lineLimit(6)
+                .minimumScaleFactor(0.85)
+                .multilineTextAlignment(.leading)
+                .widgetAccentable()
+            Spacer(minLength: 8)
+            WidgetFooter(fact: fact, showSources: false)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
 struct MediumWidgetView: View {
     var fact: Fact
-    
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            // Header
-            HStack {
-                Text(fact.displayTopic)
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Color(red: 0.42, green: 0.36, blue: 0.91))
-                    .cornerRadius(8)
-                    .lineLimit(1)
-                
-                Spacer()
-                
-                let sourcesCount = fact.sources?.count ?? 0
-                Text("\(sourcesCount) sources")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-            }
-            
-            // Content
-            VStack(alignment: .leading, spacing: 4) {
-                Text(fact.displayTitle)
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-                    .lineLimit(1)
-                
-                Text(fact.fact)
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(.white)
-                    .lineLimit(3)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            
-            Spacer()
+        VStack(alignment: .leading, spacing: 0) {
+            Text(fact.fact)
+                .font(WidgetType.fact(17))
+                .foregroundStyle(.white)
+                .lineSpacing(2)
+                .lineLimit(4)
+                .minimumScaleFactor(0.85)
+                .multilineTextAlignment(.leading)
+                .widgetAccentable()
+            Spacer(minLength: 8)
+            WidgetFooter(fact: fact)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(18)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
 struct LargeWidgetView: View {
     var fact: Fact
-    
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            // Header
-            HStack {
-                Text(fact.displayTopic)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color(red: 0.42, green: 0.36, blue: 0.91))
-                    .cornerRadius(8)
-                    .lineLimit(1)
-                
-                Spacer()
-                
-                let sourcesCount = fact.sources?.count ?? 0
-                Text("\(sourcesCount) sources")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-            }
-            
-            // Content
-            VStack(alignment: .leading, spacing: 6) {
-                Text(fact.displayTitle)
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundColor(.white.opacity(0.8))
-                    .lineLimit(1)
-                
-                Text(fact.fact)
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundColor(.white)
-                    .lineLimit(3)
-            }
-            
-            // Details list
-            let details = fact.detailPoints
-            if !details.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("KEY POINTS:")
-                        .font(.system(size: 10, weight: .black))
-                        .foregroundColor(.white.opacity(0.6))
-                    
-                    ForEach(details.prefix(3), id: \.self) { point in
-                        HStack(alignment: .top, spacing: 6) {
-                            Text("•")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(Color(red: 0.42, green: 0.36, blue: 0.91))
-                            Text(point)
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.white.opacity(0.9))
-                                .lineLimit(1)
-                        }
-                    }
-                }
-            }
-            
-            Spacer()
+        VStack(alignment: .leading, spacing: 0) {
+            Text(fact.fact)
+                .font(WidgetType.fact(20))
+                .tracking(-0.2)
+                .foregroundStyle(.white)
+                .lineSpacing(3)
+                .lineLimit(9)
+                .minimumScaleFactor(0.8)
+                .multilineTextAlignment(.leading)
+                .widgetAccentable()
+            Spacer(minLength: 12)
+            WidgetFooter(fact: fact)
         }
-        .padding(20)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .padding(22)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 

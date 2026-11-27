@@ -11,14 +11,14 @@ struct CardSourcesComponent: View {
     let fact: Fact
     
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: DSSpacing.xs) {
             if let sources = fact.sources, !sources.isEmpty {
                 ForEach(sources, id: \.self) { source in
                     if let url = URL(string: source.url) {
                         Link(destination: url) {
                             sourceCard(source: source)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PressableButtonStyle())
                     } else {
                         sourceCard(source: source)
                     }
@@ -46,18 +46,18 @@ struct CardSourcesComponent: View {
                         default:
                             Image(systemName: "globe")
                                 .font(.system(size: 14))
-                                .foregroundColor(DSColors.Text.secondary)
+                                .foregroundStyle(DSColors.Text.secondary)
                         }
                     }
                 } else {
                     Image(systemName: "globe")
                         .font(.system(size: 14))
-                        .foregroundColor(DSColors.Text.secondary)
+                        .foregroundStyle(DSColors.Text.secondary)
                 }
             }
-            .frame(width: 28, height: 28)
-            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .padding(.leading, 16)
+            .frame(width: 32, height: 32)
+            .clipShape(RoundedRectangle(cornerRadius: DSRadius.xs, style: .continuous))
+            .padding(.leading, DSSpacing.md)
             
             // Text Details
             VStack(alignment: .leading, spacing: 2) {
@@ -70,14 +70,14 @@ struct CardSourcesComponent: View {
                 let bottomText = hasPubName ? (hasYear ? "\(domainName) • \(sourceYear)" : domainName) : (hasYear ? sourceYear : "")
                 
                 Text(boldText)
-                    .font(.caption.bold())
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(DSColors.Text.primary)
                     .lineLimit(1)
                 
                 if !bottomText.isEmpty {
                     Text(bottomText)
-                        .font(.caption2)
-                        .foregroundColor(DSColors.Text.secondary)
+                        .font(.footnote)
+                        .foregroundStyle(DSColors.Text.secondary)
                         .lineLimit(1)
                 }
             }
@@ -88,19 +88,19 @@ struct CardSourcesComponent: View {
             if !source.url.isEmpty {
                 ZStack {
                     Circle()
-                        .fill(DSColors.Surface.secondary)
-                        .frame(width: 28, height: 28)
+                        .fill(DSColors.Accent.tint)
+                        .frame(width: 32, height: 32)
                     Image(systemName: "arrow.up.right")
-                        .font(.caption2.bold())
-                        .foregroundColor(DSColors.Text.primary)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(DSColors.Accent.primary)
                 }
-                .padding(.trailing, 16)
+                .padding(.trailing, DSSpacing.md)
+                .accessibilityHidden(true)
             }
         }
-        .padding(.vertical, 14)
+        .padding(.vertical, DSSpacing.sm)
         .frame(maxWidth: .infinity)
-        .background(DSColors.Surface.primary)
-        .cornerRadius(18)
+        .dsCard(radius: DSRadius.sm)
     }
     
     @ViewBuilder
@@ -110,22 +110,21 @@ struct CardSourcesComponent: View {
                 DSColors.Surface.secondary
                 Image(systemName: "globe")
                     .font(.system(size: 14))
-                    .foregroundColor(DSColors.Text.secondary)
+                    .foregroundStyle(DSColors.Text.secondary)
             }
-            .frame(width: 28, height: 28)
-            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            .padding(.leading, 16)
+            .frame(width: 32, height: 32)
+            .clipShape(RoundedRectangle(cornerRadius: DSRadius.xs, style: .continuous))
+            .padding(.leading, DSSpacing.md)
             
             Text("No sources available")
-                .font(.caption.bold())
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DSColors.Text.secondary)
             
             Spacer()
         }
-        .padding(.vertical, 14)
+        .padding(.vertical, DSSpacing.sm)
         .frame(maxWidth: .infinity)
-        .background(DSColors.Surface.primary)
-        .cornerRadius(18)
+        .dsCard(radius: DSRadius.sm)
     }
     
     private func cleanSourceName(for source: FactSource) -> String {
@@ -159,25 +158,26 @@ struct SourcesSheetView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text(fact.fact)
-                        .font(.body)
-                        .foregroundColor(DSColors.Text.secondary)
-                        .padding(.horizontal)
-                        .padding(.top, 16)
+                VStack(alignment: .leading, spacing: DSSpacing.section) {
+                    VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                        Text(fact.fact)
+                            .font(DSType.body)
+                            .foregroundStyle(DSColors.Text.primary)
+                            .lineSpacing(4)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Sources")
-                            .font(.headline)
-                            .foregroundColor(DSColors.Text.primary)
-                            .padding(.horizontal)
-                        
+                    VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                        SectionHeader(title: "Sources")
                         CardSourcesComponent(fact: fact)
-                            .padding(.horizontal)
                     }
                 }
+                .padding(.horizontal, DSSpacing.gutter)
+                .padding(.top, DSSpacing.md)
+                .padding(.bottom, DSSpacing.xl)
             }
-            .background(DSColors.Background.primary)
+            // No custom background: iOS 26 renders the partial-height sheet as glass,
+            // which keeps the presenting screen visible behind it.
             .navigationTitle(fact.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

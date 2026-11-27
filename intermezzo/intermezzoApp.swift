@@ -16,7 +16,7 @@ struct intermezzoApp: App {
         WindowGroup {
             ZStack {
                 if showSplash {
-                    SplashScreenView()
+                    SplashScreenView(onFinished: dismissSplash)
                         .transition(.opacity.combined(with: .scale(scale: 1.05)))
                         .zIndex(1)
                 }
@@ -27,12 +27,19 @@ struct intermezzoApp: App {
                 Task {
                     await FactLoader.shared.fetchRemoteIfNewer()
                 }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
-                    withAnimation(.easeOut(duration: 0.4)) {
-                        showSplash = false
-                    }
+                // Fallback only: the splash normally dismisses itself when its
+                // animation ends (≈2.9 s of rendered frames).
+                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                    dismissSplash()
                 }
             }
+        }
+    }
+
+    private func dismissSplash() {
+        guard showSplash else { return }
+        withAnimation(.easeOut(duration: 0.4)) {
+            showSplash = false
         }
     }
 }
@@ -57,6 +64,8 @@ struct RootTabView: View {
                 SavedView()
             }
         }
+        // Brand tint for tab bar + system controls (AccentColor asset is empty → was system blue).
+        .tint(DSColors.Accent.primary)
     }
 }
 

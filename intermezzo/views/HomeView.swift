@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var selectedGenre = "All"
     @State private var rotation = FactRotationService.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
     private var filteredFacts: [Fact] {
         let allFacts = FactLoader.shared.facts
@@ -34,13 +35,15 @@ struct HomeView: View {
         return filteredFacts[index]
     }
     
+    /// Up to 3 facts after the ones already shown above (hero, and "Latest" on All).
+    /// Works for small categories too, and never repeats the hero.
     private var feedFacts: [Fact] {
         let count = filteredFacts.count
-        guard count > 3 else { return [] }
-        let start = (rotation.effectiveOffset + 2) % count
-        return (0..<3).compactMap { i in
-            let idx = (start + i) % count
-            return filteredFacts[idx]
+        let shownAbove = (selectedGenre == "All" && recentFact != nil) ? 2 : 1
+        guard count > shownAbove else { return [] }
+        let start = (rotation.effectiveOffset + shownAbove) % count
+        return (0..<min(3, count - shownAbove)).map { i in
+            filteredFacts[(start + i) % count]
         }
     }
     
@@ -59,117 +62,95 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                DSColors.Background.primary
-                    .ignoresSafeArea()
+                DSBackground()
                 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: DSSpacing.section) {
                         // Subtle marker to ensure transitions trigger on rotation
                         Color.clear
                             .frame(height: 0)
                             .id("rotation-trigger-\(rotation.effectiveOffset)")
                         // Header Section
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text(greetingText)
-                                .font(.callout.bold())
-                                .foregroundStyle(DSColors.Accent.primary)
-                            
-                            Text("Intermezzos")
-                                .font(.largeTitle.bold())
-                                .foregroundStyle(DSColors.Text.primary)
-                        }
-                        .padding(.horizontal, 18)
+                        ScreenHeader(eyebrow: greetingText, title: "Intermezzos")
+                            .padding(.horizontal, DSSpacing.gutter)
                         
                         // Hero Card
                         if let hero = heroFact {
                             CardHeroComponent(fact: hero)
-                                .padding(.horizontal, 18)
+                                .padding(.horizontal, DSSpacing.gutter)
                                 .id("hero-\(rotation.effectiveOffset)")
-                                .transition(.asymmetric(
-                                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                                    removal: .move(edge: .leading).combined(with: .opacity)
-                                ))
-                                .scrollTransition { content, phase in
-                                    content
-                                        .opacity(phase.isIdentity ? 1.0 : 0.8)
-                                        .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
-                                }
+                                .transition(DSMotion.replace(reduceMotion: reduceMotion))
                         } else {
-                            ContentUnavailableView(
-                                "No Facts",
+                            EmptyStateView(
                                 systemImage: "doc.text.magnifyingglass",
-                                description: Text("No facts found for \(selectedGenre)")
+                                title: "No Facts",
+                                message: "No facts found for \(selectedGenre)"
                             )
-                            .frame(height: 238)
-                            .padding(.horizontal, 18)
+                            .frame(height: CardHeroComponent.minHeight)
+                            .padding(.horizontal, DSSpacing.gutter)
                         }
                         
                         // Genre Section
-                        GenreComponent(selectedGenre: $selectedGenre, rotationOffset: rotation.effectiveOffset)
+                        GenreComponent(selectedGenre: $selectedGenre)
+                            .padding(.top, -DSSpacing.sm)
                         
                         // Recent Section (All tag only)
                         if selectedGenre == "All", let recent = recentFact {
-                            HStack {
-                                Text("Latest")
-                                    .font(.headline)
-                                    .foregroundStyle(DSColors.Text.primary)
-                                
-                                Spacer()
-                                
+                            VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                            SectionHeader(title: "Latest") {
                                 NavigationLink {
                                     AllFactsView()
                                 } label: {
-                                    Text("More")
-                                        .font(.callout.bold())
-                                        .foregroundStyle(DSColors.Accent.primary)
+                                    HStack(spacing: DSSpacing.xxs) {
+                                        Text("More")
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption.weight(.bold))
+                                    }
+                                    .font(DSType.action)
+                                    .foregroundStyle(DSColors.Accent.primary)
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
                             }
-                            .padding(.horizontal, 18)
+                            .padding(.horizontal, DSSpacing.gutter)
                             
                             CardRecentComponent(fact: recent)
-                                .padding(.horizontal, 18)
+                                .padding(.horizontal, DSSpacing.gutter)
                                 .id("recent-\(rotation.effectiveOffset)")
-                                .transition(.asymmetric(
-                                    insertion: .move(edge: .trailing).combined(with: .opacity),
-                                    removal: .move(edge: .leading).combined(with: .opacity)
-                                ))
+                                .transition(DSMotion.replace(reduceMotion: reduceMotion))
+                            }
                         }
                         
                         // Feed Section
                         if !feedFacts.isEmpty {
-                            Text("Other Intermezzos")
-                                .font(.headline)
-                                .foregroundStyle(DSColors.Text.primary)
-                                .padding(.horizontal, 18)
+                            VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                            SectionHeader(title: "Other Intermezzos")
+                                .padding(.horizontal, DSSpacing.gutter)
                             
-                            VStack(spacing: 16) {
+                            VStack(spacing: DSSpacing.sm) {
                                 ForEach(feedFacts) { fact in
                                     Card(fact: fact)
-                                        .scrollTransition { content, phase in
-                                            content
-                                                .opacity(phase.isIdentity ? 1.0 : 0.8)
-                                                .scaleEffect(phase.isIdentity ? 1.0 : 0.96)
-                                        }
                                 }
                             }
                             .id("feed-\(rotation.effectiveOffset)")
-                            .transition(.asymmetric(
-                                insertion: .move(edge: .trailing).combined(with: .opacity),
-                                removal: .move(edge: .leading).combined(with: .opacity)
-                            ))
-                            .padding(.horizontal, 18)
+                            .transition(DSMotion.replace(reduceMotion: reduceMotion))
+                            .padding(.horizontal, DSSpacing.gutter)
+                            }
                         }
                     }
-                    .padding(.vertical, 20)
+                    .padding(.top, DSSpacing.xs)
+                    .padding(.bottom, DSSpacing.xl)
                 }
                 .refreshable {
                     try? await Task.sleep(nanoseconds: 300_000_000)
                     rotation.advanceRotation(by: 3)
                 }
+
+                TopScrollFade()
             }
-            .animation(.spring(response: 0.35, dampingFraction: 0.82), value: selectedGenre)
-            .animation(.easeInOut(duration: 0.6), value: rotation.effectiveOffset)
+            .animation(reduceMotion ? .easeOut(duration: 0.2) : DSMotion.standard, value: selectedGenre)
+            .animation(reduceMotion ? .easeOut(duration: 0.2) : DSMotion.swap, value: rotation.effectiveOffset)
             .onAppear { rotation.startRotating() }
             .onDisappear { rotation.stopRotating() }
             .onChange(of: selectedGenre) { _, _ in
