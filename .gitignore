@@ -79,3 +79,8 @@ iOSInjectionProject/
 
 # CodeWhale agent state
 .deepseek/
+
+# Local export copies and archives
+*.zip
+ios 2/
+ipad/

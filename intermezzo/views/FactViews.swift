@@ -134,7 +134,7 @@ struct FactDetailView: View {
                     CardSourcesComponent(fact: fact)
                 }
 
-                Text("Drafted with AI assistance and reviewed by a person. Check the sources above.")
+                Text("AI-drafted and checked automatically. It can still be wrong — tap a source to see for yourself.")
                     .font(.footnote)
                     .foregroundStyle(DSColors.Text.secondary)
             }

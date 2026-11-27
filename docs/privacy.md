@@ -24,7 +24,7 @@ Nothing. Intermezzo has no accounts, no sign-in, no analytics, no advertising, a
 
 ## How facts are written
 
-Facts are drafted with the help of an AI model and are reviewed by a person before they are published. Every fact links to its sources so you can check it.
+Facts are drafted with AI, then checked automatically against the source they cite. The checker can miss things, so every fact links its sources. There is no human review of each fact. If you spot a mistake, email radityaaydin@gmail.com with the subject "false intermezzo" and we will fix or remove it.
 
 ## Children
 
@@ -36,4 +36,4 @@ If this policy changes, we will update this page and the date above.
 
 ## Contact
 
-Questions about privacy: [open an issue on GitHub](https://github.com/Radiit/intermezzo/issues).
+Questions about privacy: email radityaaydin@gmail.com or [open an issue on GitHub](https://github.com/Radiit/intermezzo/issues).

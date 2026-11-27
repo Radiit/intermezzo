@@ -32,7 +32,7 @@ struct AboutView: View {
 
                 Section {
                     Label {
-                        Text("Facts are drafted with the help of an AI model and reviewed by a person before they're published. Every fact links its sources so you can check it.")
+                        Text("Facts are drafted with AI, then checked automatically against the source they cite. The checker can miss things, so every fact links its sources. Spotted a mistake? Report it and we'll fix or remove it.")
                             .font(.subheadline)
                     } icon: {
                         Image(systemName: "sparkles")

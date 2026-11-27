@@ -4,7 +4,7 @@ READ IT RIGHT FROM THE WIDGET
 Add the Intermezzo widget in small, medium or large. Today's fact is always shown in full: long facts continue on the next page with a tap, so nothing is cut off. Open a source in Safari or save the fact without opening the app.
 
 EVERY FACT HAS SOURCES
-Each fact links the articles and papers it comes from, so you can check it yourself. Facts are drafted with the help of an AI model and reviewed by a person before they are published.
+Each fact links the articles and papers it comes from, so you can check it yourself. Facts are drafted with AI and checked automatically against their sources, and each fact shows the line from the source that backs it up. It can still be wrong, so every fact has a way to report a mistake.
 
 BROWSE AND SAVE
 • Today: the fact of the day, plus a few more to read
