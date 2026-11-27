@@ -9,13 +9,8 @@ import SwiftUI
 
 struct Card: View {
     let fact: Fact
-    @State private var showingSources = false
 
     var body: some View {
-        Button {
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-            showingSources = true
-        } label: {
         VStack(alignment: .leading, spacing: 0) {
             DitherBand(color: fact.color)
 
@@ -45,12 +40,7 @@ struct Card: View {
         .multilineTextAlignment(.leading)
         .dsCard()
         .contentShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
-        }
-        // Nested BookmarkButton keeps its own tap; the card body opens sources.
-        .buttonStyle(PressableButtonStyle(scale: 0.98))
-        .sheet(isPresented: $showingSources) {
-            SourcesSheetView(fact: fact)
-        }
+        .factContextMenu(fact)
     }
 }
 

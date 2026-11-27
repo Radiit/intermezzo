@@ -12,7 +12,5 @@ import SwiftUI
 struct intermezzoWidgetBundle: WidgetBundle {
     var body: some Widget {
         intermezzoWidget()
-        intermezzoWidgetControl()
-        intermezzoWidgetLiveActivity()
     }
 }

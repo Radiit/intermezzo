@@ -36,7 +36,7 @@ enum DSRadius {
 }
 
 enum DSType {
-    /// Screen titles ("Intermezzos", "Bookmarks").
+    /// Screen titles ("Intermezzo", "Bookmarks").
     static let display      = Font.system(.largeTitle, design: .serif, weight: .bold)
     /// Large type reads loose — tighten it. Body stays at 0.
     static let displayTracking: CGFloat = -0.6
@@ -47,7 +47,7 @@ enum DSType {
     /// Section headings ("Latest", "Sources").
     static let sectionTitle = Font.system(.title3, design: .default, weight: .semibold)
     /// Fact text on the hero card.
-    static let heroFact     = Font.system(.title3, design: .serif, weight: .semibold)
+    static let heroFact     = Font.system(.title3, design: .serif, weight: .regular)
     /// Fact text on standard cards.
     static let cardFact     = Font.system(.body, design: .serif, weight: .regular)
     /// Body copy in sheets.
@@ -141,54 +141,20 @@ struct PressableButtonStyle: ButtonStyle {
 /// App background with two soft color fields so glass chrome has something to refract.
 /// Kept low-opacity so it never competes with text.
 struct DSBackground: View {
+    /// Grain strength (0–1). 0.4 = 40% overlay of full-range noise.
+    var grain: Double = 0.4
+
     var body: some View {
         ZStack {
             DSColors.Background.primary
-            // Theme texture: only the color fields are dithered (1-bit alpha),
-            // so they dissolve into dots while flat areas stay perfectly clean.
-            GeometryReader { geo in
-                Circle()
-                    .fill(DSColors.Accent.primary.opacity(0.16))
-                    .frame(width: geo.size.width * 1.1)
-                    .blur(radius: 90)
-                    .offset(x: -geo.size.width * 0.35, y: -geo.size.width * 0.55)
-                Circle()
-                    .fill(DSColors.Accent2.primary.opacity(0.10))
-                    .frame(width: geo.size.width * 0.9)
-                    .blur(radius: 90)
-                    .offset(x: geo.size.width * 0.45, y: -geo.size.width * 0.25)
-            }
-            // Flatten first: heavy blur is otherwise rendered at reduced
-            // resolution, and the shader would dither those coarse texels.
-            .drawingGroup()
-            .ditherAlpha(dot: 2)
-            .opacity(0.35) // dots are full-strength after 1-bit; soften them back
+            // Film grain instead of the dot field: texture without a pattern,
+            // so it never fights the system large title.
+            Rectangle()
+                .colorEffect(ShaderLibrary.grain(.float(grain)))
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
-    }
-}
-
-// MARK: - Status bar scroll fade
-
-/// Fades content scrolling under the status bar on screens without a navigation bar
-/// (iOS only adds its scroll-edge effect when a bar is present).
-struct TopScrollFade: View {
-    var body: some View {
-        GeometryReader { geo in
-            LinearGradient(
-                stops: [
-                    .init(color: DSColors.Background.primary, location: 0),
-                    .init(color: DSColors.Background.primary.opacity(0.85), location: 0.6),
-                    .init(color: DSColors.Background.primary.opacity(0), location: 1)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: geo.safeAreaInsets.top + DSSpacing.md)
-            .ignoresSafeArea(edges: .top)
-        }
-        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

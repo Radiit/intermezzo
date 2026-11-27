@@ -9,54 +9,38 @@ import SwiftUI
 
 struct CardHeroComponent: View {
     let fact: Fact
-    @State private var showingSources = false
 
     static let minHeight: CGFloat = 260
 
-    private var formattedDate: String {
-        guard let firstDelivery = fact.deliveredAt.first else { return "" }
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = formatter.date(from: firstDelivery) {
-            let displayFormatter = DateFormatter()
-            displayFormatter.dateFormat = "MMM d" // e.g. "Apr 2"
-            return displayFormatter.string(from: date)
-        }
-
-        let simpleFormatter = ISO8601DateFormatter()
-        if let date = simpleFormatter.date(from: firstDelivery) {
-            let displayFormatter = DateFormatter()
-            displayFormatter.dateFormat = "MMM d"
-            return displayFormatter.string(from: date)
-        }
-
-        return ""
-    }
-
     var body: some View {
-        Button {
-            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-            showingSources = true
-        } label: {
             VStack(alignment: .leading, spacing: DSSpacing.md) {
-                VStack(alignment: .leading, spacing: DSSpacing.xs) {
-                    Text(fact.fact)
-                        .font(DSType.heroFact)
-                        .tracking(DSType.heroTracking)
-                        .foregroundStyle(DSColors.Text.onAccent)
-                        .lineSpacing(2)
-                        .lineLimit(5)
-                        .multilineTextAlignment(.leading)
+                // Hook + body: one clear entry point instead of a uniform wall of text.
+                let parts = fact.hookAndBody
+                VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                    if let hook = parts.hook {
+                        Text(hook)
+                            .font(.system(.title, design: .serif, weight: .bold))
+                            .tracking(-0.5)
+                            .foregroundStyle(.white)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(parts.body)
+                        .font(parts.hook == nil ? DSType.heroFact : .system(.body, design: .serif))
+                        .foregroundStyle(.white.opacity(parts.hook == nil ? 1 : 0.82))
+                        .lineSpacing(4)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .multilineTextAlignment(.leading)
 
                 Spacer(minLength: 0)
 
                 // Footer: glass pills float over the artwork.
                 HStack(spacing: DSSpacing.xs) {
+                    // No date here: on "Today" a past date reads as a contradiction.
                     let sourcesCount = fact.sources?.count ?? 0
-                    let dateStr = formattedDate
-                    Text("\(sourcesCount) sources\(dateStr.isEmpty ? "" : " · " + dateStr)")
+                    Label(sourcesCount == 1 ? "1 source" : "\(sourcesCount) sources",
+                          systemImage: "chevron.right")
+                        .labelStyle(TrailingIconLabelStyle())
                         .font(DSType.meta)
                         .foregroundStyle(.white)
                         .padding(.horizontal, DSSpacing.sm)
@@ -71,6 +55,9 @@ struct CardHeroComponent: View {
                             .frame(height: 30)
                             .dsGlass(in: Capsule(), tint: DSColors.Status.warning.opacity(0.6))
                     }
+                    Spacer(minLength: 0)
+                    BookmarkButton(fact: fact)
+                        .padding(.trailing, -DSSpacing.xxs)
                 }
                 .environment(\.colorScheme, .dark)
             }
@@ -82,16 +69,23 @@ struct CardHeroComponent: View {
                 RoundedRectangle(cornerRadius: DSRadius.lg, style: .continuous)
                     .strokeBorder(.white.opacity(0.12), lineWidth: 1)
             )
-            .shadow(color: fact.color.opacity(0.3), radius: 24, x: 0, y: 12)
-        }
-        .buttonStyle(PressableButtonStyle())
-        .sheet(isPresented: $showingSources) {
-            SourcesSheetView(fact: fact)
-        }
+            .shadow(color: .black.opacity(0.12), radius: 16, x: 0, y: 8)
+        .factContextMenu(fact)
     }
 }
 
 #Preview {
     CardHeroComponent(fact: FactLoader.shared.facts.first ?? .mock)
+        .environment(BookmarkManager.shared)
         .preferredColorScheme(.dark)
+}
+
+/// "2 sources ›" — text first, icon after.
+struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.title
+            configuration.icon.imageScale(.small)
+        }
+    }
 }

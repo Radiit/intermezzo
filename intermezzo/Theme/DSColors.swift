@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Design System Colors
 //
-// All color values are sourced from the Intermezzos design system.
+// All color values are sourced from the Intermezzo design system.
 // Adaptive colors automatically switch between light and dark appearances.
 // WCAG AA compliant: all text contrast ratios ≥ 4.5 (normal) / 3.0 (large/UI)
 

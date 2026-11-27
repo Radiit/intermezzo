@@ -88,8 +88,7 @@ struct Provider: TimelineProvider {
         }
 
         // One fact per day: same pick for every widget size, changes at midnight.
-        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: currentDate) ?? 1
-        let fact = facts[(dayOfYear - 1) % facts.count]
+        let fact = facts[WidgetState.dailyIndex(count: facts.count, on: currentDate)]
         let entries = [FactEntry(
             date: currentDate,
             fact: fact,
@@ -138,6 +137,10 @@ struct intermezzoWidgetEntryView : View {
         .containerBackground(for: .widget) {
             WidgetBackdrop(color: entry.fact.color, family: family)
         }
+        // Accessibility sizes would leave a few words per page; cap at xxxLarge.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        // Tapping anywhere except the buttons/source links opens this fact in the app.
+        .widgetURL(WidgetState.url(forFact: entry.fact.id))
     }
 }
 
@@ -175,41 +178,66 @@ private struct WidgetBackdrop: View {
 // MARK: - Shared pieces
 
 private enum WidgetType {
-    static func fact(_ size: CGFloat) -> Font {
-        .system(size: size, weight: .semibold, design: .serif)
+    /// Text styles (not fixed sizes) so the widget follows the user's text size.
+    static func fact(_ style: Font.TextStyle) -> Font {
+        .system(style, design: .serif, weight: .semibold)
     }
-    static let meta = Font.system(size: 12, weight: .semibold)
-    static let sourceName = Font.system(size: 13, weight: .semibold)
-    static let sourceDetail = Font.system(size: 12, weight: .regular)
+    static let meta = Font.system(.caption, weight: .semibold)
+    static let sourceDetail = Font.system(.caption)
+
+    /// Per-family fact style. Default sizes: footnote 13 / subheadline 15 / callout 16 pt.
+    static func factStyle(for family: WidgetFamily) -> Font.TextStyle {
+        switch family {
+        case .systemLarge: .callout
+        case .systemMedium: .subheadline
+        default: .footnote
+        }
+    }
 }
 
 /// Fact text sized for its page. No `lineLimit`: pages are built to fit
 /// (see `FactPager` budgets), so the text never ends in "…".
 private struct FactText: View {
     let text: String
-    let size: CGFloat
+    let style: Font.TextStyle
 
     var body: some View {
         Text(text)
-            .font(WidgetType.fact(size))
-            .tracking(size >= 18 ? -0.2 : 0)
+            .font(WidgetType.fact(style))
+            .tracking(style == .callout ? -0.2 : 0)
             .foregroundStyle(.white)
-            .lineSpacing(size >= 16 ? 2 : 1)
+            .lineSpacing(style == .footnote ? 1 : 2)
             .minimumScaleFactor(0.85) // safety net only; budgets keep pages within the box
             .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: false)
             .widgetAccentable()
             .layoutPriority(1)
     }
 }
 
-/// Per-family page budget (characters) at the family's font size.
+/// Per-family page budget (characters) at the default text size, scaled for the
+/// user's Dynamic Type setting: text area grows with the square of the type scale.
 private enum PageBudget {
-    static func chars(for family: WidgetFamily) -> Int {
+    static func chars(for family: WidgetFamily, typeSize: DynamicTypeSize) -> Int {
+        let base: Double
         switch family {
-        case .systemLarge: 560   // 16 pt — every current fact (max 524) fits on one page
-        case .systemMedium: 205  // 15 pt
-        default: 135             // 13 pt
+        case .systemLarge: base = 560   // every current fact (max 524) fits on one page
+        case .systemMedium: base = 205
+        default: base = 135
+        }
+        let scale = typeScale(typeSize)
+        return max(60, Int(base / (scale * scale)))
+    }
+
+    /// Approximate body-size ratio vs. the default (.large) setting.
+    private static func typeScale(_ size: DynamicTypeSize) -> Double {
+        switch size {
+        case .xSmall: 0.82
+        case .small: 0.88
+        case .medium: 0.94
+        case .large: 1.0
+        case .xLarge: 1.12
+        case .xxLarge: 1.24
+        default: 1.35 // xxxLarge; larger sizes are capped by the widget
         }
     }
 }
@@ -219,8 +247,9 @@ private struct Paged {
     let pages: [String]
     let current: Int
 
-    init(_ entry: FactEntry, family: WidgetFamily) {
-        pages = FactPager.pages(for: entry.fact.fact, budget: PageBudget.chars(for: family))
+    init(_ entry: FactEntry, family: WidgetFamily, typeSize: DynamicTypeSize) {
+        pages = FactPager.pages(for: entry.fact.fact,
+                                budget: PageBudget.chars(for: family, typeSize: typeSize))
         current = min(max(entry.page, 0), pages.count - 1)
     }
 
@@ -284,7 +313,7 @@ private struct WidgetControl<Intent: AppIntent>: View {
     var body: some View {
         Button(intent: intent) {
             Image(systemName: systemImage)
-                .font(.system(size: 13, weight: .bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(active ? Color.black.opacity(0.85) : .white)
                 .frame(width: 30, height: 30)
                 .background(active ? Color.white : Color.white.opacity(0.16), in: Circle())
@@ -315,7 +344,7 @@ private struct BookmarkControl: View {
 private struct UnverifiedMark: View {
     var body: some View {
         Image(systemName: "exclamationmark.triangle.fill")
-            .font(.system(size: 11, weight: .bold))
+            .font(.caption2.weight(.bold))
             .foregroundStyle(Color(red: 1, green: 0.75, blue: 0.36))
             .accessibilityLabel("Source not verified")
     }
@@ -333,7 +362,7 @@ private struct SourceLink: View {
     var body: some View {
         let chip = HStack(spacing: 4) {
             Text(domain).font(WidgetType.sourceDetail.weight(.semibold)).lineLimit(1)
-            Image(systemName: "arrow.up.right").font(.system(size: 9, weight: .bold))
+            Image(systemName: "arrow.up.right").font(.caption2.weight(.bold)).imageScale(.small)
         }
         .foregroundStyle(.white.opacity(0.9))
         .padding(.horizontal, 9)
@@ -354,11 +383,12 @@ private struct SourceLink: View {
 struct SmallWidgetView: View {
     var entry: FactEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let paged = Paged(entry, family: family)
+        let paged = Paged(entry, family: family, typeSize: typeSize)
         VStack(alignment: .leading, spacing: 0) {
-            FactText(text: paged.text, size: 13)
+            FactText(text: paged.text, style: WidgetType.factStyle(for: family))
             Spacer(minLength: 6)
             HStack(spacing: 6) {
                 if paged.isPaged { PageDots(paged: paged) } else { BrandGlyph() }
@@ -375,11 +405,12 @@ struct SmallWidgetView: View {
 struct MediumWidgetView: View {
     var entry: FactEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let paged = Paged(entry, family: family)
+        let paged = Paged(entry, family: family, typeSize: typeSize)
         VStack(alignment: .leading, spacing: 0) {
-            FactText(text: paged.text, size: 15)
+            FactText(text: paged.text, style: WidgetType.factStyle(for: family))
             Spacer(minLength: 6)
             HStack(spacing: 8) {
                 BrandGlyph()
@@ -404,9 +435,10 @@ struct MediumWidgetView: View {
 struct LargeWidgetView: View {
     var entry: FactEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let paged = Paged(entry, family: family)
+        let paged = Paged(entry, family: family, typeSize: typeSize)
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
                 if let name = entry.categoryName {
@@ -419,7 +451,7 @@ struct LargeWidgetView: View {
                     .foregroundStyle(.white.opacity(0.6))
             }
 
-            FactText(text: paged.text, size: 16)
+            FactText(text: paged.text, style: WidgetType.factStyle(for: family))
 
             Spacer(minLength: 0)
 
@@ -450,65 +482,40 @@ struct intermezzoWidget: Widget {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             intermezzoWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Intermezzo Facts")
-        .description("Daily micro-learning widget with fascinating facts.")
+        .configurationDisplayName("Fact of the Day")
+        .description("One sourced fact a day. Read it in full, open its sources, and save it.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
 }
 
 // MARK: - Previews
+
+private let previewFact: Fact = FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first
+    ?? Fact(
+        id: "crocodile-cardiac-system",
+        categoryId: "life-sciences",
+        topic: "FACT OF THE DAY",
+        fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+        deliveredAt: [],
+        count: 2,
+        sources: []
+    )
+
 #Preview(as: .systemSmall) {
     intermezzoWidget()
 } timeline: {
-    FactEntry(
-        date: Date(),
-        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
-            id: "crocodile-cardiac-system",
-            categoryId: "life-sciences",
-            topic: "FACT OF THE DAY",
-            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt.",
-            deliveredAt: [],
-            count: 2,
-            sources: []
-        )
-    )
+    FactEntry(date: .now, fact: previewFact)
 }
 
 #Preview(as: .systemMedium) {
     intermezzoWidget()
 } timeline: {
-    FactEntry(
-        date: Date(),
-        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
-            id: "crocodile-cardiac-system",
-            categoryId: "life-sciences",
-            topic: "FACT OF THE DAY",
-            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            deliveredAt: [],
-            count: 2,
-            sources: []
-        )
-    )
+    FactEntry(date: .now, fact: previewFact)
 }
 
 #Preview(as: .systemLarge) {
     intermezzoWidget()
 } timeline: {
-    FactEntry(
-        date: Date(),
-        fact: FactStore.released(FactStore.loadBestLocal()?.delivered ?? []).first ?? Fact(
-            id: "crocodile-cardiac-system",
-            categoryId: "life-sciences",
-            topic: "FACT OF THE DAY",
-            fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-            deliveredAt: [],
-            count: 2,
-            sources: [
-                FactSource(url: "https://example.com", domain: "example.com", faviconUrl: nil, publicationName: nil, publicationYear: nil),
-                FactSource(url: "https://example.org", domain: "example.org", faviconUrl: nil, publicationName: nil, publicationYear: nil)
-            ]
-        )
-    )
+    FactEntry(date: .now, fact: previewFact)
 }
-

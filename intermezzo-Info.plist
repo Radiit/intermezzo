@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- HTTPS (URLSession) only: exempt from export documentation. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<!-- Launch screen matches the splash's dithered violet, so there is no white flash
 	     between tapping the icon and the first SwiftUI frame. Merged with the generated Info.plist. -->
 	<key>UILaunchScreen</key>
@@ -9,5 +12,17 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
+	<!-- intermezzo://fact/<id> — the widget opens the fact it shows. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>it-is.intermezzo</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>intermezzo</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

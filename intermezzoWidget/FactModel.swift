@@ -115,7 +115,7 @@ public nonisolated enum FactStore {
 
     static let appGroupID = "group.app.intermezzo"
     private static let productionURL = URL(string:
-        "https://raw.githubusercontent.com/radityaaydin/intermezzo/main/intermezzo/viewmodels/facts.json"
+        "https://raw.githubusercontent.com/Radiit/intermezzo/main/intermezzo/viewmodels/facts.json"
     )
     private static let etagKey = "FactStore.remoteETag"
     private static let lastCheckKey = "FactStore.lastRemoteCheck"

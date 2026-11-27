@@ -47,14 +47,12 @@
 		C6F680BD2FE583080070DB2B /* Exceptions for "intermezzoWidget" folder in "intermezzo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				AppIntent.swift,
 				Assets.xcassets,
 				facts.json,
 				"intermezzoWidget-Info.plist",
 				intermezzoWidget.swift,
 				intermezzoWidgetBundle.swift,
-				intermezzoWidgetControl.swift,
-				intermezzoWidgetLiveActivity.swift,
+				PrivacyInfo.xcprivacy,
 			);
 			target = C61749D02FDFE889009E9586 /* intermezzo */;
 		};
@@ -396,6 +394,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzo-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -429,6 +428,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzo-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -461,7 +461,7 @@
 				DEVELOPMENT_TEAM = RFMZH4RJ7G;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzoWidget/intermezzoWidget-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = intermezzoWidget;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -492,7 +492,7 @@
 				DEVELOPMENT_TEAM = RFMZH4RJ7G;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzoWidget/intermezzoWidget-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = intermezzoWidget;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

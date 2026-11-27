@@ -45,13 +45,13 @@ struct CardSourcesComponent: View {
                                 .scaledToFill()
                         default:
                             Image(systemName: "globe")
-                                .font(.system(size: 14))
+                                .font(.footnote)
                                 .foregroundStyle(DSColors.Text.secondary)
                         }
                     }
                 } else {
                     Image(systemName: "globe")
-                        .font(.system(size: 14))
+                        .font(.footnote)
                         .foregroundStyle(DSColors.Text.secondary)
                 }
             }
@@ -109,7 +109,7 @@ struct CardSourcesComponent: View {
             ZStack {
                 DSColors.Surface.secondary
                 Image(systemName: "globe")
-                    .font(.system(size: 14))
+                    .font(.footnote)
                     .foregroundStyle(DSColors.Text.secondary)
             }
             .frame(width: 32, height: 32)
@@ -149,47 +149,4 @@ struct CardSourcesComponent: View {
     CardSourcesComponent(fact: FactLoader.shared.facts.first ?? .mock)
 //        .preferredColorScheme(.dark)
         .padding()
-}
-
-struct SourcesSheetView: View {
-    let fact: Fact
-    @Environment(\.dismiss) var dismiss
-    
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: DSSpacing.section) {
-                    VStack(alignment: .leading, spacing: DSSpacing.sm) {
-                        Text(fact.fact)
-                            .font(DSType.body)
-                            .foregroundStyle(DSColors.Text.primary)
-                            .lineSpacing(4)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: DSSpacing.sm) {
-                        SectionHeader(title: "Sources")
-                        CardSourcesComponent(fact: fact)
-                    }
-                }
-                .padding(.horizontal, DSSpacing.gutter)
-                .padding(.top, DSSpacing.md)
-                .padding(.bottom, DSSpacing.xl)
-            }
-            // No custom background: iOS 26 renders the partial-height sheet as glass,
-            // which keeps the presenting screen visible behind it.
-            .navigationTitle(fact.displayTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                    .fontWeight(.semibold)
-                }
-            }
-        }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
-    }
 }

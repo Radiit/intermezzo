@@ -3,29 +3,6 @@ import SwiftUI
 // Shared building blocks. Each was previously copy-pasted (with drifting
 // paddings/radii) across Card, CardRecentComponent, SavedView and AllFactsView.
 
-// MARK: - Screen header
-
-struct ScreenHeader: View {
-    let eyebrow: String
-    let title: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: DSSpacing.xxs) {
-            Text(eyebrow.uppercased())
-                .font(DSType.eyebrow)
-                .tracking(DSType.eyebrowTracking)
-                .foregroundStyle(DSColors.Accent.primary)
-            Text(title)
-                .font(DSType.display)
-                .tracking(DSType.displayTracking)
-                .foregroundStyle(DSColors.Text.primary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
-    }
-}
-
 // MARK: - Section header
 
 struct SectionHeader<Trailing: View>: View {
@@ -51,50 +28,13 @@ extension SectionHeader where Trailing == EmptyView {
     }
 }
 
-// MARK: - Search field (glass)
-
-struct DSSearchField: View {
-    let placeholder: String
-    @Binding var text: String
-    var isFocused: FocusState<Bool>.Binding
-
-    var body: some View {
-        HStack(spacing: DSSpacing.xs) {
-            Image(systemName: "magnifyingglass")
-                .font(.body.weight(.medium))
-                .foregroundStyle(DSColors.Text.secondary)
-
-            TextField(placeholder, text: $text)
-                .textFieldStyle(.plain)
-                .font(.body)
-                .foregroundStyle(DSColors.Text.primary)
-                .focused(isFocused)
-                .submitLabel(.search)
-
-            if !text.isEmpty {
-                Button {
-                    text = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(DSColors.Text.secondary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Clear search")
-            }
-        }
-        .padding(.horizontal, DSSpacing.md)
-        .frame(minHeight: 48)
-        .dsGlass(in: Capsule(), interactive: true)
-    }
-}
-
 // MARK: - Pills
 
 struct SourceCountPill: View {
     let count: Int
 
     var body: some View {
-        Label("\(count) sources", systemImage: "books.vertical")
+        Label(count == 1 ? "1 source" : "\(count) sources", systemImage: "books.vertical")
             .font(DSType.meta)
             .foregroundStyle(DSColors.Text.secondary)
             .padding(.horizontal, DSSpacing.sm)
@@ -146,33 +86,44 @@ struct BookmarkButton: View {
     }
 }
 
-// MARK: - Empty state
+// MARK: - Sharing & context menu
 
-struct EmptyStateView: View {
-    let systemImage: String
-    let title: String
-    let message: String
+extension Fact {
+    /// Plain text for the share sheet: the fact, its first source, the app name.
+    var shareText: String {
+        var text = fact
+        if let url = sources?.first?.url, !url.isEmpty { text += "\n\nSource: \(url)" }
+        return text + "\n\n— Intermezzo"
+    }
+}
 
-    var body: some View {
-        VStack(spacing: DSSpacing.md) {
-            Image(systemName: systemImage)
-                .font(.system(size: 28, weight: .medium))
-                .foregroundStyle(DSColors.Accent.primary)
-                .frame(width: 72, height: 72)
-                .background(DSColors.Accent.tint, in: Circle())
+/// Long-press actions shared by every fact card: bookmark, share, open source.
+private struct FactContextMenu: ViewModifier {
+    let fact: Fact
+    @Environment(BookmarkManager.self) private var bookmarkManager
 
-            VStack(spacing: DSSpacing.xs) {
-                Text(title)
-                    .font(DSType.sectionTitle)
-                    .foregroundStyle(DSColors.Text.primary)
-                Text(message)
-                    .font(.subheadline)
-                    .foregroundStyle(DSColors.Text.secondary)
-                    .multilineTextAlignment(.center)
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            let saved = bookmarkManager.isBookmarked(fact)
+            Button {
+                bookmarkManager.toggleBookmark(fact)
+            } label: {
+                Label(saved ? "Remove Bookmark" : "Bookmark", systemImage: saved ? "bookmark.slash" : "bookmark")
+            }
+            ShareLink(item: fact.shareText) {
+                Label("Share", systemImage: "square.and.arrow.up")
+            }
+            if let source = fact.sources?.first, let url = URL(string: source.url) {
+                Link(destination: url) {
+                    Label("Open \(source.publicationName ?? source.domain)", systemImage: "safari")
+                }
             }
         }
-        .padding(.horizontal, DSSpacing.xxl)
-        .padding(.vertical, DSSpacing.xxl)
-        .frame(maxWidth: .infinity)
+    }
+}
+
+extension View {
+    func factContextMenu(_ fact: Fact) -> some View {
+        modifier(FactContextMenu(fact: fact))
     }
 }

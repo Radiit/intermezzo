@@ -11,6 +11,8 @@ import SwiftUI
 struct intermezzoApp: App {
     @State private var bookmarkManager = BookmarkManager.shared
     @State private var showSplash = true
+    /// Fact opened from the widget (intermezzo://fact/<id>).
+    @State private var linkedFact: Fact?
     @Environment(\.scenePhase) private var scenePhase
     
     var body: some Scene {
@@ -21,8 +23,16 @@ struct intermezzoApp: App {
                         .transition(.opacity.combined(with: .scale(scale: 1.05)))
                         .zIndex(1)
                 }
-                RootTabView()
+                RootTabView(linkedFact: $linkedFact)
                     .environment(bookmarkManager)
+            }
+            .onOpenURL { url in
+                guard let id = WidgetState.factID(from: url),
+                      let fact = FactLoader.shared.facts.first(where: { $0.id == id })
+                else { return }
+                // Coming from the widget: skip the splash, go straight to the fact.
+                dismissSplash()
+                linkedFact = fact
             }
             .onAppear {
                 // Cold launch: always check (cheap with ETag → 304).
@@ -57,27 +67,46 @@ struct intermezzoApp: App {
 
 
 #Preview {
-    RootTabView()
+    RootTabView(linkedFact: .constant(nil))
         .environment(BookmarkManager.shared)
 //        .preferredColorScheme(.dark)
 }
 
-struct RootTabView: View {
-    var body: some View {
-        TabView {
-            // Discover Tab
-            Tab("Discover", systemImage: "house") {
-                HomeView()
-            }
-            
-            // Saved Tab
-            Tab("Saved", systemImage: "bookmark") {
-                SavedView()
-            }
-        }
-        // Brand tint for tab bar + system controls (AccentColor asset is empty → was system blue).
-        .tint(DSColors.Accent.primary)
-    }
+enum AppTab: Hashable {
+    case today, explore, saved, search
 }
 
+/// Today · Explore · Saved + the iOS 26 Search tab. On iPad the tab bar adapts
+/// to a sidebar. Each tab owns its NavigationStack, so switching tabs keeps place.
+struct RootTabView: View {
+    @Binding var linkedFact: Fact?
+    @State private var selection: AppTab = .today
+    @State private var todayPath: [Fact] = []
 
+    var body: some View {
+        TabView(selection: $selection) {
+            Tab("Today", systemImage: "sparkles.rectangle.stack", value: AppTab.today) {
+                TodayView(path: $todayPath)
+            }
+            Tab("Explore", systemImage: "square.grid.2x2", value: AppTab.explore) {
+                ExploreView()
+            }
+            Tab("Saved", systemImage: "bookmark", value: AppTab.saved) {
+                SavedView()
+            }
+            Tab(value: AppTab.search, role: .search) {
+                SearchView()
+            }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+        // Brand tint for tab bar + system controls (AccentColor asset is empty → was system blue).
+        .tint(DSColors.Accent.primary)
+        // Widget tap (intermezzo://fact/<id>): show that fact on Today, pushed like any other.
+        .onChange(of: linkedFact) { _, fact in
+            guard let fact else { return }
+            selection = .today
+            todayPath = [fact]
+            linkedFact = nil
+        }
+    }
+}
