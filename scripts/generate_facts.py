@@ -2,7 +2,8 @@
 """
 Intermezzo — Weekly Fact Generator
 ====================================
-Generates a weekly batch of facts with DeepSeek, then for each candidate:
+Generates a weekly batch of facts with a model on GitHub Models (free,
+rate-limited), then for each candidate:
 
   1. Dedup     — the prompt lists existing topics for the category, and a fuzzy
                  text match rejects near-duplicates that slip through.
@@ -16,10 +17,13 @@ Generates a weekly batch of facts with DeepSeek, then for each candidate:
 Accepted facts are appended to facts.json and `version` is bumped. In CI the
 result is opened as a pull request for human review (see .github/workflows/facts.yml).
 
-Cost: well under $0.01 per run with deepseek-chat.
+Cost: free. GitHub Models gives every account rate-limited inference at no
+cost. A run makes at most ~2 requests per attempt (draft + fact-check).
 
 Environment variables:
-  DEEPSEEK_API_KEY   — required
+  GITHUB_TOKEN       — required. In Actions, the built-in token with the
+                       `models: read` permission. Locally: GITHUB_TOKEN=$(gh auth token)
+  FACTS_MODEL        — optional, defaults to openai/gpt-4.1-mini
   FACTS_SUMMARY      — optional path; a Markdown review summary is written there
   GITHUB_OUTPUT      — set by GitHub Actions; receives new_count and version
   ALLOW_UNVERIFIED=1 — keep facts whose source could not be confirmed
@@ -38,13 +42,14 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from typing import List, Optional, Tuple
 
+import openai
 from openai import OpenAI
 
 # ── Config ────────────────────────────────────────────────────────────────
 
-DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
-DEEPSEEK_BASE_URL = "https://api.deepseek.com/v1"
-MODEL = "deepseek-chat"  # DeepSeek-V4-Flash (cheapest, $0.14/$0.28 per 1M)
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+MODELS_BASE_URL = "https://models.github.ai/inference"  # OpenAI-compatible
+MODEL = os.environ.get("FACTS_MODEL", "openai/gpt-4.1-mini")
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACTS_FILE = os.path.join(REPO_ROOT, "intermezzo", "viewmodels", "facts.json")
@@ -56,6 +61,8 @@ REQUEST_TIMEOUT = 15       # seconds for source page download
 MAX_PAGE_BYTES = 2_000_000
 PAGE_TEXT_FOR_CHECK = 15_000   # characters of page text sent to the fact-checker
 RETRY_DELAY = 2            # seconds between failed attempts
+RATE_LIMIT_WAIT = 65       # seconds to wait after a per-minute rate limit
+MAX_RATE_LIMIT_HITS = 3    # after this many 429s, assume the daily quota is gone
 DUPLICATE_THRESHOLD = 0.75 # difflib ratio on normalized fact text
 ALLOW_UNVERIFIED = os.environ.get("ALLOW_UNVERIFIED") == "1"
 
@@ -377,12 +384,22 @@ def set_output(**values) -> None:
 
 # ── Main ───────────────────────────────────────────────────────────────────
 
-def main() -> None:
-    if not DEEPSEEK_API_KEY:
-        print("ERROR: DEEPSEEK_API_KEY environment variable not set")
-        sys.exit(1)
+def fail(message: str) -> None:
+    """Exit non-zero so the Actions run goes red and GitHub notifies the owner."""
+    print(f"\n::error::{message}")
+    sys.exit(1)
 
-    client = OpenAI(api_key=DEEPSEEK_API_KEY, base_url=DEEPSEEK_BASE_URL)
+
+# Errors that will not fix themselves on retry: bad or missing token (401),
+# token without `models: read` (403), unknown model (404), billing (402).
+FATAL_STATUS = {401, 402, 403, 404}
+
+
+def main() -> None:
+    if not GITHUB_TOKEN:
+        fail("GITHUB_TOKEN not set. Locally: export GITHUB_TOKEN=$(gh auth token)")
+
+    client = OpenAI(api_key=GITHUB_TOKEN, base_url=MODELS_BASE_URL)
     data = load_facts()
     ensure_schema(data)
     existing: List[dict] = data["delivered"]
@@ -394,7 +411,7 @@ def main() -> None:
         set_output(new_count=0, version=data["version"])
         return
 
-    print(f"Intermezzo Fact Generator — target {BATCH_SIZE} facts, {ahead} already scheduled\n")
+    print(f"Intermezzo Fact Generator — model {MODEL}, target {BATCH_SIZE} facts, {ahead} already scheduled\n")
 
     accepted: List[dict] = []
     rejected: List[Tuple[str, str]] = []
@@ -403,6 +420,7 @@ def main() -> None:
     order = sorted(CATEGORIES, key=lambda c: (counts[c], random.random()))
 
     attempts = 0
+    rate_limit_hits = 0
     while len(accepted) < BATCH_SIZE and attempts < MAX_ATTEMPTS:
         category_id = order[attempts % len(order)]
         attempts += 1
@@ -433,14 +451,26 @@ def main() -> None:
         except json.JSONDecodeError:
             print("    ✗ invalid JSON response")
             time.sleep(RETRY_DELAY)
+        except openai.RateLimitError as e:
+            rate_limit_hits += 1
+            print(f"    ✗ rate limited ({rate_limit_hits}/{MAX_RATE_LIMIT_HITS}): {e}")
+            if rate_limit_hits >= MAX_RATE_LIMIT_HITS:
+                break  # likely the daily quota; keep whatever was accepted
+            time.sleep(RATE_LIMIT_WAIT)
+        except openai.APIStatusError as e:
+            if e.status_code in FATAL_STATUS:
+                set_output(new_count=0, version=data["version"])
+                fail(f"Model API returned {e.status_code} for {MODEL}, stopping: {e}")
+            print(f"    ✗ APIStatusError {e.status_code}: {e}")
+            time.sleep(RETRY_DELAY)
         except Exception as e:
             print(f"    ✗ {type(e).__name__}: {e}")
             time.sleep(RETRY_DELAY)
 
     if not accepted:
-        print("\nNo new facts accepted. Nothing to commit.")
         set_output(new_count=0, version=data["version"])
-        return
+        fail(f"No new facts accepted after {attempts} attempts "
+             f"({len(rejected)} rejected, {rate_limit_hits} rate limits). Check the log above.")
 
     for fact, slot in zip(accepted, release_slots(existing, len(accepted), now)):
         fact["deliveredAt"] = [slot.isoformat(timespec="seconds")]

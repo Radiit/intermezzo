@@ -1,7 +1,7 @@
 #!/bin/bash
 # Local test runner for generate_facts.py
 # Usage: ./scripts/test_generate.sh
-# Requires: DEEPSEEK_API_KEY environment variable
+# Requires: GITHUB_TOKEN, or a logged-in GitHub CLI (`gh auth login`)
 
 set -e
 
@@ -11,12 +11,13 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 echo "=== Intermezzo Fact Generator — Local Test ==="
 echo ""
 
-# Check API key
-if [ -z "$DEEPSEEK_API_KEY" ]; then
-    echo "ERROR: DEEPSEEK_API_KEY environment variable not set."
-    echo ""
-    echo "  export DEEPSEEK_API_KEY='sk-...'"
-    echo "  ./scripts/test_generate.sh"
+# GitHub Models uses your GitHub token; fall back to the gh CLI's token.
+if [ -z "$GITHUB_TOKEN" ]; then
+    GITHUB_TOKEN="$(gh auth token 2>/dev/null || true)"
+    export GITHUB_TOKEN
+fi
+if [ -z "$GITHUB_TOKEN" ]; then
+    echo "ERROR: no GitHub token. Run 'gh auth login' or export GITHUB_TOKEN."
     exit 1
 fi
 

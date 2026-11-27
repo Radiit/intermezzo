@@ -7,6 +7,10 @@ name: Generate Weekly Facts
 # One-time repo setting required:
 #   Settings → Actions → General → Workflow permissions →
 #   "Allow GitHub Actions to create and approve pull requests"
+#
+# The model runs on GitHub Models (free, rate-limited) with the built-in
+# GITHUB_TOKEN, which is why `models: read` is requested below. No API key
+# or billing account is needed.
 
 on:
   schedule:
@@ -17,6 +21,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  models: read
 
 concurrency:
   group: weekly-facts
@@ -47,7 +52,7 @@ jobs:
       - name: Generate facts
         id: generate
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FACTS_SUMMARY: ${{ runner.temp }}/summary.md
         run: python scripts/generate_facts.py
 
