@@ -8,25 +8,32 @@
 import Foundation
 import Observation
 
+/// Bookmarks live in the App Group (see `WidgetState`) so the widget's bookmark
+/// button and the app's Saved tab share one list.
 @Observable
 public final class BookmarkManager {
     public static let shared = BookmarkManager()
     
     public private(set) var savedIds: Set<String> = []
-    private let defaultsKey = "intermezzo.saved_fact_ids"
     
     public init() {
+        WidgetState.migrateBookmarksIfNeeded()
         loadBookmarks()
     }
     
     private func loadBookmarks() {
-        if let array = UserDefaults.standard.stringArray(forKey: defaultsKey) {
-            savedIds = Set(array)
-        }
+        savedIds = WidgetState.bookmarks
+    }
+    
+    /// Picks up changes made from the widget while the app was in the background.
+    public func reload() {
+        let latest = WidgetState.bookmarks
+        if latest != savedIds { savedIds = latest }
     }
     
     private func saveBookmarks() {
-        UserDefaults.standard.set(Array(savedIds), forKey: defaultsKey)
+        WidgetState.bookmarks = savedIds
+        WidgetState.reloadWidgets()
     }
     
     public func isBookmarked(_ fact: Fact) -> Bool {

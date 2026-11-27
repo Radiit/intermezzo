@@ -7,49 +7,37 @@
 
 import WidgetKit
 import SwiftUI
+import AppIntents
 
 // MARK: - Timeline Entry Model
 struct FactEntry: TimelineEntry {
     let date: Date
     let fact: Fact
+    var categoryName: String? = nil
+    var isBookmarked: Bool = false
+    /// Which page of the fact to show (long facts are paged, never truncated).
+    var page: Int = 0
 }
 
 // MARK: - Timeline Provider
 struct Provider: TimelineProvider {
+    private static let fallbackFact = Fact(
+        id: "crocodile-cardiac-system",
+        categoryId: "life-sciences",
+        topic: "FACT OF THE DAY",
+        fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
+        deliveredAt: [],
+        count: 2,
+        sources: []
+    )
+
     func placeholder(in context: Context) -> FactEntry {
-        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
-        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
-        let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
-        let fact = facts.isEmpty
-            ? Fact(
-                id: "crocodile-cardiac-system",
-                categoryId: "life-sciences",
-                topic: "FACT OF THE DAY",
-                fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-                deliveredAt: [],
-                count: 2,
-                sources: []
-            )
-            : facts[offset]
-        return FactEntry(date: Date(), fact: fact)
+        Self.makeTimeline(data: FactStore.loadBestLocal(), now: Date()).entries.first
+            ?? FactEntry(date: Date(), fact: Self.fallbackFact)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (FactEntry) -> ()) {
-        let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
-        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1
-        let offset = facts.isEmpty ? 0 : (dayOfYear - 1) % facts.count
-        let fact = facts.isEmpty
-            ? Fact(
-                id: "crocodile-cardiac-system",
-                categoryId: "life-sciences",
-                topic: "FACT OF THE DAY",
-                fact: "Unlike every other four-chambered heart animal, crocodiles have an active-right-to-left blood shunt that bypasses their lungs entirely.",
-                deliveredAt: [],
-                count: 2,
-                sources: []
-            )
-            : facts[offset]
-        completion(FactEntry(date: Date(), fact: fact))
+        completion(placeholder(in: context))
     }
 
     /// The widget fetches on its own only when nobody (app or widget) has reached
@@ -62,29 +50,31 @@ struct Provider: TimelineProvider {
         let local = FactStore.loadBestLocal()
 
         guard FactStore.isRemoteCheckStale(maxAge: Self.widgetRefreshInterval) else {
-            completion(Self.makeTimeline(facts: local?.delivered ?? [], now: Date()))
+            completion(Self.makeTimeline(data: local, now: Date()))
             return
         }
 
         nonisolated(unsafe) let completion = completion
         Task {
-            var facts = local?.delivered ?? []
+            var data = local
             do {
                 if case .updated(let fresh) = try await FactStore.fetchRemote(currentVersion: local?.version ?? 0) {
-                    facts = fresh.delivered
+                    data = fresh
                 }
             } catch {
                 print("Widget: fetch error — \(error)")
             }
-            completion(Self.makeTimeline(facts: facts, now: Date()))
+            completion(Self.makeTimeline(data: data, now: Date()))
         }
     }
 
-    private static func makeTimeline(facts allFacts: [Fact], now currentDate: Date) -> Timeline<FactEntry> {
-        var entries: [FactEntry] = []
+    private static func makeTimeline(data: FactData?, now currentDate: Date) -> Timeline<FactEntry> {
+        let allFacts = data?.delivered ?? []
         let facts = FactStore.released(allFacts, at: currentDate)
+        let categoryNames = Dictionary(uniqueKeysWithValues: (data?.categories ?? []).map { ($0.id, $0.name) })
+        let bookmarks = WidgetState.bookmarks
 
-        if facts.isEmpty {
+        guard !facts.isEmpty else {
             let fallback = Fact(
                 id: "no-facts-available",
                 categoryId: "life-sciences",
@@ -94,31 +84,37 @@ struct Provider: TimelineProvider {
                 count: 0,
                 sources: []
             )
-            entries.append(FactEntry(date: currentDate, fact: fallback))
-        } else {
-            // Daily rotation: start from a different fact each day
-            let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: currentDate) ?? 1
-            let offset = (dayOfYear - 1) % facts.count
-            // Schedule ALL facts in a full rotation cycle, one every 30 minutes
-            for index in 0..<facts.count {
-                let factIndex = (offset + index) % facts.count
-                if let entryDate = Calendar.current.date(byAdding: .minute, value: index * 30, to: currentDate) {
-                    entries.append(FactEntry(date: entryDate, fact: facts[factIndex]))
-                }
-            }
+            return Timeline(entries: [FactEntry(date: currentDate, fact: fallback)], policy: .atEnd)
         }
 
-        // Ask for a new timeline as soon as the next scheduled fact unlocks,
-        // if that comes before the end of this rotation.
-        let end = entries.last?.date ?? currentDate
-        if let next = FactStore.nextRelease(in: allFacts, after: currentDate), next < end {
-            return Timeline(entries: entries.filter { $0.date < next }, policy: .after(next))
+        // One fact per day: same pick for every widget size, changes at midnight.
+        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: currentDate) ?? 1
+        let fact = facts[(dayOfYear - 1) % facts.count]
+        let entries = [FactEntry(
+            date: currentDate,
+            fact: fact,
+            categoryName: categoryNames[fact.categoryId],
+            isBookmarked: bookmarks.contains(fact.id),
+            page: WidgetState.page(for: fact.id)
+        )]
+        let midnight = Calendar.current.startOfDay(for: currentDate.addingTimeInterval(86_400))
+
+        // Refresh at midnight (new daily fact), or earlier if a scheduled fact
+        // unlocks today and changes the released list.
+        if let next = FactStore.nextRelease(in: allFacts, after: currentDate), next < midnight {
+            return Timeline(entries: entries, policy: .after(next))
         }
-        return Timeline(entries: entries, policy: .atEnd)
+        return Timeline(entries: entries, policy: .after(midnight))
     }
 }
 
 // MARK: - Widget Entry View
+//
+// The widget is the product: everything needed to read a fact is here without
+// opening the app — today's fact in full (paged, never truncated), category,
+// sources that open straight in Safari, verification status, and bookmarking
+// that syncs with the app's Saved tab (App Group, see WidgetState).
+// One fact per day by design: no next/previous.
 //
 // Visual language matches the app: category color carried by an ordered-dither
 // dot field (template mask, see scripts/icon/make_widget_assets.py), fact set in
@@ -132,11 +128,11 @@ struct intermezzoWidgetEntryView : View {
         Group {
             switch family {
             case .systemMedium:
-                MediumWidgetView(fact: entry.fact)
+                MediumWidgetView(entry: entry)
             case .systemLarge:
-                LargeWidgetView(fact: entry.fact)
+                LargeWidgetView(entry: entry)
             default:
-                SmallWidgetView(fact: entry.fact)
+                SmallWidgetView(entry: entry)
             }
         }
         .containerBackground(for: .widget) {
@@ -183,29 +179,172 @@ private enum WidgetType {
         .system(size: size, weight: .semibold, design: .serif)
     }
     static let meta = Font.system(size: 12, weight: .semibold)
+    static let sourceName = Font.system(size: 13, weight: .semibold)
+    static let sourceDetail = Font.system(size: 12, weight: .regular)
 }
 
-/// Brand mark (the mascot's glasses) + optional sources count.
-private struct WidgetFooter: View {
-    let fact: Fact
-    var showSources = true
+/// Fact text sized for its page. No `lineLimit`: pages are built to fit
+/// (see `FactPager` budgets), so the text never ends in "…".
+private struct FactText: View {
+    let text: String
+    let size: CGFloat
 
     var body: some View {
-        HStack(alignment: .center) {
-            Image("widget_glyph")
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(height: 12)
-                .foregroundStyle(.white.opacity(0.9))
-                .accessibilityLabel("Intermezzos")
-            Spacer(minLength: 8)
-            if showSources {
-                let count = fact.sources?.count ?? 0
-                Text(count == 1 ? "1 source" : "\(count) sources")
-                    .font(WidgetType.meta)
-                    .foregroundStyle(.white.opacity(0.8))
+        Text(text)
+            .font(WidgetType.fact(size))
+            .tracking(size >= 18 ? -0.2 : 0)
+            .foregroundStyle(.white)
+            .lineSpacing(size >= 16 ? 2 : 1)
+            .minimumScaleFactor(0.85) // safety net only; budgets keep pages within the box
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: false)
+            .widgetAccentable()
+            .layoutPriority(1)
+    }
+}
+
+/// Per-family page budget (characters) at the family's font size.
+private enum PageBudget {
+    static func chars(for family: WidgetFamily) -> Int {
+        switch family {
+        case .systemLarge: 560   // 16 pt — every current fact (max 524) fits on one page
+        case .systemMedium: 205  // 15 pt
+        default: 135             // 13 pt
+        }
+    }
+}
+
+/// Paging state for one entry in one widget family.
+private struct Paged {
+    let pages: [String]
+    let current: Int
+
+    init(_ entry: FactEntry, family: WidgetFamily) {
+        pages = FactPager.pages(for: entry.fact.fact, budget: PageBudget.chars(for: family))
+        current = min(max(entry.page, 0), pages.count - 1)
+    }
+
+    var text: String { pages[current] }
+    var hasMore: Bool { current < pages.count - 1 }
+    var isPaged: Bool { pages.count > 1 }
+}
+
+/// Page dots (current = solid).
+private struct PageDots: View {
+    let paged: Paged
+    var body: some View {
+        if paged.isPaged {
+            HStack(spacing: 4) {
+                ForEach(0..<paged.pages.count, id: \.self) { i in
+                    Circle()
+                        .fill(.white.opacity(i == paged.current ? 0.95 : 0.35))
+                        .frame(width: 5, height: 5)
+                }
             }
+            .accessibilityLabel("Page \(paged.current + 1) of \(paged.pages.count)")
+        }
+    }
+}
+
+/// "Continue reading" — next page of the same fact; on the last page, back to page 1.
+private struct PageControl: View {
+    let entry: FactEntry
+    let paged: Paged
+    var body: some View {
+        if paged.isPaged {
+            WidgetControl(
+                intent: ShowPageIntent(factID: entry.fact.id, page: paged.hasMore ? paged.current + 1 : 0),
+                systemImage: paged.hasMore ? "arrow.down" : "arrow.up.to.line",
+                label: paged.hasMore ? "Continue reading" : "Back to start",
+                active: paged.hasMore
+            )
+        }
+    }
+}
+
+private struct BrandGlyph: View {
+    var body: some View {
+        Image("widget_glyph")
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(height: 12)
+            .foregroundStyle(.white.opacity(0.9))
+            .accessibilityHidden(true)
+    }
+}
+
+/// Round 30 pt control backed by an App Intent (runs without opening the app).
+private struct WidgetControl<Intent: AppIntent>: View {
+    let intent: Intent
+    let systemImage: String
+    let label: String
+    var active = false
+
+    var body: some View {
+        Button(intent: intent) {
+            Image(systemName: systemImage)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(active ? Color.black.opacity(0.85) : .white)
+                .frame(width: 30, height: 30)
+                .background(active ? Color.white : Color.white.opacity(0.16), in: Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .widgetAccentable()
+    }
+}
+
+private extension FactEntry {
+    var sourcesCount: Int { fact.sources?.count ?? 0 }
+    var sourcesLabel: String { sourcesCount == 1 ? "1 source" : "\(sourcesCount) sources" }
+}
+
+private struct BookmarkControl: View {
+    let entry: FactEntry
+    var body: some View {
+        WidgetControl(
+            intent: ToggleBookmarkIntent(factID: entry.fact.id),
+            systemImage: entry.isBookmarked ? "bookmark.fill" : "bookmark",
+            label: entry.isBookmarked ? "Remove bookmark" : "Bookmark",
+            active: entry.isBookmarked
+        )
+    }
+}
+
+private struct UnverifiedMark: View {
+    var body: some View {
+        Image(systemName: "exclamationmark.triangle.fill")
+            .font(.system(size: 11, weight: .bold))
+            .foregroundStyle(Color(red: 1, green: 0.75, blue: 0.36))
+            .accessibilityLabel("Source not verified")
+    }
+}
+
+/// Source chip that opens the page directly in Safari (no app launch).
+private struct SourceLink: View {
+    let source: FactSource
+
+    private var domain: String {
+        let d = source.domain.isEmpty ? (URL(string: source.url)?.host ?? "Source") : source.domain
+        return d.hasPrefix("www.") ? String(d.dropFirst(4)) : d
+    }
+
+    var body: some View {
+        let chip = HStack(spacing: 4) {
+            Text(domain).font(WidgetType.sourceDetail.weight(.semibold)).lineLimit(1)
+            Image(systemName: "arrow.up.right").font(.system(size: 9, weight: .bold))
+        }
+        .foregroundStyle(.white.opacity(0.9))
+        .padding(.horizontal, 9)
+        .frame(height: 24)
+        .background(.white.opacity(0.12), in: Capsule())
+        .accessibilityLabel("Open source: \(source.publicationName ?? domain)")
+
+        if let url = URL(string: source.url) {
+            Link(destination: url) { chip }
+        } else {
+            chip
         }
     }
 }
@@ -213,65 +352,92 @@ private struct WidgetFooter: View {
 // MARK: - Subviews for Different Sizes
 
 struct SmallWidgetView: View {
-    var fact: Fact
+    var entry: FactEntry
+    @Environment(\.widgetFamily) private var family
 
     var body: some View {
+        let paged = Paged(entry, family: family)
         VStack(alignment: .leading, spacing: 0) {
-            Text(fact.fact)
-                .font(WidgetType.fact(15))
-                .foregroundStyle(.white)
-                .lineSpacing(1)
-                .lineLimit(6)
-                .minimumScaleFactor(0.85)
-                .multilineTextAlignment(.leading)
-                .widgetAccentable()
-            Spacer(minLength: 8)
-            WidgetFooter(fact: fact, showSources: false)
+            FactText(text: paged.text, size: 13)
+            Spacer(minLength: 6)
+            HStack(spacing: 6) {
+                if paged.isPaged { PageDots(paged: paged) } else { BrandGlyph() }
+                Spacer(minLength: 2)
+                PageControl(entry: entry, paged: paged)
+                BookmarkControl(entry: entry)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+struct MediumWidgetView: View {
+    var entry: FactEntry
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        let paged = Paged(entry, family: family)
+        VStack(alignment: .leading, spacing: 0) {
+            FactText(text: paged.text, size: 15)
+            Spacer(minLength: 6)
+            HStack(spacing: 8) {
+                BrandGlyph()
+                if paged.isPaged {
+                    PageDots(paged: paged)
+                } else {
+                    Text(entry.sourcesLabel)
+                        .font(WidgetType.meta)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                if entry.fact.sourceVerified == false { UnverifiedMark() }
+                Spacer(minLength: 4)
+                PageControl(entry: entry, paged: paged)
+                BookmarkControl(entry: entry)
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
-struct MediumWidgetView: View {
-    var fact: Fact
+struct LargeWidgetView: View {
+    var entry: FactEntry
+    @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(fact.fact)
-                .font(WidgetType.fact(17))
-                .foregroundStyle(.white)
-                .lineSpacing(2)
-                .lineLimit(4)
-                .minimumScaleFactor(0.85)
-                .multilineTextAlignment(.leading)
-                .widgetAccentable()
-            Spacer(minLength: 8)
-            WidgetFooter(fact: fact)
+        let paged = Paged(entry, family: family)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                if let name = entry.categoryName {
+                    Text(name).font(WidgetType.meta).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
+                }
+                if entry.fact.sourceVerified == false { UnverifiedMark() }
+                Spacer(minLength: 4)
+                Text(entry.date, format: .dateTime.month(.abbreviated).day())
+                    .font(WidgetType.meta)
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+
+            FactText(text: paged.text, size: 16)
+
+            Spacer(minLength: 0)
+
+            if let sources = entry.fact.sources, !sources.isEmpty {
+                HStack(spacing: 6) {
+                    ForEach(sources.prefix(2), id: \.self) { SourceLink(source: $0) }
+                }
+            }
+
+            HStack(spacing: 8) {
+                BrandGlyph()
+                PageDots(paged: paged)
+                Spacer(minLength: 4)
+                PageControl(entry: entry, paged: paged)
+                BookmarkControl(entry: entry)
+            }
         }
         .padding(18)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-}
-
-struct LargeWidgetView: View {
-    var fact: Fact
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(fact.fact)
-                .font(WidgetType.fact(20))
-                .tracking(-0.2)
-                .foregroundStyle(.white)
-                .lineSpacing(3)
-                .lineLimit(9)
-                .minimumScaleFactor(0.8)
-                .multilineTextAlignment(.leading)
-                .widgetAccentable()
-            Spacer(minLength: 12)
-            WidgetFooter(fact: fact)
-        }
-        .padding(22)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 }

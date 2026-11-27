@@ -38,6 +38,7 @@ struct intermezzoApp: App {
             .onChange(of: scenePhase) { _, newPhase in
                 // Returning to foreground: check at most every 6 hours.
                 guard newPhase == .active else { return }
+                bookmarkManager.reload() // bookmarks toggled from the widget
                 FactLoader.shared.refreshReleasedFacts()
                 Task {
                     await FactLoader.shared.refreshIfStale()
