@@ -29,13 +29,14 @@ struct intermezzoApp: App {
                         .transition(.opacity.combined(with: .scale(scale: 1.05)))
                         .zIndex(1)
                 }
-                RootTabView(linkedFact: $linkedFact)
+                RootTabView(linkedFact: $linkedFact, isReady: !showSplash)
                     .environment(bookmarkManager)
             }
             .onOpenURL { url in
-                guard let id = WidgetState.factID(from: url),
-                      let fact = FactLoader.shared.facts.first(where: { $0.id == id })
-                else { return }
+                guard let id = WidgetState.factID(from: url) else { return }
+                // Opened from a widget tap: the widget is installed and in use.
+                WidgetTutorial.markUsed()
+                guard let fact = FactLoader.shared.facts.first(where: { $0.id == id }) else { return }
                 // Coming from the widget: skip the splash, go straight to the fact.
                 dismissSplash()
                 linkedFact = fact
@@ -98,6 +99,8 @@ enum AppTab: Hashable {
 /// to a sidebar. Each tab owns its NavigationStack, so switching tabs keeps place.
 struct RootTabView: View {
     @Binding var linkedFact: Fact?
+    /// False while the splash covers the app.
+    var isReady = true
     @Environment(BookmarkManager.self) private var bookmarkManager
     @Environment(\.requestReview) private var requestReview
     @State private var selection: AppTab = .today
@@ -106,7 +109,7 @@ struct RootTabView: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab("Today", systemImage: "sparkles.rectangle.stack", value: AppTab.today) {
-                TodayView(path: $todayPath)
+                TodayView(path: $todayPath, isReady: isReady)
             }
             Tab("Explore", systemImage: "square.grid.2x2", value: AppTab.explore) {
                 ExploreView()

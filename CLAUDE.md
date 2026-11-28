@@ -204,7 +204,7 @@ computed values, (3) `blinkScale` is Y-axis-only squash — must preserve single
 instead of using `DSColors.Accent.primary`. This will drift from the app's design system over time.
 
 ### Tests
-- Swift: `intermezzoTests` (52 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
+- Swift: `intermezzoTests` (60 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
 - Python: `python -m unittest discover -s scripts/tests -t scripts` (44 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
 - `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.
@@ -288,6 +288,7 @@ GitHub Actions: facts.yml (mode = weekly | backfill | recheck)
 
 **Remote URL:** `https://raw.githubusercontent.com/Radiit/intermezzo/main/intermezzo/viewmodels/facts.json`
 (DEBUG builds can override it: `defaults write it-is.intermezzo FactsRemoteURL http://localhost:8000/facts.json`, with a higher `version`.)
+(DEBUG builds can also fake the widget count for the tutorial: `defaults write it-is.intermezzo WidgetInstalledCountOverride -int 0`. The tutorial state is `widgetTutorial.dismissed` (set permanently once a widget exists or a widget tap opens the app) and `widgetTutorial.autoShown`.)
 
 **Local test:** `FACTS_API_KEY=... ./scripts/test_generate.sh` (needs `pip install -r scripts/requirements.txt`)
 

@@ -5,12 +5,15 @@ import SwiftUI
 /// Pull to refresh checks for new facts (HIG: refresh = update content).
 struct TodayView: View {
     @Binding var path: [Fact]
+    /// False while the splash is on screen: the first-run guide waits for it.
+    var isReady = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
     @State private var showingWidgetTutorial = false
     /// nil until WidgetKit answers; the card stays hidden while we do not know.
     @State private var installedWidgets: Int?
     @AppStorage(WidgetTutorial.dismissedKey) private var tutorialDismissed = false
+    @AppStorage(WidgetTutorial.autoShownKey) private var tutorialAutoShown = false
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
@@ -102,12 +105,35 @@ struct TodayView: View {
             .sheet(isPresented: $showingAbout) { AboutView() }
             .sheet(isPresented: $showingWidgetTutorial) { WidgetTutorialSheet() }
             // Coming back from the Home Screen editor: hide the card once the widget is there.
-            .task { installedWidgets = await WidgetTutorial.installedCount() }
+            .task { await refreshInstalledWidgets() }
+            // First launch only: once the splash is gone and we know the widget is missing,
+            // open the guide by itself. Not when a fact is already open (a notification tap).
+            .onChange(of: isReady && installedWidgets != nil, initial: true) { _, ready in
+                guard ready,
+                      WidgetTutorial.shouldAutoPresent(installedWidgets: installedWidgets,
+                                                       dismissed: tutorialDismissed,
+                                                       alreadyShown: tutorialAutoShown),
+                      path.isEmpty else { return }
+                tutorialAutoShown = true
+                Task {
+                    try? await Task.sleep(for: .milliseconds(600))
+                    showingWidgetTutorial = true
+                }
+            }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
-                Task { installedWidgets = await WidgetTutorial.installedCount() }
+                Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
+        }
+    }
+
+    /// Asks WidgetKit, and finishes the tutorial for good once a widget exists.
+    private func refreshInstalledWidgets() async {
+        let count = await WidgetTutorial.installedCount()
+        installedWidgets = count
+        if WidgetTutorial.hasUsedWidget(installedWidgets: count) {
+            WidgetTutorial.markUsed()
         }
     }
 

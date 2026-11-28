@@ -46,3 +46,51 @@ struct WidgetTutorialTests {
         #expect(WidgetTutorial.homeScreenSteps.count == 4)
     }
 }
+
+@Suite("Widget tutorial first run")
+struct WidgetTutorialFirstRunTests {
+    @Test func opensOnTheFirstLaunchWithoutAWidget() {
+        #expect(WidgetTutorial.shouldAutoPresent(installedWidgets: 0, dismissed: false, alreadyShown: false))
+    }
+
+    @Test func neverOpensTwice() {
+        #expect(!WidgetTutorial.shouldAutoPresent(installedWidgets: 0, dismissed: false, alreadyShown: true))
+    }
+
+    @Test func staysClosedWhenTheWidgetIsAlreadyInstalled() {
+        #expect(!WidgetTutorial.shouldAutoPresent(installedWidgets: 1, dismissed: false, alreadyShown: false))
+    }
+
+    @Test func respectsAnEarlierDismissal() {
+        #expect(!WidgetTutorial.shouldAutoPresent(installedWidgets: 0, dismissed: true, alreadyShown: false))
+    }
+
+    @Test func waitsWhileWidgetKitHasNotAnswered() {
+        #expect(!WidgetTutorial.shouldAutoPresent(installedWidgets: nil, dismissed: false, alreadyShown: false))
+    }
+}
+
+@Suite("Widget tutorial disappears once the widget is used")
+struct WidgetTutorialUsedTests {
+    @Test func anInstalledWidgetCountsAsUsed() {
+        #expect(WidgetTutorial.hasUsedWidget(installedWidgets: 1))
+        #expect(WidgetTutorial.hasUsedWidget(installedWidgets: 4))
+    }
+
+    @Test func noWidgetOrAnUnknownAnswerDoesNot() {
+        #expect(!WidgetTutorial.hasUsedWidget(installedWidgets: 0))
+        #expect(!WidgetTutorial.hasUsedWidget(installedWidgets: nil))
+    }
+
+    @Test func markingUsedHidesTheCardAndTheFirstRunGuideForever() throws {
+        let defaults = try #require(UserDefaults(suiteName: "WidgetTutorialTests.\(UUID().uuidString)"))
+        #expect(!defaults.bool(forKey: WidgetTutorial.dismissedKey))
+        WidgetTutorial.markUsed(in: defaults)
+        let dismissed = defaults.bool(forKey: WidgetTutorial.dismissedKey)
+        #expect(dismissed)
+        // Even if the widget is removed later (count 0) or WidgetKit is unreachable (nil):
+        #expect(!WidgetTutorial.shouldShowCard(installedWidgets: 0, dismissed: dismissed))
+        #expect(!WidgetTutorial.shouldShowCard(installedWidgets: nil, dismissed: dismissed))
+        #expect(!WidgetTutorial.shouldAutoPresent(installedWidgets: 0, dismissed: dismissed, alreadyShown: false))
+    }
+}

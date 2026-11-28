@@ -18,8 +18,11 @@ public nonisolated enum WidgetTutorial {
         public let detail: String
     }
 
-    /// UserDefaults key: the person closed the Today card.
+    /// UserDefaults key: the card and the first-run guide are finished for good.
+    /// Set when the person closes the card, or as soon as they are using the widget.
     public static let dismissedKey = "widgetTutorial.dismissed"
+    /// UserDefaults key: the guide already opened by itself once.
+    public static let autoShownKey = "widgetTutorial.autoShown"
 
     public static let homeScreenSteps: [Step] = [
         Step(id: 1, symbol: "hand.tap", title: "Touch and hold",
@@ -59,10 +62,34 @@ public nonisolated enum WidgetTutorial {
         return installedWidgets == 0 && !dismissed
     }
 
+    /// A widget on any Home Screen, Lock Screen or StandBy means the tutorial did its job.
+    public static func hasUsedWidget(installedWidgets: Int?) -> Bool {
+        (installedWidgets ?? 0) > 0
+    }
+
+    /// Finishes the tutorial permanently: the card never comes back, even if the
+    /// widget is removed later or WidgetKit cannot be reached.
+    public static func markUsed(in defaults: UserDefaults = .standard) {
+        defaults.set(true, forKey: dismissedKey)
+    }
+
+    /// The guide opens by itself exactly once: on the first launch where the widget
+    /// is not installed, the card has not been closed, and it has not opened before.
+    public static func shouldAutoPresent(installedWidgets: Int?, dismissed: Bool, alreadyShown: Bool) -> Bool {
+        shouldShowCard(installedWidgets: installedWidgets, dismissed: dismissed) && !alreadyShown
+    }
+
     /// How many Intermezzo widgets are on the Home Screen, Lock Screen or StandBy.
     /// nil when WidgetKit cannot say.
     @MainActor
     public static func installedCount() async -> Int? {
+        #if DEBUG
+        // Testing: `defaults write it-is.intermezzo WidgetInstalledCountOverride -int 0`
+        // pretends no widget is installed (the simulator may report stale widgets).
+        if let forced = UserDefaults.standard.object(forKey: "WidgetInstalledCountOverride") as? Int {
+            return forced
+        }
+        #endif
         do {
             let all = try await WidgetCenter.shared.currentConfigurations()
             return all.filter { $0.kind == WidgetState.widgetKind }.count
