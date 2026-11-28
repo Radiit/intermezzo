@@ -476,9 +476,15 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         "--backfill", type=int, metavar="N",
         help="Add up to N facts that are visible immediately (no release date). "
              "Used to fill the pool; ignores the scheduled-ahead buffer.")
+    parser.add_argument(
+        "--until-total", type=int, metavar="N",
+        help="With --backfill: stop once the pool has N facts, and never add more than the gap. "
+             "Lets a scheduled backfill switch itself off.")
     args = parser.parse_args(argv)
     if args.backfill is not None and not 1 <= args.backfill <= 50:
         parser.error("--backfill must be between 1 and 50")
+    if args.until_total is not None and args.backfill is None:
+        parser.error("--until-total needs --backfill")
     return args
 
 
@@ -500,6 +506,17 @@ def main(argv: Optional[List[str]] = None) -> None:
     existing: List[dict] = data["delivered"]
     now = datetime.now(RELEASE_TZ)
 
+    if backfill and args.until_total is not None:
+        remaining = args.until_total - len(existing)
+        if remaining <= 0:
+            print(f"The pool already has {len(existing)} facts (goal {args.until_total}). Nothing to do.")
+            set_output(new_count=0, version=data["version"])
+            return
+        if remaining < target:
+            target = remaining
+            max_attempts = target * 3
+            per_category_cap = max(2, -(-target // 10) + 1)
+
     ahead = scheduled_ahead(existing, now)
     if not backfill and ahead >= MAX_BUFFER_DAYS:
         print(f"{ahead} facts already scheduled (limit {MAX_BUFFER_DAYS}). Nothing to do.")
@@ -514,6 +531,10 @@ def main(argv: Optional[List[str]] = None) -> None:
     counts = {cid: sum(1 for f in existing if f["categoryId"] == cid) for cid in CATEGORIES}
     order = sorted(CATEGORIES, key=lambda c: (counts[c], random.random()))
 
+    # Topics the checker already rejected in this run: told to the model so it
+    # does not spend more calls re-proposing them.
+    tried: List[Tuple[str, str]] = []
+
     attempts = 0
     rate_limit_hits = 0
     while len(accepted) < target and attempts < max_attempts:
@@ -523,6 +544,7 @@ def main(argv: Optional[List[str]] = None) -> None:
             continue
         name = CATEGORIES[category_id]
         topics = [f"{f['id']} ({f['topic']})" for f in existing + accepted if f["categoryId"] == category_id]
+        topics += [label for cid, label in tried if cid == category_id]
         print(f"  [{name}] attempt {attempts}/{max_attempts}")
         try:
             fact = generate_candidate(client, category_id, name, topics)
@@ -533,11 +555,13 @@ def main(argv: Optional[List[str]] = None) -> None:
             if dup:
                 print(f"    ✗ duplicate of '{dup}'")
                 rejected.append((fact["id"], f"near-duplicate of `{dup}`"))
+                tried.append((category_id, f"{fact['id']} ({fact.get('topic', '')})"))
                 continue
             verified, note = fact_check(client, fact)
             if not verified and not ALLOW_UNVERIFIED:
                 print(f"    ✗ {note}")
                 rejected.append((fact["id"], note))
+                tried.append((category_id, f"{fact['id']} ({fact.get('topic', '')})"))
                 continue
             fact["sourceVerified"] = verified
             fact["checkedAt"] = today_utc()
