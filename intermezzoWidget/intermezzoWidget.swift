@@ -126,6 +126,8 @@ struct intermezzoWidgetEntryView : View {
     var body: some View {
         Group {
             switch family {
+            case .accessoryRectangular, .accessoryInline:
+                LockScreenView(entry: entry)
             case .systemMedium:
                 MediumWidgetView(entry: entry)
             case .systemLarge:
@@ -135,12 +137,47 @@ struct intermezzoWidgetEntryView : View {
             }
         }
         .containerBackground(for: .widget) {
-            WidgetBackdrop(color: entry.fact.color, family: family)
+            // The Lock Screen renders in the system's own style: no dither, no tint.
+            if family == .accessoryRectangular || family == .accessoryInline {
+                Color.clear
+            } else {
+                WidgetBackdrop(color: entry.fact.color, family: family)
+            }
         }
         // Accessibility sizes would leave a few words per page; cap at xxxLarge.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         // Tapping anywhere except the buttons/source links opens this fact in the app.
         .widgetURL(WidgetState.url(forFact: entry.fact.id))
+    }
+}
+
+/// Lock Screen: the category and the fact's hook, nothing else. No paging and no
+/// buttons: the Lock Screen is for a glance, the tap opens the fact in the app.
+private struct LockScreenView: View {
+    let entry: FactEntry
+    @Environment(\.widgetFamily) private var family
+
+    private var hook: String { entry.fact.hookAndBody.hook ?? entry.fact.fact }
+
+    var body: some View {
+        switch family {
+        case .accessoryInline:
+            Text(hook)
+        default:
+            VStack(alignment: .leading, spacing: 2) {
+                if let name = entry.categoryName {
+                    Text(name)
+                        .font(.caption2.weight(.semibold))
+                        .textCase(.uppercase)
+                        .widgetAccentable()
+                }
+                Text(hook)
+                    .font(.system(.footnote, design: .serif))
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.85)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 
@@ -484,7 +521,7 @@ struct intermezzoWidget: Widget {
         }
         .configurationDisplayName("Fact of the Day")
         .description("One sourced fact a day. Read it in full, open its sources, and save it.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular, .accessoryInline])
         .contentMarginsDisabled()
     }
 }
@@ -509,6 +546,18 @@ private let previewFact: Fact = FactStore.released(FactStore.loadBestLocal()?.de
 }
 
 #Preview(as: .systemMedium) {
+    intermezzoWidget()
+} timeline: {
+    FactEntry(date: .now, fact: previewFact)
+}
+
+#Preview(as: .accessoryRectangular) {
+    intermezzoWidget()
+} timeline: {
+    FactEntry(date: .now, fact: previewFact, categoryName: "Space & Physics")
+}
+
+#Preview(as: .accessoryInline) {
     intermezzoWidget()
 } timeline: {
     FactEntry(date: .now, fact: previewFact)

@@ -12,23 +12,6 @@ extension Fact {
     }
 }
 
-extension Fact {
-    /// Editorial split: the first sentence as a hook, the rest as body.
-    /// Falls back to no hook when the first sentence is too long to headline.
-    nonisolated var hookAndBody: (hook: String?, body: String) {
-        let chars = Array(fact)
-        for i in chars.indices where ".!?".contains(chars[i]) {
-            let next = i + 1
-            guard next < chars.count, chars[next] == " " else { continue }
-            let hook = String(chars[...i]).trimmingCharacters(in: .whitespaces)
-            let rest = String(chars[next...]).trimmingCharacters(in: .whitespaces)
-            guard hook.count >= 20, hook.count <= 120, !rest.isEmpty else { break }
-            return (hook, rest)
-        }
-        return (nil, fact)
-    }
-}
-
 extension Category: Identifiable {}
 
 extension Category {
