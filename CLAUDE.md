@@ -203,7 +203,7 @@ instead of using `DSColors.Accent.primary`. This will drift from the app's desig
 
 ### Tests
 - Swift: `intermezzoTests` (44 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
-- Python: `python -m unittest discover -s scripts/tests -t scripts` (26 tests, stdlib only). Runs in `facts.yml` and `facts-validate.yml`.
+- Python: `python -m unittest discover -s scripts/tests -t scripts` (32 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
 - `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.
 
@@ -267,7 +267,7 @@ GitHub Actions: facts.yml (mode = weekly | backfill | recheck)
   ├── backfill manual, N facts with deliveredAt [] (visible at once)
   └── recheck  1st of month 02:00 UTC: re-verify sources not checked in 90 days
         scripts/generate_facts.py | scripts/recheck_facts.py
-          ├── model: GitHub Models (free, rate-limited), GITHUB_TOKEN with `models: read`
+          ├── model: any OpenAI-compatible free tier, FACTS_PROVIDER = gemini (default) | groq | github
           ├── draft → near-duplicate check → fact-check (the cited page must contain the
           │   model's verbatim quote) → sets sourceVerified, sourceQuote, checkedAt
           └── fatal exit on 401/402/403/404, 3 rate limits, 0 accepted facts, non-chat reply
@@ -287,9 +287,9 @@ GitHub Actions: facts.yml (mode = weekly | backfill | recheck)
 **Remote URL:** `https://raw.githubusercontent.com/Radiit/intermezzo/main/intermezzo/viewmodels/facts.json`
 (DEBUG builds can override it: `defaults write it-is.intermezzo FactsRemoteURL http://localhost:8000/facts.json`, with a higher `version`.)
 
-**Local test:** `./scripts/test_generate.sh` (uses `gh auth token`; needs `pip install -r scripts/requirements.txt`)
+**Local test:** `FACTS_API_KEY=... ./scripts/test_generate.sh` (needs `pip install -r scripts/requirements.txt`)
 
-**Secrets:** none. The old `DEEPSEEK_API_KEY` repo secret is unused and can be deleted.
+**Repo settings (Actions):** secret `FACTS_API_KEY` (provider key), variables `FACTS_PROVIDER` and optional `FACTS_MODEL`. The old `DEEPSEEK_API_KEY` secret is unused and can be deleted.
 
 **Known blocker (2026-11-28):** `models.github.ai/inference/...` answered `200 text/plain "OK"` to every path, from the Actions runner and from a local machine, so no facts could be generated. See TODOS.md.
 

@@ -12,7 +12,7 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 
 ## Blocking
 
-- [ ] **Pipeline cannot generate facts.** `https://models.github.ai/inference/...` returns `200 text/plain "OK"` for every path (also nonexistent ones), from GitHub Actions (run 46085444695) and from this Mac. The documented endpoint, headers and token permission are all as GitHub describes. Options: wait and retry; test from a normal terminal (`curl -i https://models.github.ai/catalog/models -H "Authorization: Bearer $(gh auth token)"`); or switch to another free provider (needs an API key stored as a repo secret, which has to be created by the repo owner). The code change for another OpenAI-compatible provider is small: `MODELS_BASE_URL`, `MODEL`, token variable.
+- [ ] **Pipeline needs a provider key.** GitHub Models answered `200 "OK"` to every path (run 46085444695), so the generator now supports `gemini` (default), `groq` and `github`. To switch it on, the repo owner creates a free key and stores it: `gh secret set FACTS_API_KEY` (paste the key), optionally `gh variable set FACTS_PROVIDER --body gemini` and `gh variable set FACTS_MODEL --body <model>`. Defaults (`gemini-flash-latest`, `llama-3.3-70b-versatile`) are unverified; a retired model fails fast with a 404 and a clear message.
 - [ ] Backfill to 150+ facts (min 12 per category) once the pipeline works: Actions → Generate Weekly Facts → mode `backfill`, count 20, repeat. Then run mode `recheck` twice to verify the 46 existing facts.
 
 ## Done (code in this repo, tests passing)
