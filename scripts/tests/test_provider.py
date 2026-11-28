@@ -43,6 +43,18 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(m.PROVIDER, "gemini")
         self.assertTrue(m.MODEL)
 
+    def test_cloudflare_needs_its_worker_url(self):
+        with mock.patch.dict(os.environ, {"FACTS_PROVIDER": "cloudflare", "FACTS_API_KEY": "k"}, clear=True):
+            with self.assertRaises(SystemExit):
+                importlib.reload(g)
+
+    def test_cloudflare_with_a_worker_url(self):
+        m = reload_with({"FACTS_PROVIDER": "cloudflare", "FACTS_API_KEY": "k",
+                         "FACTS_BASE_URL": "https://w.example.workers.dev/v1"})
+        self.assertEqual(m.BASE_URL, "https://w.example.workers.dev/v1")
+        self.assertTrue(m.MODEL.startswith("@cf/"))
+        self.assertEqual(m.API_KEY, "k")
+
     def test_unknown_provider_is_rejected(self):
         with mock.patch.dict(os.environ, {"FACTS_PROVIDER": "nope"}, clear=True):
             with self.assertRaises(SystemExit):

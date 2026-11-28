@@ -1,0 +1,15 @@
+name = "intermezzo-llm"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Workers AI (free allowance: 10,000 neurons/day on the Workers Free plan).
+[ai]
+binding = "AI"
+
+# Daily call counter, the second guard that keeps usage inside the free tier.
+[[kv_namespaces]]
+binding = "CAP"
+id = "e364deb3f6e74e2c8ddc4334184ab9d6"
+
+# Secret (not stored here): SHARED_SECRET, set with `wrangler secret put SHARED_SECRET`.
