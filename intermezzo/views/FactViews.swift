@@ -131,7 +131,16 @@ struct FactDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                ShareLink(item: fact.shareText) {
+                Menu {
+                    ShareLink(item: FactShareImage(fact: fact),
+                              message: Text(fact.shareText),
+                              preview: SharePreview(fact.categoryName, image: Image(systemName: "text.quote"))) {
+                        Label("Share as Image", systemImage: "photo")
+                    }
+                    ShareLink(item: fact.shareText) {
+                        Label("Share as Text", systemImage: "text.quote")
+                    }
+                } label: {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
                 let saved = bookmarkManager.isBookmarked(fact)
