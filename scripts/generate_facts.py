@@ -22,11 +22,11 @@ Cost: free on the providers' free tiers (rate-limited). A run makes at most
 ~2 requests per attempt (draft + fact-check).
 
 Environment variables:
-  FACTS_PROVIDER     — gemini (default) | groq | github
+  FACTS_PROVIDER     — gemini (default) | groq | github | cloudflare
   FACTS_API_KEY      — API key for the provider (for github, GITHUB_TOKEN with
                        `models: read` is used when this is unset)
   FACTS_MODEL        — optional; overrides the provider's default model
-  FACTS_BASE_URL     — optional; overrides the provider's endpoint
+  FACTS_BASE_URL     — overrides the provider's endpoint (required for cloudflare)
   FACTS_SUMMARY      — optional path; a Markdown review summary is written there
   GITHUB_OUTPUT      — set by GitHub Actions; receives new_count and version
   ALLOW_UNVERIFIED=1 — keep facts whose source could not be confirmed
@@ -58,12 +58,17 @@ PROVIDERS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "gemini-flash-latest"),
     "groq":   ("https://api.groq.com/openai/v1",                           "llama-3.3-70b-versatile"),
     "github": ("https://models.github.ai/inference",                       "openai/gpt-4.1-mini"),
+    # Workers AI behind cloudflare/llm-worker (free allowance only). The URL is
+    # your Worker's, so FACTS_BASE_URL is required: https://<worker>.workers.dev/v1
+    "cloudflare": ("",                                                     "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
 }
 PROVIDER = os.environ.get("FACTS_PROVIDER") or "gemini"
 if PROVIDER not in PROVIDERS:
     sys.exit(f"ERROR: FACTS_PROVIDER must be one of {', '.join(PROVIDERS)} (got {PROVIDER!r})")
 BASE_URL = os.environ.get("FACTS_BASE_URL") or PROVIDERS[PROVIDER][0]
 MODEL = os.environ.get("FACTS_MODEL") or PROVIDERS[PROVIDER][1]
+if not BASE_URL:
+    sys.exit(f"ERROR: provider {PROVIDER!r} needs FACTS_BASE_URL (your endpoint URL).")
 # GitHub Models authenticates with the Actions token; the others need their own key.
 API_KEY = os.environ.get("FACTS_API_KEY") or (os.environ.get("GITHUB_TOKEN", "") if PROVIDER == "github" else "")
 
@@ -226,6 +231,25 @@ def find_near_duplicate(candidate: dict, existing: List[dict]) -> Optional[str]:
 
 # ── Model call ─────────────────────────────────────────────────────────────
 
+def parse_json(text: str) -> dict:
+    """Parse a model's JSON answer, tolerating code fences and surrounding prose.
+
+    Providers without a strict JSON mode often wrap the object in ```json fences or
+    add a sentence around it. Raises json.JSONDecodeError when there is no object.
+    """
+    text = (text or "").strip()
+    fenced = re.match(r"^```(?:json)?\s*(.*?)\s*```$", text, re.DOTALL)
+    if fenced:
+        text = fenced.group(1)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start == -1 or end <= start:
+            raise
+        return json.loads(text[start:end + 1])
+
+
 def chat(client: OpenAI, **kwargs):
     """chat.completions.create with a clear failure when the endpoint is wrong.
 
@@ -329,7 +353,7 @@ def fact_check(client: OpenAI, fact: dict) -> Tuple[bool, str]:
         temperature=0,
         max_tokens=400,
     )
-    verdict = json.loads(response.choices[0].message.content)
+    verdict = parse_json(response.choices[0].message.content)
     quote = verdict.get("quote", "") or ""
     if not verdict.get("supported"):
         return False, f"not supported: {verdict.get('reason', '')}"
@@ -356,7 +380,7 @@ def generate_candidate(client: OpenAI, category_id: str, category_name: str,
         temperature=0.8,
         max_tokens=600,
     )
-    fact = json.loads(response.choices[0].message.content)
+    fact = parse_json(response.choices[0].message.content)
     missing = REQUIRED_FIELDS - fact.keys()
     if missing:
         print(f"    ✗ missing fields {missing}")
