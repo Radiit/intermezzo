@@ -26,11 +26,13 @@ intermezzo/                    # Main app target (module `intermezzo`)
 │   ├── PastFacts.swift        # Archive grouping by month (pure)
 │   ├── ReportMistake.swift    # mailto link: radityaaydin@gmail.com, subject "false intermezzo"
 │   └── ReviewPrompt.swift     # shouldPrompt(): 3rd save, once per app version (pure)
+│   └── WidgetTutorial.swift   # Step copy + shouldShowCard() (pure) + installedCount() via WidgetCenter
 ├── views/
 │   ├── TodayView.swift        # Today tab: today's fact (DailyPick), more from category, recent, Past facts
 │   ├── ExploreView.swift / SavedView.swift / SearchView.swift
 │   ├── FactViews.swift        # FactRow + FactDetailView (quote, check status, honesty footer, share menu)
 │   ├── PastFactsView.swift    # Archive list
+│   ├── WidgetTutorialView.swift # How to add the widget: guide, Today card (hides once installed), sheet
 │   ├── AboutView.swift        # AI disclosure, daily reminder toggle, privacy + support links
 │   ├── SplashScreenView.swift # Animated splash
 │   └── Components/
@@ -202,7 +204,7 @@ computed values, (3) `blinkScale` is Y-axis-only squash — must preserve single
 instead of using `DSColors.Accent.primary`. This will drift from the app's design system over time.
 
 ### Tests
-- Swift: `intermezzoTests` (44 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
+- Swift: `intermezzoTests` (52 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
 - Python: `python -m unittest discover -s scripts/tests -t scripts` (40 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
 - `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.

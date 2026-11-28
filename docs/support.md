@@ -9,7 +9,10 @@ Need help with Intermezzo, found a wrong fact, or have an idea? Email [radityaay
 ## Common questions
 
 **How do I add the widget?**
-Touch and hold an empty spot on your Home Screen, tap **Edit → Add Widget**, search for **Intermezzo**, pick a size, and tap **Add Widget**.
+Touch and hold an empty spot on your Home Screen, tap **Edit → Add Widget**, search for **Intermezzo**, pick a size, and tap **Add Widget**. The same steps are in the app: **Today → ⓘ → How to add the widget**.
+
+**Can I put it on my Lock Screen?**
+Yes. Touch and hold the Lock Screen, tap **Customize → Lock Screen**, tap the area under the clock, and choose **Intermezzo**.
 
 **Why doesn't the widget let me switch to another fact?**
 By design, Intermezzo shows one fact a day. Tap **↓** on the widget to keep reading a long fact, or tap the widget to open it in the app.

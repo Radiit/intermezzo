@@ -77,6 +77,16 @@ struct AboutView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        WidgetTutorialView()
+                    } label: {
+                        Label("How to add the widget", systemImage: "rectangle.badge.plus")
+                    }
+                } footer: {
+                    Text("The widget shows today's fact on your Home Screen or Lock Screen.")
+                }
+
+                Section {
                     Toggle("Daily fact", isOn: Binding(
                         get: { reminderOn },
                         set: { setReminder($0) }

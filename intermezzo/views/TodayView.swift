@@ -5,7 +5,12 @@ import SwiftUI
 /// Pull to refresh checks for new facts (HIG: refresh = update content).
 struct TodayView: View {
     @Binding var path: [Fact]
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
+    @State private var showingWidgetTutorial = false
+    /// nil until WidgetKit answers; the card stays hidden while we do not know.
+    @State private var installedWidgets: Int?
+    @AppStorage(WidgetTutorial.dismissedKey) private var tutorialDismissed = false
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
@@ -41,6 +46,14 @@ struct TodayView: View {
                     } else {
                         ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
                                                description: Text("Pull down to check for new facts."))
+                    }
+
+                    if WidgetTutorial.shouldShowCard(installedWidgets: installedWidgets, dismissed: tutorialDismissed) {
+                        WidgetTutorialCard(
+                            onOpen: { showingWidgetTutorial = true },
+                            onDismiss: { withAnimation(DSMotion.standard) { tutorialDismissed = true } }
+                        )
+                        .transition(.opacity)
                     }
 
                     if let today = todaysFact, !moreFromCategory.isEmpty {
@@ -87,6 +100,13 @@ struct TodayView: View {
                 }
             }
             .sheet(isPresented: $showingAbout) { AboutView() }
+            .sheet(isPresented: $showingWidgetTutorial) { WidgetTutorialSheet() }
+            // Coming back from the Home Screen editor: hide the card once the widget is there.
+            .task { installedWidgets = await WidgetTutorial.installedCount() }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task { installedWidgets = await WidgetTutorial.installedCount() }
+            }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
         }
     }
