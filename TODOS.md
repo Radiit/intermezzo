@@ -12,7 +12,7 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 
 ## Blocking
 
-- [ ] **Pipeline needs a provider key.** GitHub Models answered `200 "OK"` to every path (run 46085444695), so the generator now supports `gemini` (default), `groq` and `github`. To switch it on, the repo owner creates a free key and stores it: `gh secret set FACTS_API_KEY` (paste the key), optionally `gh variable set FACTS_PROVIDER --body gemini` and `gh variable set FACTS_MODEL --body <model>`. Defaults (`gemini-flash-latest`, `llama-3.3-70b-versatile`) are unverified; a retired model fails fast with a 404 and a clear message.
+- [x] **Pipeline model:** GitHub Models answered `200 "OK"` to every path and Gemini refused the key ("free tier not available for this project"). The pipeline now uses Workers AI through `cloudflare/llm-worker` (personal Cloudflare account, Workers Free plan): `FACTS_PROVIDER=cloudflare`, `FACTS_BASE_URL=https://intermezzo-llm.radityaaydin.workers.dev/v1`, `FACTS_API_KEY` = the Worker's shared secret. Free only: Workers AI's free allowance (10,000 neurons/day, errors instead of billing on the Free plan) plus a 120-calls/day cap in the Worker. **Check the first real run and the neuron use in the Cloudflare dashboard.**
 - [ ] Backfill to 150+ facts (min 12 per category) once the pipeline works: Actions → Generate Weekly Facts → mode `backfill`, count 20, repeat. Then run mode `recheck` twice to verify the 46 existing facts.
 
 ## Done (code in this repo, tests passing)
