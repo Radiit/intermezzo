@@ -15,7 +15,7 @@ extension Fact {
 extension Fact {
     /// Editorial split: the first sentence as a hook, the rest as body.
     /// Falls back to no hook when the first sentence is too long to headline.
-    var hookAndBody: (hook: String?, body: String) {
+    nonisolated var hookAndBody: (hook: String?, body: String) {
         let chars = Array(fact)
         for i in chars.indices where ".!?".contains(chars[i]) {
             let next = i + 1

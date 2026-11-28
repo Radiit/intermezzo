@@ -4,9 +4,43 @@ import SwiftUI
 /// support links (App Review 5.1.1 requires the policy to be reachable in-app).
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(DailyNotifications.enabledKey) private var reminderOn = false
+    @AppStorage(DailyNotifications.minutesKey) private var reminderMinutes = DailyNotifications.defaultMinutes
+    @State private var reminderDenied = false
 
     static let privacyPolicyURL = URL(string: "https://radiit.github.io/intermezzo/privacy.html")!
     static let supportURL = URL(string: "https://radiit.github.io/intermezzo/support.html")!
+
+    static let notificationSettingsURL = URL(string: UIApplication.openNotificationSettingsURLString)
+        ?? URL(string: UIApplication.openSettingsURLString)!
+
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: {
+                Calendar.current.date(bySettingHour: reminderMinutes / 60, minute: reminderMinutes % 60,
+                                      second: 0, of: .now) ?? .now
+            },
+            set: { date in
+                let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+                reminderMinutes = (c.hour ?? 8) * 60 + (c.minute ?? 0)
+                Task { await DailyNotifications.reschedule() }
+            }
+        )
+    }
+
+    private func setReminder(_ on: Bool) {
+        reminderOn = on
+        if on {
+            Task {
+                let granted = await DailyNotifications.enable()
+                reminderOn = granted
+                reminderDenied = !granted
+            }
+        } else {
+            reminderDenied = false
+            Task { await DailyNotifications.disable() }
+        }
+    }
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -40,6 +74,25 @@ struct AboutView: View {
                     }
                 } header: {
                     Text("How facts are made")
+                }
+
+                Section {
+                    Toggle("Daily fact", isOn: Binding(
+                        get: { reminderOn },
+                        set: { setReminder($0) }
+                    ))
+                    if reminderOn {
+                        DatePicker("Time", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    }
+                    if reminderDenied {
+                        Link("Open Settings", destination: Self.notificationSettingsURL)
+                    }
+                } header: {
+                    Text("Reminder")
+                } footer: {
+                    Text(reminderDenied
+                         ? "Notifications are off for Intermezzo. Turn them on in Settings."
+                         : "A notification with the day's fact. It is scheduled on this device; nothing is sent anywhere.")
                 }
 
                 Section {

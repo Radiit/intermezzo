@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UserNotifications
 
 @main
 struct intermezzoApp: App {
@@ -14,7 +15,11 @@ struct intermezzoApp: App {
     /// Fact opened from the widget (intermezzo://fact/<id>).
     @State private var linkedFact: Fact?
     @Environment(\.scenePhase) private var scenePhase
-    
+
+    init() {
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -35,6 +40,13 @@ struct intermezzoApp: App {
                 linkedFact = fact
             }
             .onAppear {
+                // Tapping a daily notification opens that fact.
+                NotificationDelegate.shared.handler = { id in
+                    guard let fact = FactLoader.shared.facts.first(where: { $0.id == id }) else { return }
+                    dismissSplash()
+                    linkedFact = fact
+                }
+                Task { await DailyNotifications.reschedule() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
                     await FactLoader.shared.fetchRemoteIfNewer()
@@ -51,8 +63,13 @@ struct intermezzoApp: App {
                 bookmarkManager.reload() // bookmarks toggled from the widget
                 FactLoader.shared.refreshReleasedFacts()
                 Task {
+                    await DailyNotifications.reschedule()
                     await FactLoader.shared.refreshIfStale()
                 }
+            }
+            // New facts.json: a removed fact must not stay in a pending notification.
+            .onChange(of: FactLoader.shared.version) {
+                Task { await DailyNotifications.reschedule() }
             }
         }
     }
