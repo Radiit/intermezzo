@@ -16,7 +16,7 @@ class MainTests(unittest.TestCase):
         self.output_path = out.name
         patches = [
             mock.patch.object(g, "FACTS_FILE", self.facts_path),
-            mock.patch.object(g, "GITHUB_TOKEN", "test-token"),
+            mock.patch.object(g, "API_KEY", "test-key"),
             mock.patch.object(g.time, "sleep", lambda *_: None),
             mock.patch.dict(os.environ, {"GITHUB_OUTPUT": self.output_path}),
         ]
