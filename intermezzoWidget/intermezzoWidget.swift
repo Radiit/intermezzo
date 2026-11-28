@@ -70,7 +70,8 @@ struct Provider: TimelineProvider {
 
     private static func makeTimeline(data: FactData?, now currentDate: Date) -> Timeline<FactEntry> {
         let allFacts = data?.delivered ?? []
-        let facts = FactStore.released(allFacts, at: currentDate)
+        let today = Day(currentDate)
+        let facts = FactStore.released(allFacts, today: today)
         let categoryNames = Dictionary(uniqueKeysWithValues: (data?.categories ?? []).map { ($0.id, $0.name) })
         let bookmarks = WidgetState.bookmarks
 
@@ -88,7 +89,7 @@ struct Provider: TimelineProvider {
         }
 
         // One fact per day: same pick for every widget size, changes at midnight.
-        let fact = facts[WidgetState.dailyIndex(count: facts.count, on: currentDate)]
+        let fact = DailyPick.fact(for: today, in: facts) ?? facts[0]
         let entries = [FactEntry(
             date: currentDate,
             fact: fact,
@@ -96,13 +97,12 @@ struct Provider: TimelineProvider {
             isBookmarked: bookmarks.contains(fact.id),
             page: WidgetState.page(for: fact.id)
         )]
-        let midnight = Calendar.current.startOfDay(for: currentDate.addingTimeInterval(86_400))
-
-        // Refresh at midnight (new daily fact), or earlier if a scheduled fact
-        // unlocks today and changes the released list.
-        if let next = FactStore.nextRelease(in: allFacts, after: currentDate), next < midnight {
-            return Timeline(entries: entries, policy: .after(next))
-        }
+        // Facts are released by local calendar day, so the next change is local midnight.
+        let midnight = Calendar.current.nextDate(
+            after: currentDate,
+            matching: DateComponents(hour: 0, minute: 0),
+            matchingPolicy: .nextTime
+        ) ?? currentDate.addingTimeInterval(3_600)
         return Timeline(entries: entries, policy: .after(midnight))
     }
 }

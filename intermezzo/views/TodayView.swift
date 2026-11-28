@@ -11,7 +11,7 @@ struct TodayView: View {
 
     private var todaysFact: Fact? {
         guard !facts.isEmpty else { return nil }
-        return facts[WidgetState.dailyIndex(count: facts.count)]
+        return DailyPick.fact(for: Day(.now), in: facts)
     }
 
     private var moreFromCategory: [Fact] {
@@ -23,7 +23,7 @@ struct TodayView: View {
         let shown = Set(([todaysFact].compactMap { $0 } + moreFromCategory).map(\.id))
         return Array(
             facts.filter { !shown.contains($0.id) }
-                .sorted { ($0.releaseDate ?? .distantPast) > ($1.releaseDate ?? .distantPast) }
+                .sorted { ($0.releaseDay ?? .distantPast) > ($1.releaseDay ?? .distantPast) }
                 .prefix(5)
         )
     }

@@ -66,15 +66,7 @@ public nonisolated enum WidgetState {
         defaults.set(page, forKey: pinnedPageKey)
     }
 
-    // MARK: Today's fact (single source of truth for app hero + widget)
-
-    /// Index of today's fact within the released facts. Same value in the app and
-    /// the widget, so both show the same "fact of the day"; changes at midnight.
-    public static func dailyIndex(count: Int, on date: Date = .now) -> Int {
-        guard count > 0 else { return 0 }
-        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
-        return (dayOfYear - 1) % count
-    }
+    // Today's fact lives in DailyPick (shared by app, widget and notifications).
 
     // MARK: Deep links
 

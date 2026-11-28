@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		79D57CCD1056FA4109CE331A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 888BF5CE8FB9FE0DDF872ADF /* Foundation.framework */; };
 		C6F680A32FE5585D0070DB2B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6F680A22FE5585D0070DB2B /* WidgetKit.framework */; };
 		C6F680A52FE5585D0070DB2B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6F680A42FE5585D0070DB2B /* SwiftUI.framework */; };
 		C6F680B62FE5585E0070DB2B /* intermezzoWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C6F680A02FE5585D0070DB2B /* intermezzoWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -19,6 +20,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = C6F6809F2FE5585D0070DB2B;
 			remoteInfo = intermezzoWidgetExtension;
+		};
+		EA50EAE743FDB815AECFC04A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C61749C92FDFE889009E9586 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C61749D02FDFE889009E9586;
+			remoteInfo = intermezzo;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -37,6 +45,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		888BF5CE8FB9FE0DDF872ADF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		9C1B53223DDAD0A907CC791E /* intermezzoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = intermezzoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C61749D12FDFE889009E9586 /* intermezzo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = intermezzo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6F680A02FE5585D0070DB2B /* intermezzoWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = intermezzoWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6F680A22FE5585D0070DB2B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -68,6 +78,8 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C61749D32FDFE889009E9586 /* intermezzo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = intermezzo;
 			sourceTree = "<group>";
 		};
@@ -78,6 +90,13 @@
 				C6F680C02FE583080070DB2D /* Exceptions for "intermezzoWidget" folder in "intermezzoWidgetExtension" target */,
 			);
 			path = intermezzoWidget;
+			sourceTree = "<group>";
+		};
+		E8D16D07B64B0066B61110DB /* intermezzoTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = intermezzoTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -99,9 +118,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CABF7CAA032EB338EE4AF98F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79D57CCD1056FA4109CE331A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		15DA118C3C4B0615876A12A8 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				888BF5CE8FB9FE0DDF872ADF /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		C61749C82FDFE889009E9586 = {
 			isa = PBXGroup;
 			children = (
@@ -109,6 +144,7 @@
 				C6F680A62FE5585D0070DB2B /* intermezzoWidget */,
 				C6F680A12FE5585D0070DB2B /* Frameworks */,
 				C61749D22FDFE889009E9586 /* Products */,
+				E8D16D07B64B0066B61110DB /* intermezzoTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -117,6 +153,7 @@
 			children = (
 				C61749D12FDFE889009E9586 /* intermezzo.app */,
 				C6F680A02FE5585D0070DB2B /* intermezzoWidgetExtension.appex */,
+				9C1B53223DDAD0A907CC791E /* intermezzoTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -126,6 +163,7 @@
 			children = (
 				C6F680A22FE5585D0070DB2B /* WidgetKit.framework */,
 				C6F680A42FE5585D0070DB2B /* SwiftUI.framework */,
+				15DA118C3C4B0615876A12A8 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -152,8 +190,6 @@
 				C6F680A62FE5585D0070DB2B /* intermezzoWidget */,
 			);
 			name = intermezzo;
-			packageProductDependencies = (
-			);
 			productName = intermezzo;
 			productReference = C61749D12FDFE889009E9586 /* intermezzo.app */;
 			productType = "com.apple.product-type.application";
@@ -174,11 +210,30 @@
 				C6F680A62FE5585D0070DB2B /* intermezzoWidget */,
 			);
 			name = intermezzoWidgetExtension;
-			packageProductDependencies = (
-			);
 			productName = intermezzoWidgetExtension;
 			productReference = C6F680A02FE5585D0070DB2B /* intermezzoWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		CC7517EFB1411C0B1364395C /* intermezzoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC8CE6B501BEC6B7C0296865 /* Build configuration list for PBXNativeTarget "intermezzoTests" */;
+			buildPhases = (
+				6DE35941183EC75F8C9E3D66 /* Sources */,
+				CABF7CAA032EB338EE4AF98F /* Frameworks */,
+				62386899379E801C981A31B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F04CD1AB582B9110B6111716 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E8D16D07B64B0066B61110DB /* intermezzoTests */,
+			);
+			name = intermezzoTests;
+			productName = intermezzoTests;
+			productReference = 9C1B53223DDAD0A907CC791E /* intermezzoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -214,11 +269,19 @@
 			targets = (
 				C61749D02FDFE889009E9586 /* intermezzo */,
 				C6F6809F2FE5585D0070DB2B /* intermezzoWidgetExtension */,
+				CC7517EFB1411C0B1364395C /* intermezzoTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		62386899379E801C981A31B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C61749CF2FDFE889009E9586 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -236,6 +299,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6DE35941183EC75F8C9E3D66 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C61749CD2FDFE889009E9586 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -258,9 +328,56 @@
 			target = C6F6809F2FE5585D0070DB2B /* intermezzoWidgetExtension */;
 			targetProxy = C6F680B42FE5585E0070DB2B /* PBXContainerItemProxy */;
 		};
+		F04CD1AB582B9110B6111716 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = intermezzo;
+			target = C61749D02FDFE889009E9586 /* intermezzo */;
+			targetProxy = EA50EAE743FDB815AECFC04A /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		011F1A5A52A834C4B28152F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RFMZH4RJ7G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "it-is.intermezzo.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/intermezzo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/intermezzo";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		155F900F8B35FCC90BBC56E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RFMZH4RJ7G;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "it-is.intermezzo.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/intermezzo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/intermezzo";
+			};
+			name = Debug;
+		};
 		C61749DA2FDFE88A009E9586 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -538,6 +655,15 @@
 			buildConfigurations = (
 				C6F680B82FE5585E0070DB2B /* Debug */,
 				C6F680B92FE5585E0070DB2B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC8CE6B501BEC6B7C0296865 /* Build configuration list for PBXNativeTarget "intermezzoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				011F1A5A52A834C4B28152F7 /* Release */,
+				155F900F8B35FCC90BBC56E9 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

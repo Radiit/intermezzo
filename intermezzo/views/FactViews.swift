@@ -107,7 +107,7 @@ struct FactDetailView: View {
                     .frame(height: 96)
                     .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
                     .overlay(alignment: .bottomLeading) {
-                        if let date = fact.releaseDate {
+                        if let date = fact.releaseDay?.date() {
                             Text(date, format: .dateTime.month(.wide).day().year())
                                 .font(DSType.meta)
                                 .foregroundStyle(.white.opacity(0.9))

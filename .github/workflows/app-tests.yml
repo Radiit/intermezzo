@@ -1,0 +1,48 @@
+name: App Tests
+
+# Runs the Swift unit tests (intermezzoTests) on every pull request and push to main.
+# NOTE: written without a macOS runner to try it on. If the first run fails on the
+# Xcode version or simulator, adjust `runs-on` / the device pick below.
+
+on:
+  pull_request:
+    paths:
+      - 'intermezzo/**'
+      - 'intermezzoWidget/**'
+      - 'intermezzoTests/**'
+      - 'intermezzo.xcodeproj/**'
+      - '.github/workflows/app-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'intermezzo/**'
+      - 'intermezzoWidget/**'
+      - 'intermezzoTests/**'
+      - 'intermezzo.xcodeproj/**'
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              for d in devices:
+                  if d['name'].startswith('iPhone') and d['isAvailable']:
+                      print(d['udid']); sys.exit()
+          ")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: |
+          xcodebuild test \
+            -project intermezzo.xcodeproj \
+            -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            CODE_SIGNING_ALLOWED=NO

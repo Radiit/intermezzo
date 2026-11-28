@@ -40,15 +40,20 @@ public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     // so the JSON value was silently dropped. nil = pre-existing, true = URL verified,
     // false = unreachable.
     public var sourceVerified: Bool? = nil
+    /// The line from `sources[0]` that backs the claim, copied verbatim by the
+    /// pipeline's checker. nil on facts checked before this field existed.
+    public var sourceQuote: String? = nil
+    /// "YYYY-MM-DD" (UTC) of the last source check. nil = never checked.
+    public var checkedAt: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
+        case sourceQuote, checkedAt
     }
 
-    /// Earliest `deliveredAt` date. The pipeline schedules facts in the future
-    /// ("drip release"); a fact is hidden until this date. nil = always visible.
-    public var releaseDate: Date? {
-        deliveredAt.compactMap { try? Date($0, strategy: .iso8601) }.min()
+    /// Day of the last source check, for display.
+    public var checkedDay: Day? {
+        checkedAt.flatMap(Day.init(isoPrefix:))
     }
 
     // Computed property for topic badge (uppercase)
@@ -159,14 +164,10 @@ public nonisolated enum FactStore {
 
     // MARK: Release schedule
 
-    /// Facts whose release date has passed (or that have none), in file order.
-    public static func released(_ facts: [Fact], at now: Date = .now) -> [Fact] {
-        facts.filter { ($0.releaseDate ?? .distantPast) <= now }
-    }
-
-    /// The next moment a hidden fact becomes visible, if any.
-    public static func nextRelease(in facts: [Fact], after now: Date = .now) -> Date? {
-        facts.compactMap(\.releaseDate).filter { $0 > now }.min()
+    /// Facts released on the user's local `today` (or that have no release day),
+    /// in file order. Release is by calendar day, see `DailyPick`.
+    public static func released(_ facts: [Fact], today: Day = Day(.now)) -> [Fact] {
+        DailyPick.released(facts, today: today)
     }
 
     // MARK: Local
@@ -306,6 +307,9 @@ public final class FactLoader {
     public private(set) var version: Int = 0
 
     @ObservationIgnored private var allFacts: [Fact] = []
+    /// Every fact in the file, including ones scheduled for later days.
+    /// Used to plan ahead (notifications); views should read `facts`.
+    public var scheduledFacts: [Fact] { allFacts }
     @ObservationIgnored private var categoryMap: [String: Category] = [:]
     @ObservationIgnored private var inFlight: Task<Void, Never>?
 
@@ -328,7 +332,7 @@ public final class FactLoader {
     /// Re-applies the release schedule, so a fact scheduled for today appears
     /// without new data. Cheap; call when the app becomes active.
     public func refreshReleasedFacts(now: Date = .now) {
-        let visible = FactStore.released(allFacts, at: now)
+        let visible = FactStore.released(allFacts, today: Day(now))
         if visible.map(\.id) != facts.map(\.id) {
             facts = visible
             print("FactLoader: \(visible.count)/\(allFacts.count) facts released")
