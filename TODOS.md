@@ -1,0 +1,50 @@
+# TODOS
+
+Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full plan: `ideation/03-spec.md`.
+
+## Decisions
+
+- **Business model:** free for v1.0, no paid tier. Revisit after launch.
+- **No human review of facts.** Say honestly that facts are AI-drafted, checked automatically, and can be wrong. Never "reviewed by a person".
+- **Success:** people find it useful, or at least fun ("seru"). Read installs, ratings and retention from App Store Connect; no analytics SDK.
+- **Mistake reports:** email radityaaydin@gmail.com with subject "false intermezzo".
+- **First testers:** friends. A build is already in App Review.
+
+## Blocking
+
+- [ ] **Pipeline cannot generate facts.** `https://models.github.ai/inference/...` returns `200 text/plain "OK"` for every path (also nonexistent ones), from GitHub Actions (run 46085444695) and from this Mac. The documented endpoint, headers and token permission are all as GitHub describes. Options: wait and retry; test from a normal terminal (`curl -i https://models.github.ai/catalog/models -H "Authorization: Bearer $(gh auth token)"`); or switch to another free provider (needs an API key stored as a repo secret, which has to be created by the repo owner). The code change for another OpenAI-compatible provider is small: `MODELS_BASE_URL`, `MODEL`, token variable.
+- [ ] Backfill to 150+ facts (min 12 per category) once the pipeline works: Actions → Generate Weekly Facts → mode `backfill`, count 20, repeat. Then run mode `recheck` twice to verify the 46 existing facts.
+
+## Done (code in this repo, tests passing)
+
+- [x] #0 Honest copy: About, detail footer, privacy, support, store description, review notes, pipeline comments.
+- [x] #1 Pipeline code: `sourceQuote` + `checkedAt`, `--backfill`, `recheck_facts.py`, validator rules, modes, monthly recheck, auto-merge after validation, 26 Python tests. **Not yet exercised against a working model.**
+- [x] #2 `DailyPick` (release by local calendar day, stable fallback, no repeats), `intermezzoTests` target (44 tests), `app-tests.yml`.
+- [x] #4 Trust layer: quote block, check status, honesty footer, report-a-mistake link, "✓" on the hero chip, no "n.d.", "Today" label on today's fact.
+- [x] #5 Opt-in daily notification (local, 7 days ahead, rescheduled on data change).
+- [x] #6 Lock Screen widget (rectangular, inline).
+- [x] #7 Share as image card (1080x1350) or text.
+- [x] #8 Past facts archive.
+- [x] #9 Review prompt after the third save, once per version.
+
+## Before submitting the next build (#10)
+
+- [ ] Put the real screen-recording link in `fastlane/metadata/review_information/notes.txt` (still `<PASTE RECORDING LINK HERE>`).
+- [ ] On a physical iPhone: widget and app show the same fact, Lock Screen widget, notification permission and tap, share to Photos, dark mode, Dynamic Type XXXL.
+- [ ] Check the first run of `app-tests.yml` on a macOS runner (written without one).
+- [ ] The build currently in review still has the old "reviewed by a person" text. The fixes are in this repo; ship them in the next version and update the store description then.
+- [ ] Re-capture screenshots to show the trust layer (`marketing/raw/iphone/03-detail.png`).
+- [ ] Delete the unused `DEEPSEEK_API_KEY` repo secret.
+- [ ] Decide whether to keep or delete the local export zips and `ios 2/`, `ipad/` (now git-ignored, not deleted).
+- [ ] Make sure pushing to `main` does not start an unwanted Xcode Cloud build (`intermezzo.xcodeproj/xcshareddata/xcodecloud/` is untracked).
+
+## Deferred
+
+- [ ] Widget topic picker (App Intent category setting). Revisit when saves show which categories people like.
+- [ ] Indonesian localization of UI and facts (large: facts need translating and re-verifying).
+
+## Revisit later
+
+- [ ] **Business model.** Options once there is launch data: tip jar, one-time topic packs, small subscription. Keep "no account, no ads, no tracking".
+- [ ] A real human spot-check, if the claim of review is ever wanted back.
+- [ ] Clean up 3 old git stashes.

@@ -85,6 +85,13 @@ struct FactDetailView: View {
     let fact: Fact
     @Environment(BookmarkManager.self) private var bookmarkManager
 
+    /// "Today" for today's fact (a past date on it reads as "this is old"),
+    /// otherwise the day the fact was released. Undated facts show nothing.
+    private var dateLabel: String? {
+        if DailyPick.fact(for: Day(.now), in: FactLoader.shared.facts)?.id == fact.id { return "Today" }
+        return fact.releaseDay?.date()?.formatted(.dateTime.month(.wide).day().year())
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.section) {
@@ -93,8 +100,8 @@ struct FactDetailView: View {
                     .frame(height: 96)
                     .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
                     .overlay(alignment: .bottomLeading) {
-                        if let date = fact.releaseDay?.date() {
-                            Text(date, format: .dateTime.month(.wide).day().year())
+                        if let label = dateLabel {
+                            Text(label)
                                 .font(DSType.meta)
                                 .foregroundStyle(.white.opacity(0.9))
                                 .padding(DSSpacing.md)
