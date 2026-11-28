@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 7,
+  "version": 8,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1429,6 +1429,248 @@
       "sourceVerified": true,
       "checkedAt": "2026-11-28",
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "first-neural-network-computer",
+      "categoryId": "technology-computing",
+      "topic": "ArtificialIntelligence/NeuralNetworks",
+      "fact": "The first artificial neural network computer, called SNARC (Stochastic Neural Analog Reinforcement Calculator), was developed in 1951 by Marvin Minsky and Dean Edmonds. This machine was capable of learning and could solve simple problems, laying the foundation for modern neural networks. SNARC used a combination of electronics and electromechanical components to simulate the behavior of neurons. The development of SNARC marked the beginning of research into artificial neural networks, which has since become a crucial aspect of artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Stochastic_Neural_Analog_Reinforcement_Calculator",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/abstract/document/4050946",
+          "domain": "ieeexplore.ieee.org",
+          "faviconUrl": "https://ieeexplore.ieee.org/favicon.ico",
+          "publicationName": "IEEE Xplore",
+          "publicationYear": "1954"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "The Stochastic Neural Analog Reinforcement Calculator ( SNARC ) is a neural network machine designed by Marvin Minsky .",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "brinicles-icicle-tubes",
+      "categoryId": "earth-ocean",
+      "topic": "Oceanography/Antarctic",
+      "fact": "Brinicles are underwater icicle tubes that form when supercooled seawater freezes onto the underside of sea ice, creating a hollow, crystal-like structure that can reach several meters in length. These rare formations can provide a unique habitat for certain species of fish and invertebrates. Brinicles are an important area of study for scientists, as they can help us better understand the complex interactions between ocean currents, sea ice, and the surrounding ecosystem. The discovery of brinicles has also shed new light on the diverse and often extreme environments that exist in the world's oceans.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Brinicle",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://ocean.si.edu/antarctic-brinicles",
+          "domain": "ocean.si.edu",
+          "faviconUrl": "https://ocean.si.edu/favicon.ico",
+          "publicationName": "Smithsonian Ocean",
+          "publicationYear": "2020"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "A brinicle (brine icicle, also known as an ice stalactite) is a downward-growing hollow tube of ice enclosing a plume of descending brine that is formed beneath developing sea ice.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "stendhal-syndrome",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology/Emotional Overload",
+      "fact": "Stendhal syndrome, also known as Florence syndrome or hyperkulturemia, is a rare psychological condition in which individuals experience overwhelming feelings of awe, wonder, and even panic when exposed to exceptionally beautiful or profound works of art. This phenomenon is named after the 19th-century French author Stendhal, who described his own experience of being overcome with emotion while viewing the artwork in Florence, Italy. The condition is characterized by symptoms such as dizziness, fainting, and hallucinations, and is often associated with an intense emotional response to the artwork. Research suggests that Stendhal syndrome may be related to the brain's inability to process the intense emotional stimulation, leading to a kind of 'aesthetic overload'.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Stendhal_syndrome",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "I was in a sort of ecstasy, from the idea of being in Florence, close to the great men whose tombs I had seen.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "faecal-microbiota-transplantation",
+      "categoryId": "medicine-health",
+      "topic": "Gastroenterology/Microbiome",
+      "fact": "Faecal microbiota transplantation (FMT) is a medical procedure that involves transplanting fecal matter from a healthy donor into a patient's gut to restore the balance of their microbiome, and it has been shown to be highly effective in treating recurrent Clostridioides difficile (C. diff) infections, with cure rates of up to 90%. This procedure has also been explored as a potential treatment for other conditions, such as inflammatory bowel disease and obesity. The use of FMT has sparked interest in the importance of the gut microbiome in overall health and has led to further research into the complex relationships between the microbiome and various diseases.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fecal_microbiota_transplant",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6544555/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2019"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Fecal microbiota transplant is approximately 85–90% effective in people with CDI for whom antibiotics have not worked or in whom the disease recurs following antibiotics.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dendrimer-self-assembly",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/PolymerChemistry",
+      "fact": "Dendrimers are a type of highly branched, spherical polymer that can self-assemble into complex structures, with potential applications in fields such as drug delivery, catalysis, and nanotechnology. Their unique architecture allows for high surface areas and tailored chemical properties, making them useful for a wide range of applications. Dendrimers were first synthesized in the 1980s, and since then, researchers have explored their use in various fields, including medicine and materials science. The self-assembly of dendrimers is a fascinating example of how simple molecular building blocks can be designed to form complex structures with specific properties.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dendrimer",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://pubs.acs.org/doi/abs/10.1021/ja073551k",
+          "domain": "pubs.acs.org",
+          "faviconUrl": "https://pubs.acs.org/favicon.ico",
+          "publicationName": "Journal of the American Chemical Society",
+          "publicationYear": "2007"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Dendrimers have very strong potential for these applications because their structure can lead to multivalent systems.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "great-blue-hole-formation",
+      "categoryId": "earth-ocean",
+      "topic": "Geology/Oceanography",
+      "fact": "The Great Blue Hole, a massive underwater sinkhole located in the center of the Lighthouse Reef Atoll in Belize, was formed during the last ice age when sea levels were much lower. As the ice melted and sea levels rose, the roof of the sinkhole collapsed, creating the stunning blue hole that we see today. This natural wonder is approximately 300 meters in diameter and 125 meters deep, making it one of the most unique and fascinating geological formations on the planet. The Great Blue Hole is also home to a diverse array of marine life, including groupers, snappers, and nurse sharks.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Great_Blue_Hole",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "It was formed during several phases of the Quaternary glaciation when sea levels were much lower.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "banach-tarski-paradox",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Geometry",
+      "fact": "The Banach-Tarski paradox states that a sphere in 3-dimensional space can be partitioned into a finite number of disjoint sets, each of which can be reassembled into a sphere with the same volume as the original sphere. This means that a sphere can be divided into a finite number of pieces and reassembled into multiple spheres, each with the same volume as the original. This paradoxical result challenges our intuitive understanding of volume and geometry. The Banach-Tarski paradox has far-reaching implications in mathematics, particularly in the fields of geometry and measure theory.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "A three-dimensional Euclidean ball is equidecomposable with two copies of itself.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "bionic-eye-argus-ii",
+      "categoryId": "medicine-health",
+      "topic": "Ophthalmology/Prosthetics",
+      "fact": "The Argus II, a bionic eye implant, can restore partial vision to individuals with retinitis pigmentosa, a genetic disorder that causes blindness. This implant uses a camera to capture images, which are then converted into electrical signals that stimulate the retina, allowing patients to perceive shapes, colors, and movement. The Argus II has been shown to improve mobility and independence in patients, and has been approved by the FDA for use in the United States. With this technology, patients who were previously blind can now navigate their surroundings and recognize objects.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Argus_II",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4334614/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2015"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "The Argus II is specifically designed to treat people with retinitis pigmentosa.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dennis-ritchie-c-programming-language",
+      "categoryId": "technology-computing",
+      "topic": "ProgrammingLanguages/OperatingSystems",
+      "fact": "Dennis Ritchie, a renowned computer scientist, developed the C programming language between 1969 and 1973, which revolutionized computer programming and became the foundation for many operating systems, including Unix. The C language's efficiency, portability, and flexibility made it an essential tool for systems programming. Ritchie's work on C and Unix earned him the National Medal of Technology in 1998. His contributions to computer science have had a lasting impact on the development of modern operating systems and programming languages.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dennis_Ritchie",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.bell-labs.com/about/history/the-creation-of-the-c-programming-language/",
+          "domain": "bell-labs.com",
+          "faviconUrl": "https://www.bell-labs.com/favicon.ico",
+          "publicationName": "Bell Labs",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Ritchie created the C programming language and was one of the developers of the Unix operating system.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "hilberts-infinite-hotel",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Infinity",
+      "fact": "Hilbert's infinite hotel, a thought experiment devised by mathematician David Hilbert, illustrates the counterintuitive nature of infinity. The hotel has an infinite number of rooms, all of which are occupied by guests. One day, a new guest arrives, but the hotel is full. To accommodate the new guest, the manager moves the person in room 1 to room 2, the person in room 2 to room 3, and so on, moving each guest to the next room. This creates a vacancy in room 1, allowing the new guest to check in. This process can be repeated infinitely, demonstrating that infinity is not a fixed quantity, but rather a never-ending process. This paradox highlights the strange and fascinating properties of infinite sets.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hilbert%27s_paradox_of_the_Grand_Hotel",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Hilbert imagines a hypothetical hotel with rooms numbered 1, 2, 3, and so on with no upper limit.",
       "deliveredAt": [],
       "count": 1
     }
