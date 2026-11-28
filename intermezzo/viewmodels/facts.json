@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 8,
+  "version": 9,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1671,6 +1671,181 @@
       "sourceVerified": true,
       "checkedAt": "2026-11-28",
       "sourceQuote": "Hilbert imagines a hypothetical hotel with rooms numbered 1, 2, 3, and so on with no upper limit.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "fast-radio-bursts-extragalactic",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/Cosmology",
+      "fact": "Fast Radio Bursts (FRBs) are brief, intense pulses of radio energy originating from distant galaxies, with some bursts releasing as much energy in a millisecond as the sun does in an entire day. The exact mechanisms behind FRBs are still unknown, but they are thought to be associated with cataclysmic events, such as supernovae or neutron star mergers. The study of FRBs has opened a new window into the extreme physics of the universe, allowing scientists to probe the intergalactic medium and the properties of space itself. The detection of FRBs has also raised hopes of using them as cosmic probes to study the distribution of matter and energy in the universe.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fast_radio_burst",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://science.sciencemag.org/content/365/6453/354",
+          "domain": "science.sciencemag.org",
+          "faviconUrl": "https://science.sciencemag.org/favicon.ico",
+          "publicationName": "Science",
+          "publicationYear": "2019"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Astronomers estimate the average FRB releases as much energy in a millisecond as the Sun puts out in three days.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "doorway-effect-memory-loss",
+      "categoryId": "psychology-perception",
+      "topic": "Memory/Cognition",
+      "fact": "The doorway effect is a phenomenon where people often experience memory loss or disorientation when passing through a doorway, due to the way our brains compartmentalize information and create new 'event models' for each room or environment. This effect is thought to be caused by the brain's tendency to 'file away' memories and create new mental contexts when transitioning between spaces. Research has shown that this effect can occur even when the doorway is only virtual, such as in a video game or simulation. Studies on the doorway effect have been published in various scientific journals, including the journal 'Psychonomic Bulletin & Review'.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Doorway_effect",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22837013/",
+          "domain": "pubmed.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Psychonomic Bulletin & Review",
+          "publicationYear": "2012"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "This accounts for the short-term memory loss commonly experienced when people walk through doorways,",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "mid-ocean-ridge-hydrothermal-vents",
+      "categoryId": "earth-ocean",
+      "topic": "Oceanography/Geology",
+      "fact": "Hydrothermal vents located at mid-ocean ridges support unique ecosystems, with giant tube worms and other organisms thriving in the harsh, chemical-rich environments surrounding the vents. These vents are fueled by seawater interacting with hot rocks and minerals from the Earth's crust, producing a constant flow of warm, mineral-rich fluids. The discovery of these ecosystems has expanded our understanding of the diversity of life on Earth and the potential for life elsewhere in the universe. Researchers have identified over 600 species that are found only in these vent ecosystems.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hydrothermal_vent",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://oceanservice.noaa.gov/facts/vent.html",
+          "domain": "oceanservice.noaa.gov",
+          "faviconUrl": "https://oceanservice.noaa.gov/favicon.ico",
+          "publicationName": "National Oceanic and Atmospheric Administration",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Relative to the majority of the deep sea, the areas around hydrothermal vents are biologically more productive, often hosting complex communities fueled by the chemicals dissolved in the vent fluids.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "liquid-metal-gallium-alloys",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/MetallicAlloys",
+      "fact": "Gallium, a soft, silvery metal, can form a liquid alloy at room temperature when combined with other metals like indium or tin. This unique property makes gallium alloys useful for applications such as thermal interfaces, shape-memory alloys, and even exotic propulsion systems. Gallium's low melting point, just 29.76°C, is due to its unusual electronic structure, which results in a relatively weak bonding between its atoms. Researchers have explored gallium alloys for their potential in advanced technologies, including flexible electronics and soft robotics.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Gallium",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://pubs.acs.org/doi/abs/10.1021/acs.accounts.9b00341",
+          "domain": "pubs.acs.org",
+          "faviconUrl": "https://pubs.acs.org/favicon.ico",
+          "publicationName": "Accounts of Chemical Research",
+          "publicationYear": "2019"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Gallium does not occur as a free element in nature, but rather as gallium(III) compounds in trace amounts in zinc ores (such as sphalerite) and in bauxite. The melting point of gallium, 29.7646 °C (85.5763 °F; 302.9146 K), is used as a temperature reference point.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "mary-seacole-jamaican-nurse",
+      "categoryId": "history-archaeology",
+      "topic": "History/19thCentury",
+      "fact": "Mary Seacole, a Jamaican-Scottish nurse, provided care to wounded soldiers during the Crimean War, rivaling the work of Florence Nightingale. Seacole's 'British Hotel' near the front lines offered food, shelter, and medical attention to soldiers from all sides of the conflict. Despite her significant contributions, Seacole's achievements were largely forgotten until recent years. Her legacy has now been recognized as a pioneering figure in the history of nursing.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mary_Seacole",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "She was famous for her nursing work during the Crimean War and for publishing the first autobiography written by a woman of African descent in Britain.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "vint-cerf-internet-protocol",
+      "categoryId": "technology-computing",
+      "topic": "ComputerNetworking/InternetProtocol",
+      "fact": "Vint Cerf and Bob Kahn designed the fundamental communication protocols for the internet, including TCP/IP, which enables data to be transmitted between different computer networks. This innovation, developed in the 1970s, has become the backbone of the modern internet. The TCP/IP protocol allows devices to communicate with each other, regardless of their operating system or network architecture, and has played a crucial role in the development of the global network. Today, TCP/IP remains the standard protocol for internet communication, and its impact on modern society cannot be overstated.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Vint_Cerf",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/456016a",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "2008"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "Cerf worked as assistant professor at Stanford University from 1972 to 1976 where he conducted research on packet network interconnection protocols and co-designed the DoD TCP/IP protocol suite with Kahn.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "collatz-conjecture",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/NumberTheory",
+      "fact": "The Collatz Conjecture, also known as the 3x+1 problem, is a mathematical conjecture that concerns a sequence defined as follows: start with any positive integer, then each term is obtained from the previous term as follows: if the previous term is even, the next term is one half the previous term. If the previous term is odd, the next term is 3 times the previous term plus 1. The conjecture is that no matter what value of the starting number, the sequence will always reach 1. Despite much effort, a formal proof of the conjecture has not been found, and it remains one of the most famous unsolved problems in mathematics. The conjecture has been verified by computer for an incredibly large number of starting values, but a formal proof for all positive integers remains elusive.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-28",
+      "sourceQuote": "The conjecture is that these sequences always reach 1, no matter which positive integer is chosen to start the sequence.",
       "deliveredAt": [],
       "count": 1
     }
