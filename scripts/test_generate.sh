@@ -1,7 +1,8 @@
 #!/bin/bash
 # Local test runner for generate_facts.py
 # Usage: ./scripts/test_generate.sh
-# Requires: GITHUB_TOKEN, or a logged-in GitHub CLI (`gh auth login`)
+# Requires: FACTS_API_KEY (and optionally FACTS_PROVIDER=gemini|groq|github, FACTS_MODEL)
+# For the github provider, a logged-in GitHub CLI (`gh auth login`) is enough.
 
 set -e
 
@@ -11,13 +12,12 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 echo "=== Intermezzo Fact Generator — Local Test ==="
 echo ""
 
-# GitHub Models uses your GitHub token; fall back to the gh CLI's token.
-if [ -z "$GITHUB_TOKEN" ]; then
+if [ "$FACTS_PROVIDER" = "github" ] && [ -z "$FACTS_API_KEY" ] && [ -z "$GITHUB_TOKEN" ]; then
     GITHUB_TOKEN="$(gh auth token 2>/dev/null || true)"
     export GITHUB_TOKEN
 fi
-if [ -z "$GITHUB_TOKEN" ]; then
-    echo "ERROR: no GitHub token. Run 'gh auth login' or export GITHUB_TOKEN."
+if [ -z "$FACTS_API_KEY" ] && [ -z "$GITHUB_TOKEN" ]; then
+    echo "ERROR: no API key. export FACTS_API_KEY='...' (see scripts/generate_facts.py for providers)."
     exit 1
 fi
 

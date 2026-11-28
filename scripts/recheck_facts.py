@@ -14,7 +14,7 @@ PR summary so a person can decide to keep the warning badge or pull the fact
 (move it to `removed`). Runs on a monthly schedule and on demand.
 
 Environment variables:
-  GITHUB_TOKEN   — required (GitHub Models); locally: GITHUB_TOKEN=$(gh auth token)
+  FACTS_PROVIDER / FACTS_API_KEY / FACTS_MODEL — same as generate_facts.py
   FACTS_SUMMARY  — optional path for a Markdown summary
   GITHUB_OUTPUT  — set by GitHub Actions; receives new_count and version
 
@@ -84,10 +84,10 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
     args = parser.parse_args(argv)
 
-    if not g.GITHUB_TOKEN:
-        g.fail("GITHUB_TOKEN not set. Locally: export GITHUB_TOKEN=$(gh auth token)")
+    if not g.API_KEY:
+        g.fail(f"No API key for provider {g.PROVIDER!r}. Set FACTS_API_KEY.")
 
-    client = OpenAI(api_key=g.GITHUB_TOKEN, base_url=g.MODELS_BASE_URL)
+    client = OpenAI(api_key=g.API_KEY, base_url=g.BASE_URL)
     data = g.load_facts()
     g.ensure_schema(data)
     now = datetime.now(timezone.utc)
