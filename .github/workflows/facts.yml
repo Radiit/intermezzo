@@ -19,6 +19,7 @@ name: Generate Weekly Facts
 #   Settings → Secrets and variables → Actions
 #     secret   FACTS_API_KEY    key from the provider (not needed for `github`)
 #     variable FACTS_PROVIDER   gemini (default) | groq | github
+#     variable FACTS_BASE_URL   endpoint (required for `cloudflare`: the Worker URL + /v1)
 #     variable FACTS_MODEL      optional, overrides the default model
 # `models: read` below is only used by the `github` provider.
 
@@ -81,6 +82,7 @@ jobs:
           FACTS_API_KEY: ${{ secrets.FACTS_API_KEY }}
           FACTS_PROVIDER: ${{ vars.FACTS_PROVIDER }}
           FACTS_MODEL: ${{ vars.FACTS_MODEL }}
+          FACTS_BASE_URL: ${{ vars.FACTS_BASE_URL }}
           FACTS_SUMMARY: ${{ runner.temp }}/summary.md
           BACKFILL_COUNT: ${{ inputs.count }}
         run: |
