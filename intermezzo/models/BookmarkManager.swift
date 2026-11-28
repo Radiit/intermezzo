@@ -15,6 +15,11 @@ public final class BookmarkManager {
     public static let shared = BookmarkManager()
     
     public private(set) var savedIds: Set<String> = []
+    /// Bumped when it is time to ask for a rating; the root view reacts to it.
+    public private(set) var reviewRequestToken = 0
+
+    private static let saveCountKey = "review.saveCount"
+    private static let promptedVersionKey = "review.promptedVersion"
     
     public init() {
         WidgetState.migrateBookmarksIfNeeded()
@@ -45,7 +50,23 @@ public final class BookmarkManager {
             savedIds.remove(fact.id)
         } else {
             savedIds.insert(fact.id)
+            noteSave()
         }
         saveBookmarks()
+    }
+
+    /// Counts saves (never unsaves) and asks for a rating after the third,
+    /// once per app version.
+    private func noteSave() {
+        let defaults = UserDefaults.standard
+        let count = defaults.integer(forKey: Self.saveCountKey) + 1
+        defaults.set(count, forKey: Self.saveCountKey)
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        if ReviewPrompt.shouldPrompt(saveCount: count,
+                                     promptedVersion: defaults.string(forKey: Self.promptedVersionKey),
+                                     currentVersion: version) {
+            defaults.set(version, forKey: Self.promptedVersionKey)
+            reviewRequestToken += 1
+        }
     }
 }

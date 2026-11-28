@@ -42,6 +42,8 @@ struct FactRow: View {
     let fact: Fact
     /// Hidden inside a single-category list, where it would repeat on every row.
     var showsCategory = true
+    /// Short date shown before the category, e.g. "Thu 26" in the archive.
+    var dateCaption: String? = nil
     @Environment(BookmarkManager.self) private var bookmarkManager
 
     var body: some View {
@@ -53,6 +55,7 @@ struct FactRow: View {
                     .foregroundStyle(DSColors.Text.primary)
                     .lineLimit(3)
                 HStack(spacing: 6) {
+                    if let dateCaption { Text(dateCaption).fontWeight(.semibold) }
                     if showsCategory { Text(fact.categoryName) }
                     if bookmarkManager.isBookmarked(fact) {
                         Image(systemName: "bookmark.fill")

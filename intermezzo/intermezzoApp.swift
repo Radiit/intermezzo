@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import StoreKit
 import UserNotifications
 
 @main
@@ -97,6 +98,8 @@ enum AppTab: Hashable {
 /// to a sidebar. Each tab owns its NavigationStack, so switching tabs keeps place.
 struct RootTabView: View {
     @Binding var linkedFact: Fact?
+    @Environment(BookmarkManager.self) private var bookmarkManager
+    @Environment(\.requestReview) private var requestReview
     @State private var selection: AppTab = .today
     @State private var todayPath: [Fact] = []
 
@@ -116,6 +119,13 @@ struct RootTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        // After the third save: the system rating sheet, a moment after the save settles.
+        .onChange(of: bookmarkManager.reviewRequestToken) {
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                requestReview()
+            }
+        }
         // Brand tint for tab bar + system controls (AccentColor asset is empty → was system blue).
         .tint(DSColors.Accent.primary)
         // Widget tap (intermezzo://fact/<id>): show that fact on Today, pushed like any other.

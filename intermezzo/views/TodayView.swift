@@ -49,6 +49,23 @@ struct TodayView: View {
                     if !recentlyAdded.isEmpty {
                         section("Recently Added", facts: recentlyAdded)
                     }
+                    NavigationLink {
+                        PastFactsView()
+                    } label: {
+                        HStack {
+                            Label("Past facts", systemImage: "calendar")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(DSColors.Text.primary)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(DSColors.Text.secondary)
+                        }
+                        .padding(DSSpacing.md)
+                        .frame(maxWidth: .infinity)
+                        .dsCard(radius: DSRadius.sm)
+                    }
+                    .buttonStyle(PressableButtonStyle(scale: 0.98))
                 }
                 .readableWidth()
                 .padding(.horizontal, DSSpacing.gutter)
