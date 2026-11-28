@@ -13,7 +13,7 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 ## Blocking
 
 - [x] **Pipeline model:** GitHub Models answered `200 "OK"` to every path and Gemini refused the key ("free tier not available for this project"). The pipeline now uses Workers AI through `cloudflare/llm-worker` (personal Cloudflare account, Workers Free plan): `FACTS_PROVIDER=cloudflare`, `FACTS_BASE_URL=https://intermezzo-llm.radityaaydin.workers.dev/v1`, `FACTS_API_KEY` = the Worker's shared secret. Free only: Workers AI's free allowance (10,000 neurons/day, errors instead of billing on the Free plan) plus a 120-calls/day cap in the Worker. **Check the first real run and the neuron use in the Cloudflare dashboard.**
-- [ ] Backfill to 150+ facts (min 12 per category) once the pipeline works: Actions → Generate Weekly Facts → mode `backfill`, count 20, repeat. Then run mode `recheck` twice to verify the 46 existing facts.
+- [ ] Backfill to 150 facts: **automatic** from 2026-11-28, daily 01:00 UTC (08:00 WITA), up to 20 facts per run, stops by itself at 150 (`--until-total`). Expect 4–5 days. Then check the category floor (min 12 each; Space & Physics was lowest at 5) and run mode `recheck` twice to verify the 46 older facts. After launch, delete the `0 1 * * *` cron line from `facts.yml` (it is a harmless no-op once the pool is full).
 
 ## Done (code in this repo, tests passing)
 

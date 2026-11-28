@@ -205,7 +205,7 @@ instead of using `DSColors.Accent.primary`. This will drift from the app's desig
 
 ### Tests
 - Swift: `intermezzoTests` (52 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
-- Python: `python -m unittest discover -s scripts/tests -t scripts` (40 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
+- Python: `python -m unittest discover -s scripts/tests -t scripts` (44 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
 - `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.
 
@@ -266,7 +266,7 @@ Facts are auto-generated weekly via GitHub Actions — no manual editing needed.
 ```
 GitHub Actions: facts.yml (mode = weekly | backfill | recheck)
   ├── weekly   Mon 00:00 UTC: 7 facts, one released per day (future deliveredAt)
-  ├── backfill manual, N facts with deliveredAt [] (visible at once)
+  ├── backfill daily 01:00 UTC until 150 facts (--until-total), or manual: N facts with deliveredAt [] (visible at once)
   └── recheck  1st of month 02:00 UTC: re-verify sources not checked in 90 days
         scripts/generate_facts.py | scripts/recheck_facts.py
           ├── model: any OpenAI-compatible free tier, FACTS_PROVIDER = cloudflare (in use) | gemini | groq | github
