@@ -78,8 +78,6 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C61749D32FDFE889009E9586 /* intermezzo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = intermezzo;
 			sourceTree = "<group>";
 		};
@@ -94,8 +92,6 @@
 		};
 		E8D16D07B64B0066B61110DB /* intermezzoTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = intermezzoTests;
 			sourceTree = "<group>";
 		};
