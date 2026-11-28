@@ -141,16 +141,29 @@ struct PressableButtonStyle: ButtonStyle {
 /// App background with two soft color fields so glass chrome has something to refract.
 /// Kept low-opacity so it never competes with text.
 struct DSBackground: View {
-    /// Grain strength (0–1). 0.4 = 40% overlay of full-range noise.
-    var grain: Double = 0.4
+    /// Grain strength (0–1) at the top edge, where it is strongest.
+    var grain: Double = 0.3
 
     var body: some View {
         ZStack {
             DSColors.Background.primary
-            // Film grain instead of the dot field: texture without a pattern,
-            // so it never fights the system large title.
+            // Film grain instead of the dot field: texture without a pattern.
+            // It fades out downward so the content area stays clean: uniform
+            // noise behind cards and body text reads as messy.
             Rectangle()
                 .colorEffect(ShaderLibrary.grain(.float(grain)))
+                .mask(
+                    LinearGradient(
+                        stops: [
+                            .init(color: .black, location: 0),
+                            .init(color: .black.opacity(0.55), location: 0.15),
+                            .init(color: .black.opacity(0.18), location: 0.32),
+                            .init(color: .clear, location: 0.5),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
