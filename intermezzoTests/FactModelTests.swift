@@ -47,3 +47,27 @@ struct FactModelTests {
         #expect(FactPager.pages(for: "Short.", budget: 140) == ["Short."])
     }
 }
+
+@Suite("Report a mistake")
+struct ReportMistakeTests {
+    private let sample = Fact(
+        id: "octopus-hearts", categoryId: "life-sciences", topic: "Biology",
+        fact: "Octopuses have three hearts & blue blood.", deliveredAt: [], count: 1, sources: []
+    )
+
+    @Test func usesTheAgreedAddressAndSubject() throws {
+        let url = try #require(ReportMistake.url(for: sample))
+        let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        #expect(components.scheme == "mailto")
+        #expect(components.path == "radityaaydin@gmail.com")
+        #expect(components.queryItems?.first { $0.name == "subject" }?.value == "false intermezzo")
+    }
+
+    @Test func bodyCarriesTheFactIDAndTextIntact() throws {
+        let url = try #require(ReportMistake.url(for: sample))
+        let components = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false))
+        let body = try #require(components.queryItems?.first { $0.name == "body" }?.value)
+        #expect(body.contains("octopus-hearts"))
+        #expect(body.contains("three hearts & blue blood."))
+    }
+}

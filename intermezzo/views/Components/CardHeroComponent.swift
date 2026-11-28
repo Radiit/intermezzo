@@ -38,14 +38,26 @@ struct CardHeroComponent: View {
                 HStack(spacing: DSSpacing.xs) {
                     // No date here: on "Today" a past date reads as a contradiction.
                     let sourcesCount = fact.sources?.count ?? 0
-                    Label(sourcesCount == 1 ? "1 source" : "\(sourcesCount) sources",
-                          systemImage: "chevron.right")
-                        .labelStyle(TrailingIconLabelStyle())
-                        .font(DSType.meta)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, DSSpacing.sm)
-                        .frame(height: 30)
-                        .dsGlass(in: Capsule())
+                    let checked = fact.sourceVerified == true
+                    HStack(spacing: 4) {
+                        if checked {
+                            Image(systemName: "checkmark")
+                                .font(.caption.weight(.bold))
+                                .accessibilityHidden(true)
+                        }
+                        Label(sourcesCount == 1 ? "1 source" : "\(sourcesCount) sources",
+                              systemImage: "chevron.right")
+                            .labelStyle(TrailingIconLabelStyle())
+                    }
+                    .font(DSType.meta)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, DSSpacing.sm)
+                    .frame(height: 30)
+                    .dsGlass(in: Capsule())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(checked
+                        ? "\(sourcesCount) sources, checked against the source"
+                        : "\(sourcesCount) sources")
 
                     if fact.sourceVerified == false {
                         Label("Unverified", systemImage: "exclamationmark.triangle.fill")

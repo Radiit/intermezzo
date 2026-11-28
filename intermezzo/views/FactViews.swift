@@ -122,11 +122,11 @@ struct FactDetailView: View {
                     .lineSpacing(5)
                     .textSelection(.enabled)
 
-                if fact.sourceVerified == false {
-                    Label("One or more sources could not be reached when this fact was checked.",
-                          systemImage: "exclamationmark.triangle.fill")
-                        .font(.footnote)
-                        .foregroundStyle(DSColors.Status.warning)
+                VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                    if let quote = fact.sourceQuote, !quote.isEmpty {
+                        SourceQuoteBlock(quote: quote, source: fact.sources?.first)
+                    }
+                    CheckStatusLine(fact: fact)
                 }
 
                 VStack(alignment: .leading, spacing: DSSpacing.sm) {
@@ -134,9 +134,7 @@ struct FactDetailView: View {
                     CardSourcesComponent(fact: fact)
                 }
 
-                Text("AI-drafted and checked automatically. It can still be wrong — tap a source to see for yourself.")
-                    .font(.footnote)
-                    .foregroundStyle(DSColors.Text.secondary)
+                HonestyFooter(fact: fact)
             }
             .readableWidth()
             .padding(.horizontal, DSSpacing.gutter)

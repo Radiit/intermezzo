@@ -65,7 +65,9 @@ struct CardSourcesComponent: View {
                 let hasPubName = source.publicationName != nil && !source.publicationName!.isEmpty
                 let boldText = hasPubName ? source.publicationName! : domainName
                 
-                let sourceYear = source.publicationYear ?? ""
+                // "n.d." (no date) reads as unfinished, so it is treated as no year.
+                let rawYear = source.publicationYear ?? ""
+                let sourceYear = ["n.d.", "n.d", "nd"].contains(rawYear.lowercased()) ? "" : rawYear
                 let hasYear = !sourceYear.isEmpty
                 let bottomText = hasPubName ? (hasYear ? "\(domainName) • \(sourceYear)" : domainName) : (hasYear ? sourceYear : "")
                 
