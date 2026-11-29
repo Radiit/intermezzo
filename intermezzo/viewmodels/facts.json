@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 9,
+  "version": 10,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1846,6 +1846,511 @@
       "sourceVerified": true,
       "checkedAt": "2026-11-28",
       "sourceQuote": "The conjecture is that these sequences always reach 1, no matter which positive integer is chosen to start the sequence.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "hoag-object-ring-galaxy",
+      "categoryId": "space-physics",
+      "topic": "Astronomy/Galactic Structures",
+      "fact": "The Hoag's Object is a rare ring galaxy, approximately 600 million light-years away, consisting of a central core surrounded by a circular ring of young, blue stars, with a diameter of about 100,000 light-years. This unusual structure is thought to be the result of a collision or merger with another galaxy, triggering a wave of star formation in the outer ring. The Hoag's Object is one of the most well-studied ring galaxies, providing insights into galaxy evolution and the effects of gravitational interactions. Its unique morphology has sparked interest among astronomers, who continue to study this phenomenon to better understand the dynamics of galaxy formation and evolution.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hoag%27s_Object",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "A nearly perfect ring of young hot blue stars circles the older yellow nucleus of this ring galaxy c. 600 million light-years away in the constellation Serpens.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "capgras-delusion",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology/Neurological Disorders",
+      "fact": "The Capgras delusion is a rare neuropsychiatric disorder in which a person believes that a close relative or friend has been replaced by an identical imposter. This condition is often associated with schizophrenia, traumatic brain injury, or neurodegenerative diseases. The delusion is thought to result from a disruption in the normal functioning of the brain's face recognition and emotional processing systems. Research on the Capgras delusion has shed light on the complex neural mechanisms underlying human social cognition and emotional experience.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Capgras_delusion",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3182003/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2011"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "The Capgras delusion is classified as a delusional misidentification syndrome, a class of beliefs that involves the misidentification of people, places, or objects.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "zombie-ants-fungus",
+      "categoryId": "life-sciences",
+      "topic": "Entomology/Parasitology",
+      "fact": "A certain species of fungus, Ophiocordyceps unilateralis, infects carpenter ants and takes control of their bodies, causing them to climb to high locations and bite onto a leaf before producing spores, effectively turning them into 'zombie ants'. This fungus grows inside the ant's body, eventually killing it, and can control the ant's behavior to help spread its own spores. The fungus's manipulation of the ant's behavior is so precise that it can even cause the ant to bite onto a leaf with its mandibles before producing spores, ensuring the spores will be dispersed effectively. This unique example of mind control has been studied extensively in the fields of entomology and parasitology.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ophiocordyceps_unilateralis",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3480680/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "PLOS ONE",
+          "publicationYear": "2012"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Infected hosts leave their canopy nests and foraging trails for the forest floor, an area with a temperature and humidity suitable for fungal growth; they then use their mandibles to attach themselves to a major vein on the underside of a leaf, where the host remains after its eventual death.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "pompeii-plaster-casts",
+      "categoryId": "history-archaeology",
+      "topic": "Roman Archaeology/Pompeii",
+      "fact": "The excavation of Pompeii yielded a unique archaeological technique where plaster was poured into the voids left by decomposed bodies, creating incredibly detailed casts of the people who perished in the 79 AD eruption of Mount Vesuvius. These casts provide a poignant glimpse into the lives of ancient Romans, capturing their final moments in exquisite detail. The technique has allowed archaeologists to study the clothing, jewelry, and even the expressions of the people of Pompeii, offering a rare insight into daily life in ancient Roman times. The casts are now considered some of the most significant and moving artifacts from the site.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pompeii#Plaster_casts",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Organic remains, including wooden objects and human bodies, were interred in the ash; their decay allowed archaeologists to create moulds of figures in their final moments of life.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "shannon-information-theory",
+      "categoryId": "technology-computing",
+      "topic": "ComputerScience/InformationTheory",
+      "fact": "Claude Shannon, known as the father of information theory, developed a mathematical framework that quantifies the fundamental limits of information processing and transmission. His 1948 paper, 'A Mathematical Theory of Communication,' introduced the concept of the 'bit' as a unit of information and laid the foundation for modern digital communication systems. Shannon's work has had a profound impact on the development of computers, telecommunications, and data compression. His theory has been applied in various fields, including cryptography, coding theory, and artificial intelligence.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Claude_Shannon",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://ieeexplore.ieee.org/abstract/document/6773024",
+          "domain": "ieeexplore.ieee.org",
+          "faviconUrl": "https://ieeexplore.ieee.org/favicon.ico",
+          "publicationName": "IEEE Transactions on Information Theory",
+          "publicationYear": "2016"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "His 1948 paper \"A Mathematical Theory of Communication\" laid the foundations for the field of information theory,",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "embodied-cognition-motor-control",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/MotorControl",
+      "fact": "Research has shown that embodied cognition, the idea that the mind is not just located in the brain but is distributed throughout the body, plays a significant role in motor control. For example, studies have found that people who are expert typists or musicians exhibit different brain activity patterns when performing their skilled actions, and that this activity is closely linked to the specific movements of their hands and fingers. Furthermore, damage to the motor systems of the brain can affect not just physical movement, but also cognitive abilities such as language and problem-solving. This highlights the complex interplay between the body and mind in controlling our actions and behaviors.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Embodied_cognition",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3743935/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Frontiers in Human Neuroscience",
+          "publicationYear": "2013"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Many features of cognition are embodied in that they are deeply dependent upon characteristics of the physical body of an agent, such that the agent's beyond-the-brain body plays a significant causal role, or a physically constitutive role, in that agent's cognitive processing.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "blindsight-visual-awareness",
+      "categoryId": "psychology-perception",
+      "topic": "Neuropsychology/VisualPerception",
+      "fact": "Blindsight is a rare condition where individuals with damage to their visual cortex can respond to visual stimuli without consciously perceiving them. Despite being unable to see objects or shapes, people with blindsight can still navigate around obstacles and react to visual cues. This phenomenon challenges traditional notions of consciousness and perception, suggesting that the brain can process visual information without conscious awareness. Research on blindsight has significant implications for our understanding of the neural basis of perception and awareness.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Blindsight",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3740575/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2014"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Blindsight is the ability of people who are cortically blind to respond to visual stimuli that they do not consciously see due to lesions in the primary visual cortex",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "optogenetic-therapy-for-blindness",
+      "categoryId": "medicine-health",
+      "topic": "Ophthalmology/Neuroscience",
+      "fact": "Optogenetic therapy has shown promise in restoring vision to the blind by using gene therapy to introduce light-sensitive proteins into the retina, allowing patients to perceive light and even recognize shapes. This innovative approach has been tested in clinical trials, with some patients reporting significant improvements in their vision. Researchers believe that optogenetic therapy could potentially treat a range of retinal diseases, including retinitis pigmentosa and age-related macular degeneration. As the field continues to evolve, scientists are exploring new ways to enhance the sensitivity and resolution of optogenetic vision.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Optogenetics",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/s41586-021-04022-5",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "2021"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "In a medical application of optogenetic technology, vision was partially restored in a blind patient with retinitis pigmentosa.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "deep-blue-chess-victory",
+      "categoryId": "technology-computing",
+      "topic": "ArtificialIntelligence/ComputerChess",
+      "fact": "In 1997, IBM's Deep Blue supercomputer defeated the world chess champion Garry Kasparov in a six-game match, marking a historic milestone in artificial intelligence. Deep Blue's victory was the result of a combination of advanced hardware and software, including a custom-designed chess chip and a sophisticated search algorithm. This achievement demonstrated the potential of computers to surpass human intelligence in complex tasks and paved the way for future developments in AI. The match was widely followed and is still considered a landmark event in the history of computer science.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "In 1997, it underwent an upgrade, and in a six-game rematch it defeated Kasparov by winning two games and drawing three.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "poincare-conjecture-proof",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Topology",
+      "fact": "The Poincaré conjecture, proposed by Henri Poincaré in 1904, states that a simply connected, closed three-dimensional manifold is topologically equivalent to a three-dimensional sphere. This problem, one of the most famous in topology, was finally solved by Grigori Perelman in 2003, who was awarded the Fields Medal for his proof, but he declined the award. Perelman's proof was a significant breakthrough in the field of topology and has far-reaching implications for our understanding of the fundamental nature of space.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Every three-dimensional topological manifold which is closed, connected, and has trivial fundamental group is homeomorphic to the three-dimensional sphere.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dolphin-sleep-unihemispheric",
+      "categoryId": "life-sciences",
+      "topic": "MarineMammals/Neurobiology",
+      "fact": "Dolphins are able to sleep with only half of their brain at a time, a process known as unihemispheric slow-wave sleep, allowing them to remain alert and aware of their surroundings even while resting. This unique ability is thought to be an adaptation to help them avoid predators and navigate their environment. During this type of sleep, one half of the brain is in a state of deep sleep, while the other half remains awake and alert. This phenomenon has been observed in several species of dolphins and is still not fully understood.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nationalgeographic.org/animals/mammals/d/dolphin/",
+          "domain": "nationalgeographic.org",
+          "faviconUrl": "https://www.nationalgeographic.org/favicon.ico",
+          "publicationName": "National Geographic",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Unihemispheric slow-wave sleep (USWS) is sleep where one half of the brain rests while the other half remains alert.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "baryon-asymmetry-problem",
+      "categoryId": "space-physics",
+      "topic": "Cosmology/Particle Physics",
+      "fact": "The universe's existence is still puzzling due to the baryon asymmetry problem, where the Big Bang should have created equal amounts of matter and antimatter, but somehow matter dominated, allowing our universe to form. This imbalance is crucial, as any significant amount of antimatter would have annihilated matter, preventing the formation of stars, planets, and life. The exact mechanism behind this asymmetry remains one of the biggest mysteries in physics. Researchers continue to explore theories, such as the violation of CP symmetry, to explain this phenomenon.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Baryon_asymmetry",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://physics.aps.org/articles/v14/104",
+          "domain": "physics.aps.org",
+          "faviconUrl": "https://physics.aps.org/favicon.ico",
+          "publicationName": "Physics",
+          "publicationYear": "2021"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "the observed imbalance in baryonic matter and antibaryonic matter in the observable universe",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "neurogenesis-in-adulthood",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Neuroplasticity",
+      "fact": "Until the 1990s, it was believed that the adult human brain could not generate new neurons, but research has shown that neurogenesis, the process of growing new neurons, occurs in certain parts of the brain throughout adulthood. This process is thought to be involved in learning and memory, and may play a role in the development of new treatments for neurological disorders. Studies have shown that exercise, meditation, and cognitive training can stimulate neurogenesis in the adult brain. The discovery of adult neurogenesis has challenged the long-held idea that the brain is a fixed, unchangeable entity.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Neurogenesis",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2779241/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2009"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Neurogenesis can be a complex process in some mammals. In rodents for example, neurons in the central nervous system arise from three types of neural stem and progenitor cells: neuroepithelial cells, radial glial cells and basal progenitors, which go through three main divisions: symmetric…",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "malaria-parasite-cure-from-wormwood",
+      "categoryId": "medicine-health",
+      "topic": "Medicine/Pharmacology",
+      "fact": "The malaria parasite can be cured using a compound derived from the wormwood plant, artemisinin, which was discovered by Chinese scientist Tu Youyou in 1972. This breakthrough led to the development of artemisinin-based combination therapies, which have saved millions of lives worldwide. The discovery of artemisinin is considered one of the most significant advances in malaria treatment in the 20th century. Tu Youyou was awarded the Nobel Prize in Physiology or Medicine in 2015 for her discovery.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Artemisinin",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/nrd3002",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature Reviews Drug Discovery",
+          "publicationYear": "2011"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "It was discovered in 1972 by Tu Youyou, who shared the 2015 Nobel Prize in Physiology or Medicine for her discovery.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "turing-test-criteria",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/ArtificialIntelligence",
+      "fact": "The Turing Test, proposed by Alan Turing in 1950, is a measure of a machine's ability to exhibit intelligent behavior equivalent to, or indistinguishable from, that of a human. The test involves a human evaluator engaging in natural language conversations with both a human and a machine, without knowing which is which, and then determining which conversation partner they believe to be human. If the evaluator cannot reliably distinguish the machine from the human, the machine is said to have passed the Turing Test. This concept has had a significant impact on the development of artificial intelligence and continues to be a topic of debate among experts in the field.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Turing_test",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "The Turing test was designed by Alan Turing to assess a machine's ability to exhibit intelligent behaviour equivalent to that of a human by imitating interactive dialogue.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "sea-slug-kleptoplasty",
+      "categoryId": "life-sciences",
+      "topic": "MarineBiology/ElysiaChlorotica",
+      "fact": "The sea slug Elysia chlorotica has the unique ability to steal chloroplasts from the algae it eats and incorporate them into its own cells, allowing it to photosynthesize like a plant. This process, called kleptoplasty, enables the sea slug to survive for months without eating. Researchers have found that the sea slug's cells can retain the stolen chloroplasts for up to a year, making it a fascinating example of symbiosis in the animal kingdom. This phenomenon has sparked interest in the scientific community, with potential applications in the field of bioengineering and artificial photosynthesis.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Elysia_chlorotica",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.science.org/doi/10.1126/sciadv.abg6696",
+          "domain": "science.org",
+          "faviconUrl": "https://www.science.org/favicon.ico",
+          "publicationName": "Science Advances",
+          "publicationYear": "2022"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Some Elysia chlorotica slugs have even been known to be able to use photosynthesis for up to a year after only a few feedings.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "metamaterial-negative-refraction",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/OpticalMetamaterials",
+      "fact": "Metamaterials with negative refractive index can bend light in the opposite direction of traditional materials, potentially leading to the creation of perfect lenses and cloaking devices. This phenomenon occurs because the metamaterial's artificial structure can be engineered to have a negative permittivity and permeability, allowing it to refract light in a way that defies the conventional laws of optics. Researchers have already demonstrated the creation of such metamaterials in the laboratory, paving the way for breakthroughs in fields like optics, electromagnetism, and materials science. The unique properties of these materials have sparked intense interest in their potential applications, from high-resolution imaging to advanced sensing technologies.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Metamaterial",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/nature01169",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "2001"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Those that exhibit a negative index of refraction for particular wavelengths have been the focus of a substantial amount of research.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "gravitational-lensing-by-galaxy-clusters",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/Cosmology",
+      "fact": "Galaxy clusters, the largest known structures in the universe, can create powerful gravitational lenses that bend and magnify light from distant galaxies, allowing astronomers to study the properties of these galaxies in unprecedented detail. This phenomenon, known as gravitational lensing, has been observed in numerous galaxy clusters, including the famous Bullet Cluster. By analyzing the distorted light, scientists can map the distribution of mass within the cluster, including the presence of dark matter. This technique has become a crucial tool for understanding the formation and evolution of galaxy clusters and the universe as a whole.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Gravitational_lensing",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://science.nasa.gov/astrophysics/focus-areas/dark-matter",
+          "domain": "science.nasa.gov",
+          "faviconUrl": "https://science.nasa.gov/favicon.ico",
+          "publicationName": "NASA Science",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Galaxy clusters can produce separations of several arcminutes.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dendritic-spine-dynamics",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/SynapticPlasticity",
+      "fact": "Dendritic spines, the small protrusions on neurons that receive synaptic inputs, are highly dynamic and can change shape in response to neural activity. Research has shown that dendritic spines can form and disappear within minutes, and their morphology can be influenced by factors such as sensory experience and learning. This dynamic nature of dendritic spines is thought to be important for synaptic plasticity, the ability of neural connections to change and adapt in response to experience. Studies have used advanced imaging techniques, such as two-photon microscopy, to visualize the rapid changes in dendritic spine structure and understand their role in neural function.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dendritic_spine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/nn.3714",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature Neuroscience",
+          "publicationYear": "2015"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Spine plasticity is implicated in motivation, learning, and memory.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "zeolite-molecular-sieve",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/PorousMaterials",
+      "fact": "Zeolites are a class of microporous minerals that can act as molecular sieves, filtering out molecules based on their size and shape. They have a unique framework structure composed of silicon and aluminum atoms, which creates a network of cavities and channels that can selectively absorb and separate molecules. This property makes zeolites useful in a wide range of applications, including catalysis, adsorption, and gas separation. For example, zeolites are used in the petroleum industry to crack large hydrocarbon molecules into smaller, more useful fractions.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Zeolite",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://pubs.acs.org/doi/abs/10.1021/cr9604015",
+          "domain": "pubs.acs.org",
+          "faviconUrl": "https://pubs.acs.org/favicon.ico",
+          "publicationName": "Chemical Reviews",
+          "publicationYear": "1997"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-29",
+      "sourceQuote": "Zeolites are widely used as catalysts and sorbents",
       "deliveredAt": [],
       "count": 1
     }
