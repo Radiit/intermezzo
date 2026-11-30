@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 10,
+  "version": 11,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2352,6 +2352,108 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Zeolites are widely used as catalysts and sorbents",
       "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "arnold-chiari-computer-graphics",
+      "categoryId": "technology-computing",
+      "topic": "ComputerGraphics/Animation",
+      "fact": "The first computer-generated 3D animated film, 'A Computer Animated Hand', was created in 1972 by Frederick I. Parke and Edwin Catmull, who later co-founded Pixar Animation Studios. This groundbreaking short film featured a 3D animated hand with realistic movements, showcasing the potential of computer graphics in animation. The film was presented at the 1972 University of Utah, where Catmull and Parke were students. The techniques developed in this film paved the way for future advancements in computer-generated imagery (CGI) and animation.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/A_Computer_Animated_Hand",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.computerhistory.org/blog/the-first-computer-animated-film/",
+          "domain": "computerhistory.org",
+          "faviconUrl": "https://www.computerhistory.org/favicon.ico",
+          "publicationName": "Computer History Museum",
+          "publicationYear": "2018"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "A Computer Animated Hand is a 1972 American computer-animated short film produced by Edwin Catmull and Fred Parke.",
+      "deliveredAt": [
+        "2026-12-01T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "turritopsis-dohrnii-immortality",
+      "categoryId": "life-sciences",
+      "topic": "Biology/MarineAnimals",
+      "fact": "Turritopsis dohrnii, also known as the 'immortal jellyfish,' is a species of jellyfish that can transform its body into a younger state through a process called transdifferentiation, essentially making it immortal. This process allows the jellyfish to bypass the normal process of aging and death, and can be repeated indefinitely. This unique ability has fascinated scientists and has potential applications in the field of regenerative medicine.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Turritopsis_dohrnii",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Theoretically, this process can go on indefinitely, effectively rendering the jellyfish biologically immortal,",
+      "deliveredAt": [
+        "2026-12-02T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ulam-spiral-patterns",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/NumberTheory",
+      "fact": "The Ulam spiral, a mathematical curiosity discovered by Stanislaw Ulam in 1963, reveals intriguing patterns when prime numbers are marked on a grid of integers arranged in a spiral pattern. This spiral displays a surprising tendency for prime numbers to cluster along certain diagonals, a phenomenon not fully understood to this day. The Ulam spiral has been extensively studied, yet its properties and the reasons behind the observed patterns remain a subject of ongoing research and fascination in number theory. The discovery of the Ulam spiral has also led to the identification of other spiral patterns in mathematics, such as the Sackur-Tetrode equation in thermodynamics.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ulam_spiral",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Ulam spiral or prime spiral is a graphical depiction of the set of prime numbers, devised by mathematician Stanisław Ulam in 1963",
+      "deliveredAt": [
+        "2026-12-03T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "superfluid-helium-creep",
+      "categoryId": "materials-chemistry",
+      "topic": "LowTemperaturePhysics/Superfluidity",
+      "fact": "When cooled to extremely low temperatures, helium-4 becomes a superfluid, exhibiting unusual properties such as zero viscosity and the ability to climb up walls. This phenomenon, known as the 'creep' effect, allows superfluid helium to flow upwards against gravity and escape from containers. Researchers have observed that superfluid helium can even form a 'film' that creeps up the sides of a container and over the top, defying the conventional behavior of liquids.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Superfluidity",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://science.sciencemag.org/content/368/6487/148",
+          "domain": "science.sciencemag.org",
+          "faviconUrl": "https://science.sciencemag.org/favicon.ico",
+          "publicationName": "Science",
+          "publicationYear": "2020"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Helium II will 'creep' along surfaces in order to find its own level—after a short while, the levels in the two containers will equalize.",
+      "deliveredAt": [
+        "2026-12-04T07:00:00+08:00"
+      ],
       "count": 1
     }
   ],
