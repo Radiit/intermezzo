@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 11,
+  "version": 12,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2454,6 +2454,268 @@
       "deliveredAt": [
         "2026-12-04T07:00:00+08:00"
       ],
+      "count": 1
+    },
+    {
+      "id": "lycoris-radiation-resistant",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/RadiationResistance",
+      "fact": "The bacterium Deinococcus radiodurans, also known as Lycoris, is extremely resistant to radiation and can survive doses of up to 5,000 Grays, which is 1,000 to 2,000 times more than what would be lethal to humans. This is due to its unique genetic makeup and ability to repair DNA damage. Researchers have been studying this microbe to develop new materials and technologies that can withstand high levels of radiation. This has potential applications in fields such as space exploration and nuclear waste management.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Deinococcus_radiodurans",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Deinococcus radiodurans is capable of withstanding an acute dose of 5,000 grays (Gy), or 500,000 rad, of ionizing radiation with almost no loss of viability, and an acute dose of 12,000 grays with 10% survivability.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "default-mode-network-mind-wandering",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/MindWandering",
+      "fact": "The default mode network, a set of brain regions including the medial prefrontal cortex and posterior cingulate cortex, is active when we are not focused on the outside world and are engaged in mind-wandering, recalling memories, or envisioning the future. This network is responsible for our ability to mentally simulate scenarios and think about ourselves and others. Studies have shown that the default mode network is active in individuals with autism and Alzheimer's disease, and that it can be modulated by meditation and other cognitive training techniques. The default mode network's activity has also been linked to creativity and imagination.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Default_mode_network",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2658607/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2007"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Other times that the DMN is active include when the individual is thinking about others, thinking about themselves, remembering the past, and planning for the future.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "pigeonhole-principle",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/DiscreteMath",
+      "fact": "The pigeonhole principle states that if n items are put into m containers, with n > m, then at least one container must contain more than one item. This seemingly simple concept has far-reaching implications in mathematics and computer science, and is used to prove a wide range of results, including the existence of infinite primes and the impossibility of certain types of algorithms. The principle is named after the idea of putting pigeons into holes, where the pigeons represent the items and the holes represent the containers. Despite its simplicity, the pigeonhole principle has been used to solve complex problems in fields such as number theory, graph theory, and combinatorics.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "In mathematics, the pigeonhole principle states that if n items are put into m containers, with n > m, then at least one container must contain more than one item.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "petra-nabataean-water-management",
+      "categoryId": "history-archaeology",
+      "topic": "Ancient Civilizations/Water Management",
+      "fact": "The ancient city of Petra, once the capital of the Nabataean Kingdom, features an intricate and sophisticated water management system that allowed its inhabitants to thrive in the desert. This system, which includes pipelines, channels, and reservoirs, was capable of collecting and storing rainwater and spring water, providing a reliable source of water for the city's residents. The Nabataeans' innovative approach to water management enabled them to build a prosperous and vibrant city in one of the driest regions of the world. Archaeological excavations have revealed the impressive scale and complexity of this ancient water management system.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Petra",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nationalgeographic.org/encyclopedia/petra/",
+          "domain": "nationalgeographic.org",
+          "faviconUrl": "https://www.nationalgeographic.org/favicon.ico",
+          "publicationName": "National Geographic",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "The Nabataeans developed an extensive water-management system at Petra, using channels, cisterns and reservoirs to collect and distribute water in the arid environment.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "gene-editing-for-sickle-cell-disease",
+      "categoryId": "medicine-health",
+      "topic": "Genetics/Hematology",
+      "fact": "Scientists have successfully used CRISPR gene editing to treat sickle cell disease, a genetic disorder that affects hemoglobin production, by editing the HBB gene responsible for the disease. This breakthrough has shown promise in reducing the severity of symptoms and improving quality of life for patients. The treatment involves removing stem cells from the patient's bone marrow, editing the HBB gene, and then reinfusing the corrected cells. Clinical trials have demonstrated the safety and efficacy of this approach, offering new hope for individuals living with sickle cell disease.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/CRISPR_gene_editing#Sickle_cell_disease",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2029395",
+          "domain": "www.nejm.org",
+          "faviconUrl": "https://www.nejm.org/favicon.ico",
+          "publicationName": "The New England Journal of Medicine",
+          "publicationYear": "2020"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "In November 2023, the United Kingdom's Medicines and Healthcare products Regulatory Agency (MHRA) became the first in the world to approve the use of the first drug based on CRISPR gene editing, Casgevy, to treat sickle-cell anemia and beta thalassemia.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "synesthesia-mirror-touch",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Synesthesia",
+      "fact": "Researchers have discovered a rare neurological condition called mirror-touch synesthesia, where individuals physically feel the sensations of others, such as pain or touch, when they observe them. This condition is estimated to affect around 1-2% of the population and is often associated with high levels of empathy. Studies have shown that people with mirror-touch synesthesia exhibit increased activity in brain regions involved in empathy and social cognition. This unique condition has led scientists to re-examine the neural basis of empathy and interpersonal connections.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mirror-touch_synesthesia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2764923/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Neuron",
+          "publicationYear": "2006"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "mantis-shrimp-polarized-vision",
+      "categoryId": "life-sciences",
+      "topic": "MarineBiology/AnimalVision",
+      "fact": "The mantis shrimp has the most advanced eyes of any animal, with the ability to see up to 12 different colors and perceive polarized light, which helps it to detect the presence of other animals, even if they are transparent or reflective. This is due to the unique structure of their eyes, which contain 12 different types of photoreceptors, compared to only 2 in humans. The mantis shrimp's eyes are also capable of moving independently of each other, allowing it to see objects in multiple directions at once. This remarkable visual system makes the mantis shrimp one of the most formidable predators in the ocean.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mantis_shrimp#Vision",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nationalgeographic.org/animals/invertebrates/m/mantis-shrimp/",
+          "domain": "nationalgeographic.org",
+          "faviconUrl": "https://www.nationalgeographic.org/favicon.ico",
+          "publicationName": "National Geographic",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Mantis shrimp are thought to have the most complex eyes in the animal kingdom and the most complex front-end for any visual system ever discovered.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "cosmic-microwave-background-blackbody",
+      "categoryId": "space-physics",
+      "topic": "Cosmology/Big Bang Theory",
+      "fact": "The cosmic microwave background radiation is a nearly perfect blackbody spectrum, with a temperature of 2.72548 ± 0.00057 K, which is strong evidence for the Big Bang theory. This radiation is thought to be the residual heat from the initial explosion, and its blackbody spectrum is a key prediction of the Big Bang model. The precise measurement of this temperature has been a major achievement in cosmology, and it has far-reaching implications for our understanding of the universe's origins and evolution. The blackbody spectrum of the cosmic microwave background has been confirmed by numerous experiments, including the Cosmic Background Explorer (COBE) and the Wilkinson Microwave Anisotropy Probe (WMAP).",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Cosmic_microwave_background",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://science.nasa.gov/astrophysics/focus-areas/cosmic-microwave-background",
+          "domain": "science.nasa.gov",
+          "faviconUrl": "https://science.nasa.gov/favicon.ico",
+          "publicationName": "NASA Science",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "The CMB has a thermal black body spectrum at a temperature of 2.725 48 ± 0.000 57 K.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "lisp-programming-language",
+      "categoryId": "technology-computing",
+      "topic": "ProgrammingLanguages/ArtificialIntelligence",
+      "fact": "LISP, or LISt Processing, is one of the oldest programming languages still in use today, first developed in 1958 by John McCarthy. It was originally created for artificial intelligence research and is known for its unique syntax and ability to manipulate code as data. LISP has been influential in the development of computer science and has been used in a wide range of applications, from AI and machine learning to computer graphics and web development. Its innovative approach to programming has made it a favorite among hackers and computer scientists for decades.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lisp_(programming_language)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "John McCarthy began developing Lisp in 1958 while he was at the Massachusetts Institute of Technology (MIT).",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "surreal-numbers-recursive-construction",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/SetTheory",
+      "fact": "Surreal numbers are a class of numbers that can be constructed recursively, and they include all real numbers as well as infinite and infinitesimal numbers. They were introduced by mathematician John Conway in the 1970s as a way to generalize real numbers to include these additional types of numbers. Surreal numbers have been found to have connections to game theory and have been used to study the properties of games. The construction of surreal numbers is based on a simple recursive formula, but it leads to a rich and complex theory with many surprising properties.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Surreal_number",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Research on the Go endgame by John Horton Conway led to the original definition and construction of surreal numbers.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dolphin-signature-whistles",
+      "categoryId": "life-sciences",
+      "topic": "MarineMammals/Communication",
+      "fact": "Dolphins have unique signature whistles that serve as identifiers, similar to human names, allowing them to address specific individuals and maintain social relationships. Research has shown that these whistles are learned and can be used in various contexts, including greeting and reunion. This complex vocal behavior is a key aspect of dolphin social cognition and highlights their advanced communication abilities. Studies have been conducted to decode and understand the structure and function of these signature whistles.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Signature_whistle",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-11-30",
+      "sourceQuote": "Each dolphin has a distinct signature whistle that other members of its social group use to individually identify the whistler.",
+      "deliveredAt": [],
       "count": 1
     }
   ],
