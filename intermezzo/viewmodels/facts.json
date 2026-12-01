@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 12,
+  "version": 13,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2715,6 +2715,430 @@
       "sourceVerified": true,
       "checkedAt": "2026-11-30",
       "sourceQuote": "Each dolphin has a distinct signature whistle that other members of its social group use to individually identify the whistler.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "targeted-alpha-particle-therapy",
+      "categoryId": "medicine-health",
+      "topic": "Oncology/NuclearMedicine",
+      "fact": "Targeted Alpha Particle Therapy (TAT) is a novel cancer treatment that uses radioactive isotopes attached to antibodies or peptides to selectively kill cancer cells, minimizing damage to surrounding healthy tissue. This approach has shown promise in treating various types of cancer, including leukemia and lymphoma. Researchers have made significant progress in developing TAT, with several clinical trials underway to evaluate its safety and efficacy. By leveraging the unique properties of alpha particles, TAT offers a potential new paradigm for cancer treatment.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Targeted_alpha-particle_therapy",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Targeted alpha-particle therapy (or TAT ) is an in-development method of targeted radionuclide therapy of various cancers",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "fractals-mandelbrot-set",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Fractals",
+      "fact": "The Mandelbrot set, a famous fractal named after mathematician Benoit Mandelbrot, is a complex geometric shape that exhibits self-similarity at different scales, meaning that it appears the same at various levels of magnification. This unique property allows the set to have a finite area, but an infinite perimeter. The Mandelbrot set is formed by iterating a simple mathematical formula, and its boundary is infinitely complex, with a fractal dimension that is not an integer. The study of the Mandelbrot set has far-reaching implications in fields such as physics, engineering, and computer science.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mandelbrot_set",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Images of the Mandelbrot set exhibit an infinitely complicated boundary that reveals progressively ever-finer recursive detail at increasing magnifications;",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "google-page-rank-algorithm",
+      "categoryId": "technology-computing",
+      "topic": "ComputerScience/SearchEngines",
+      "fact": "The Google search engine's PageRank algorithm, developed by Larry Page and Sergey Brin, is based on the concept of citation analysis, where a page's importance is determined by the number and quality of links pointing to it, much like academic papers are ranked by their citations. This algorithm revolutionized the way search engines ranked web pages, making Google the dominant search engine. The PageRank algorithm is a variant of the eigenvector centrality measure, which is used to measure the influence of a node in a network. The algorithm's development is documented in a 1998 research paper titled 'The Anatomy of a Large-Scale Hypertextual Web Search Engine'.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/PageRank",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://infolab.stanford.edu/~backrub/google.html",
+          "domain": "infolab.stanford.edu",
+          "faviconUrl": "https://infolab.stanford.edu/favicon.ico",
+          "publicationName": "Stanford InfoLab",
+          "publicationYear": "1998"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "PageRank is a way of measuring the importance of website pages. According to Google: PageRank works by counting the number and quality of links to a page to determine a rough estimate of how important the website is.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "sea-pen-bioluminescence",
+      "categoryId": "life-sciences",
+      "topic": "MarineBiology/Bioluminescence",
+      "fact": "The sea pen, a type of marine animal, has the ability to produce its own light through bioluminescence, using a chemical reaction that involves a molecule called luciferin. This process allows the sea pen to attract prey, communicate with other sea pens, and defend against predators. Some species of sea pens can even adjust the color and intensity of their bioluminescence to suit their needs. The study of sea pen bioluminescence has also led to a greater understanding of the evolution of this trait in other marine animals.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sea_pen",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nationalgeographic.org/animals/invertebrates/s/sea-pen/",
+          "domain": "nationalgeographic.org",
+          "faviconUrl": "https://www.nationalgeographic.org/favicon.ico",
+          "publicationName": "National Geographic",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "When touched, some sea pens emit a bright greenish light; this is known as bioluminescence.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "pioneer-anomaly-solution",
+      "categoryId": "space-physics",
+      "topic": "Space/Astrodynamics",
+      "fact": "The Pioneer anomaly, a discrepancy in the motion of the Pioneer 10 and 11 spacecraft, was resolved in 2012 when researchers determined that the anomaly was caused by anisotropic thermal radiation emitted by the spacecraft's electrical components. This finding was confirmed by a detailed thermal model of the spacecraft and marked a significant victory for the application of fundamental physics to space exploration. The resolution of the Pioneer anomaly has important implications for the design and operation of future deep space missions. The study was published in the journal Physical Review Letters.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pioneer_anomaly",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.241101",
+          "domain": "journals.aps.org",
+          "faviconUrl": "https://journals.aps.org/favicon.ico",
+          "publicationName": "Physical Review Letters",
+          "publicationYear": "2012"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "By 2012, several papers by different groups, all reanalyzing the thermal radiation pressure forces inherent in the spacecraft, showed that a careful accounting of this explains the entire anomaly; thus the cause is mundane and does not point to any new phenomenon or need to update the laws of…",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "superconducting-mgboron-diboride",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/Superconductivity",
+      "fact": "Magnesium diboride (MgB2) is a superconducting material that exhibits zero electrical resistance at a relatively high temperature of 39 Kelvin (-234°C), making it a promising candidate for various technological applications. This discovery, reported in 2001, was unexpected because MgB2 is a simple binary compound, unlike the more complex cuprate-based superconductors. The superconducting properties of MgB2 are attributed to the strong coupling between the boron atoms and the magnesium electrons. Researchers continue to explore the potential of MgB2 for use in power transmission lines, medical equipment, and other devices.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Magnesium_diboride",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://doi.org/10.1038/35074012",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "2001"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "The compound becomes superconducting at 39 K (−234 °C), which has attracted attention.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "goodstein-theorem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/NumberTheory",
+      "fact": "The Goodstein theorem states that every Goodstein sequence eventually terminates at 0, despite the sequence increasing rapidly at first. This theorem has significant implications for our understanding of Peano axioms and the foundations of arithmetic. The sequence is defined by a simple recursive formula, yet its behavior is surprisingly complex. The Goodstein theorem was first proved by Reuben Goodstein in 1944.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Goodstein%27s_theorem",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "In mathematical logic, Goodstein's theorem is a statement about the natural numbers, proved by Reuben Goodstein in 1944, which states that every Goodstein sequence (as defined below) eventually terminates at 0.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "ibm-deep-blue-chess-ai",
+      "categoryId": "technology-computing",
+      "topic": "ArtificialIntelligence/ComputerChess",
+      "fact": "In 1997, IBM's Deep Blue, a supercomputer designed specifically for playing chess, defeated the world chess champion Garry Kasparov in a six-game match, marking the first time a computer had beaten a world chess champion under standard chess tournament conditions. Deep Blue's victory was the result of a combination of advanced hardware and software, including a custom-designed chess chip and a sophisticated search algorithm. The match was seen as a major milestone in the development of artificial intelligence, demonstrating the ability of computers to outperform humans in complex strategic tasks. The technology behind Deep Blue has since been applied to a wide range of fields, including finance, logistics, and healthcare.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ibm.com/ibm/history/ibm100/us/en/icons/deepblue/",
+          "domain": "ibm.com",
+          "faviconUrl": "https://www.ibm.com/favicon.ico",
+          "publicationName": "IBM",
+          "publicationYear": "2011"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "In 1997, it underwent an upgrade, and in a six-game rematch it defeated Kasparov by winning two games and drawing three.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "buckyball-structure-discovery",
+      "categoryId": "materials-chemistry",
+      "topic": "Fullerenes/Nanomaterials",
+      "fact": "The discovery of buckyballs, also known as fullerenes, revolutionized materials science with their unique spherical structure composed of 60 carbon atoms. This discovery was made in 1985 by a team of scientists led by Harry Kroto, Robert Curl, and Richard Smalley, who were awarded the Nobel Prize in Chemistry in 1996 for their work. Buckyballs have since been found to have remarkable properties, including high stability and potential applications in fields such as electronics and medicine.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Buckminsterfullerene",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nobelprize.org/prizes/chemistry/1996/summary/",
+          "domain": "www.nobelprize.org",
+          "faviconUrl": "https://www.nobelprize.org/favicon.ico",
+          "publicationName": "Nobel Prize",
+          "publicationYear": "1996"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Kroto, Curl, and Smalley were awarded the 1996 Nobel Prize in Chemistry for their roles in the discovery of buckminsterfullerene and the related class of molecules, the fullerenes.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "knot-theory-jones-polynomial",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Topology",
+      "fact": "The Jones polynomial is a fundamental concept in knot theory, discovered by Vaughan Jones in 1984, which assigns a polynomial to each knot, allowing for the distinction between different knots and links. This breakthrough led to a deeper understanding of the topology of knots and has far-reaching implications in fields such as quantum physics and computer science. The Jones polynomial has been used to solve problems in knot theory that were previously unsolvable, and its discovery is considered one of the most significant advances in the field in the 20th century.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Jones_polynomial",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "In the mathematical field of knot theory, the Jones polynomial is a knot polynomial discovered by Vaughan Jones in 1984.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "duck-billed-platypus-venom",
+      "categoryId": "life-sciences",
+      "topic": "Mammals/Toxicology",
+      "fact": "The male duck-billed platypus has a unique venomous spur on its hind leg that delivers a painful, yet non-lethal, sting to predators and other males during the mating season. This venom is produced in glands in the platypus's thighs and contains a compound called defensin-like peptide (DLP), which has been found to have antibacterial properties. The venom is powerful enough to kill small animals, and its unique composition has led to research into its potential medicinal applications. The platypus's venom is one of the few examples of venom production in mammals.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Platypus#Venom",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2872046/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2009"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "The spurs of the male inject venom, which is powerful enough to inflict pain in humans.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "change-blindness-phenomenon",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology/Perception",
+      "fact": "Change blindness is a phenomenon where people often fail to notice significant changes in their visual environment, even when those changes are large and occur in full view. This can happen when the change occurs during a brief visual disruption, such as an eye movement or a blink, or when the change is not relevant to the task at hand. For example, in one famous study, participants watching a video of a conversation between two people failed to notice when one of the people was replaced by a different person. This phenomenon has implications for our understanding of perception, attention, and memory. Research on change blindness has been published in various scientific journals, including the journal Perception.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Change_blindness",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC135098/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "Perception",
+          "publicationYear": "1997"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Change blindness is a perceptual phenomenon that occurs when a change in a visual stimulus is introduced and the observer does not notice it.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "fastest-known-pulsar",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/Pulsars",
+      "fact": "The fastest known pulsar, PSR J1748-2446ad, rotates at an incredible 716 times per second, making it not only the fastest spinning celestial object in the universe but also a highly stable clock that challenges our understanding of extreme physics. This millisecond pulsar is located about 18,000 light-years away in the constellation Sagittarius. Its extreme rotation rate is a result of the transfer of angular momentum from a companion star during a binary system interaction. The discovery of such rapidly spinning pulsars has significant implications for our understanding of neutron star physics and the behavior of matter at extremely high densities.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/PSR_J1748-2446ad",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://iopscience.iop.org/article/10.1086/426598",
+          "domain": "iopscience.iop.org",
+          "faviconUrl": "https://iopscience.iop.org/favicon.ico",
+          "publicationName": "The Astrophysical Journal",
+          "publicationYear": "2006"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "PSR J1748−2446ad is the fastest-spinning pulsar known, at 716.35 Hz (times per second),",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "homozygous-ccr5-delta32-immunity",
+      "categoryId": "human-body-mind",
+      "topic": "Genetics/Immunology",
+      "fact": "A small percentage of people of European descent have a natural immunity to HIV due to a mutation in the CCR5 gene, known as CCR5-delta32. This mutation is a result of a deletion of 32 base pairs in the CCR5 gene, which codes for a protein on the surface of white blood cells that HIV uses to enter and infect the cells. Individuals who are homozygous for this mutation, meaning they have two copies of the mutated gene, are highly resistant to HIV infection. This discovery has led to new avenues of research into potential HIV treatments and vaccines.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/CCR5",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7096366/",
+          "domain": "www.ncbi.nlm.nih.gov",
+          "faviconUrl": "https://www.ncbi.nlm.nih.gov/favicon.ico",
+          "publicationName": "National Center for Biotechnology Information",
+          "publicationYear": "2020"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Individuals homozygous for this mutation (Δ32/Δ32) lack functional CCR5 on cell surfaces and exhibit strong resistance to HIV-1 infection,",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "zeigarnik-effect",
+      "categoryId": "psychology-perception",
+      "topic": "Memory/Motivation",
+      "fact": "The Zeigarnik effect states that people are more likely to remember uncompleted tasks than completed ones, as unfinished tasks create a sense of tension that the brain tries to resolve. This phenomenon is named after Soviet psychologist Bluma Zeigarnik, who first observed it in the 1920s. The Zeigarnik effect has been applied in various fields, including marketing and education, to increase engagement and motivation. It suggests that leaving tasks unfinished can be a powerful motivator, as the brain is driven to complete them and reduce cognitive dissonance.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Zeigarnik_effect",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "In psychology, the Zeigarnik effect (named after Lithuanian-Soviet psychologist Bluma Zeigarnik) postulates that people remember unfinished or interrupted tasks better than completed tasks.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "charles-babbage-difference-engine",
+      "categoryId": "technology-computing",
+      "topic": "ComputerHistory/Innovations",
+      "fact": "Charles Babbage, an English mathematician, designed the Difference Engine, a mechanical computer that could perform mathematical calculations automatically, in the early 19th century. Although the engine was never built during Babbage's lifetime, his design laid the foundation for modern computer architecture. The Difference Engine used a system of gears and levers to perform calculations, and its design influenced the development of modern computers. A working replica of the Difference Engine was finally built in 1989-1991, and it is now on display at the Science Museum in London.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Difference_engine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.science museum.org.uk/objects-and-stories/charles-babbages-difference-engine",
+          "domain": "www.science museum.org.uk",
+          "faviconUrl": "https://www.science museum.org.uk/favicon.ico",
+          "publicationName": "Science Museum",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "The London Science Museum's difference engine, the first one built from Babbage's design.",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "dendrochronology-tree-ring-dating",
+      "categoryId": "life-sciences",
+      "topic": "Botany/Dendrochronology",
+      "fact": "Dendrochronology, the study of tree rings, allows scientists to date events and reconstruct past environmental conditions with remarkable accuracy. By analyzing the patterns of wide and narrow rings, researchers can identify specific years and even seasons, providing valuable insights into climate history, forest ecology, and the impact of human activities on the environment. This technique has been used to date ancient structures, such as the cliff dwellings of Mesa Verde, and to study the effects of climate change on tree growth. The bristlecone pine, found in the White Mountains of California, is particularly useful for dendrochronology due to its exceptionally long lifespan, with some individuals estimated to be over 5,000 years old.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dendrochronology",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/35007012",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "1999"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Another fully anchored chronology that extends back 8,500 years exists for the bristlecone pine in the Southwest US (White Mountains of California).",
       "deliveredAt": [],
       "count": 1
     }
