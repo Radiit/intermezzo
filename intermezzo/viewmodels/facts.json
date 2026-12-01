@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 13,
+  "version": 14,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -95,7 +95,10 @@
       "deliveredAt": [
         "2026-03-23T01:31:00+08:00"
       ],
-      "count": 4
+      "count": 4,
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "2. Octopuses have three hearts. Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops…"
     },
     {
       "id": "neutron-star-density",
@@ -121,7 +124,10 @@
       "deliveredAt": [
         "2026-03-23T03:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "On Earth, one teaspoon of neutron star matter would weigh a billion tons."
     },
     {
       "id": "mpemba-effect",
@@ -147,7 +153,9 @@
       "deliveredAt": [
         "2026-03-23T03:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "ocean-bioluminescence",
@@ -173,7 +181,10 @@
       "deliveredAt": [
         "2026-03-23T04:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent."
     },
     {
       "id": "voynich-manuscript",
@@ -199,7 +210,9 @@
       "deliveredAt": [
         "2026-03-23T05:15:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "ancient-brewery-abydos",
@@ -225,7 +238,9 @@
       "deliveredAt": [
         "2026-03-23T06:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "quantum-tunneling-everyday",
@@ -251,7 +266,10 @@
       "deliveredAt": [
         "2026-03-23T06:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "It also makes nuclear fusion possible in the Sun, where protons would otherwise lack the energy to overcome their mutual repulsion."
     },
     {
       "id": "honey-fungus-oregon",
@@ -277,7 +295,9 @@
       "deliveredAt": [
         "2026-03-23T07:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "computer-bug-moth",
@@ -303,7 +323,9 @@
       "deliveredAt": [
         "2026-03-23T08:15:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "blue-whale-lowest-note",
@@ -329,7 +351,9 @@
       "deliveredAt": [
         "2026-03-23T09:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "oklo-natural-reactor",
@@ -355,7 +379,9 @@
       "deliveredAt": [
         "2026-03-23T09:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "baader-meinhof-frequency-illusion",
@@ -381,7 +407,10 @@
       "deliveredAt": [
         "2026-03-23T10:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": true,
+      "checkedAt": "2026-12-01",
+      "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias."
     },
     {
       "id": "brain-led-power",
@@ -407,7 +436,9 @@
       "deliveredAt": [
         "2026-03-23T11:15:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "sourceVerified": false,
+      "checkedAt": "2026-12-01"
     },
     {
       "id": "lightning-same-place",
