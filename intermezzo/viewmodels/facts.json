@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 15,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -98,7 +98,17 @@
       "count": 4,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "2. Octopuses have three hearts. Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops…"
+      "sourceQuote": "2. Octopuses have three hearts. Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops…",
+      "quiz": {
+        "question": "How many hearts?",
+        "choices": [
+          "Two",
+          "Three",
+          "One"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "neutron-star-density",
@@ -127,7 +137,17 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "On Earth, one teaspoon of neutron star matter would weigh a billion tons."
+      "sourceQuote": "On Earth, one teaspoon of neutron star matter would weigh a billion tons.",
+      "quiz": {
+        "question": "Neutron star teaspoon weight?",
+        "choices": [
+          "1 ton",
+          "1 billion tons",
+          "1 million"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "mpemba-effect",
@@ -184,7 +204,8 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent."
+      "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent.",
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "voynich-manuscript",
@@ -269,7 +290,17 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "It also makes nuclear fusion possible in the Sun, where protons would otherwise lack the energy to overcome their mutual repulsion."
+      "sourceQuote": "It also makes nuclear fusion possible in the Sun, where protons would otherwise lack the energy to overcome their mutual repulsion.",
+      "quiz": {
+        "question": "What makes fusion?",
+        "choices": [
+          "Gravity",
+          "Protons",
+          "Tunneling"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "honey-fungus-oregon",
@@ -410,7 +441,17 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias."
+      "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias.",
+      "quiz": {
+        "question": "What drives frequency illusion?",
+        "choices": [
+          "coincidence",
+          "confirmation bias",
+          "luck"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "brain-led-power",
@@ -1260,7 +1301,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "kolmogorov-complexity",
@@ -1280,7 +1322,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Kolmogorov complexity of an object, such as a piece of text, is the length of a shortest computer program (in a predetermined programming language) that produces the object as output.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What produces object?",
+        "choices": [
+          "program",
+          "text",
+          "language"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "dunning-kruger-effect",
@@ -1307,7 +1359,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Dunning–Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive assessments of their ability.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What type bias?",
+        "choices": [
+          "cognitive",
+          "social",
+          "emotional"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "antikythera-mechanism",
@@ -1334,7 +1396,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "It could be used to predict astronomical positions and eclipses decades in advance.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Predict how far?",
+        "choices": [
+          "years",
+          "decades",
+          "hours"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "placebo-effect-pain-reduction",
@@ -1361,7 +1433,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A 2001 meta-analysis of the placebo effect looked at trials in 40 different medical conditions, and concluded the only one where it had been shown to have a significant effect was for pain.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Placebo effect significant for?",
+        "choices": [
+          "cancer",
+          "pain",
+          "infections"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "vantablack-darkness-material",
@@ -1381,7 +1463,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The original Vantablack coating was grown from a chemical vapour deposition process (CVD) and is claimed to be the \"world's darkest material\", absorbing up to 99.965% of visible light measured perpendicular to the material.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "apollo-guidance-computer",
@@ -1401,7 +1484,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The AGC was the first computer based on silicon integrated circuits (ICs).",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What was AGC based on?",
+        "choices": [
+          "gold",
+          "silicon",
+          "copper"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "monty-hall-problem",
@@ -1421,7 +1514,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "By the standard assumptions, the switching strategy has a 2/3 probability of winning the car, while the strategy of keeping the initial choice has only a 1/3 probability.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Switching chance?",
+        "choices": [
+          "1/2",
+          "1/3",
+          "2/3"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "von-restorff-effect",
@@ -1441,7 +1544,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The von Restorff effect, also known as the isolation effect, predicts that when multiple homogeneous stimuli are presented, the stimulus that differs from the rest is more likely to be remembered.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Who described?",
+        "choices": [
+          "Hedwig",
+          "Freud",
+          "Einstein"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "mirror-touch-synesthesia",
@@ -1461,7 +1574,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "first-neural-network-computer",
@@ -1488,7 +1602,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Stochastic Neural Analog Reinforcement Calculator ( SNARC ) is a neural network machine designed by Marvin Minsky .",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Who designed SNARC?",
+        "choices": [
+          "Dean",
+          "Marvin Minsky",
+          "Einstein"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "brinicles-icicle-tubes",
@@ -1515,7 +1639,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A brinicle (brine icicle, also known as an ice stalactite) is a downward-growing hollow tube of ice enclosing a plume of descending brine that is formed beneath developing sea ice.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What grows downward?",
+        "choices": [
+          "fish",
+          "brinicle",
+          "iceberg"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "stendhal-syndrome",
@@ -1535,7 +1669,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "I was in a sort of ecstasy, from the idea of being in Florence, close to the great men whose tombs I had seen.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Where was Stendhal?",
+        "choices": [
+          "Rome",
+          "Florence",
+          "Paris"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "faecal-microbiota-transplantation",
@@ -1562,7 +1706,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Fecal microbiota transplant is approximately 85–90% effective in people with CDI for whom antibiotics have not worked or in whom the disease recurs following antibiotics.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "FMT cure rate?",
+        "choices": [
+          "50%",
+          "90%",
+          "20%"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "dendrimer-self-assembly",
@@ -1589,7 +1743,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Dendrimers have very strong potential for these applications because their structure can lead to multivalent systems.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What systems?",
+        "choices": [
+          "monovalent",
+          "multivalent",
+          "trivalent"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "great-blue-hole-formation",
@@ -1609,7 +1773,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "It was formed during several phases of the Quaternary glaciation when sea levels were much lower.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "When formed?",
+        "choices": [
+          "Pleistocene",
+          "Quaternary",
+          "Holocene"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "banach-tarski-paradox",
@@ -1629,7 +1803,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A three-dimensional Euclidean ball is equidecomposable with two copies of itself.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How many copies?",
+        "choices": [
+          "one",
+          "two",
+          "four"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "bionic-eye-argus-ii",
@@ -1656,7 +1840,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Argus II is specifically designed to treat people with retinitis pigmentosa.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Treats what?",
+        "choices": [
+          "Glaucoma",
+          "retinitis pigmentosa",
+          "Cataract"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "dennis-ritchie-c-programming-language",
@@ -1683,7 +1877,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Ritchie created the C programming language and was one of the developers of the Unix operating system.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Who created C?",
+        "choices": [
+          "Bjarne",
+          "Dennis",
+          "Linus"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -1703,7 +1907,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Hilbert imagines a hypothetical hotel with rooms numbered 1, 2, 3, and so on with no upper limit.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What is the number of the room the new guest checks in?",
+        "choices": [
+          "3",
+          "1",
+          "2"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "fast-radio-bursts-extragalactic",
@@ -1730,7 +1944,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Astronomers estimate the average FRB releases as much energy in a millisecond as the Sun puts out in three days.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -1757,7 +1972,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "This accounts for the short-term memory loss commonly experienced when people walk through doorways,",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What loss when walking through doorways?",
+        "choices": [
+          "long-term",
+          "short-term",
+          "muscle"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "mid-ocean-ridge-hydrothermal-vents",
@@ -1784,7 +2009,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Relative to the majority of the deep sea, the areas around hydrothermal vents are biologically more productive, often hosting complex communities fueled by the chemicals dissolved in the vent fluids.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How many species?",
+        "choices": [
+          "300",
+          "600",
+          "100"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "liquid-metal-gallium-alloys",
@@ -1811,7 +2046,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Gallium does not occur as a free element in nature, but rather as gallium(III) compounds in trace amounts in zinc ores (such as sphalerite) and in bauxite. The melting point of gallium, 29.7646 °C (85.5763 °F; 302.9146 K), is used as a temperature reference point.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "mary-seacole-jamaican-nurse",
@@ -1831,7 +2067,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "She was famous for her nursing work during the Crimean War and for publishing the first autobiography written by a woman of African descent in Britain.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "War where Seacole worked?",
+        "choices": [
+          "WW2",
+          "Crimean",
+          "Vietnam"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "vint-cerf-internet-protocol",
@@ -1858,7 +2104,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Cerf worked as assistant professor at Stanford University from 1972 to 1976 where he conducted research on packet network interconnection protocols and co-designed the DoD TCP/IP protocol suite with Kahn.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "When did Cerf work?",
+        "choices": [
+          "1976",
+          "1972",
+          "1980"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "collatz-conjecture",
@@ -1878,7 +2134,17 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The conjecture is that these sequences always reach 1, no matter which positive integer is chosen to start the sequence.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Reach what?",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "hoag-object-ring-galaxy",
@@ -1898,7 +2164,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "A nearly perfect ring of young hot blue stars circles the older yellow nucleus of this ring galaxy c. 600 million light-years away in the constellation Serpens.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How far away?",
+        "choices": [
+          "1m",
+          "600 million",
+          "300m"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "capgras-delusion",
@@ -1925,7 +2201,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "The Capgras delusion is classified as a delusional misidentification syndrome, a class of beliefs that involves the misidentification of people, places, or objects.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What type syndrome?",
+        "choices": [
+          "neurodegenerative",
+          "delusional",
+          "schizophrenia"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "zombie-ants-fungus",
@@ -1952,7 +2238,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Infected hosts leave their canopy nests and foraging trails for the forest floor, an area with a temperature and humidity suitable for fungal growth; they then use their mandibles to attach themselves to a major vein on the underside of a leaf, where the host remains after its eventual death.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Where attach?",
+        "choices": [
+          "trunk",
+          "vein",
+          "nest"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "pompeii-plaster-casts",
@@ -1972,7 +2268,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Organic remains, including wooden objects and human bodies, were interred in the ash; their decay allowed archaeologists to create moulds of figures in their final moments of life.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What was interred?",
+        "choices": [
+          "jewelry",
+          "ash",
+          "wooden objects"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "shannon-information-theory",
@@ -1999,7 +2305,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "His 1948 paper \"A Mathematical Theory of Communication\" laid the foundations for the field of information theory,",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "When published?",
+        "choices": [
+          "1950",
+          "1948",
+          "1960"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "embodied-cognition-motor-control",
@@ -2026,7 +2342,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Many features of cognition are embodied in that they are deeply dependent upon characteristics of the physical body of an agent, such that the agent's beyond-the-brain body plays a significant causal role, or a physically constitutive role, in that agent's cognitive processing.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "blindsight-visual-awareness",
@@ -2053,7 +2370,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Blindsight is the ability of people who are cortically blind to respond to visual stimuli that they do not consciously see due to lesions in the primary visual cortex",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Blindsight due to?",
+        "choices": [
+          "tumor",
+          "lesions",
+          "stroke"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "optogenetic-therapy-for-blindness",
@@ -2080,7 +2407,17 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "In a medical application of optogenetic technology, vision was partially restored in a blind patient with retinitis pigmentosa.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What disease?",
+        "choices": [
+          "cancer",
+          "retinitis pigmentosa",
+          "diabetes"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "deep-blue-chess-victory",
