@@ -127,3 +127,15 @@ extension View {
         modifier(FactContextMenu(fact: fact))
     }
 }
+
+// MARK: - Labels
+
+/// "2 sources ›" — text first, icon after.
+struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.title
+            configuration.icon.imageScale(.small)
+        }
+    }
+}

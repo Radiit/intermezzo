@@ -23,85 +23,74 @@ struct TodayView: View {
         return DailyPick.fact(for: Day(.now), in: facts)
     }
 
-    private var moreFromCategory: [Fact] {
-        guard let today = todaysFact else { return [] }
-        return Array(facts.filter { $0.categoryId == today.categoryId && $0.id != today.id }.prefix(3))
+    /// Answered today, or nothing to answer: the stage is done and the links may show.
+    private var isSettled: Bool {
+        guard let today = todaysFact, today.validQuiz != nil else { return true }
+        return quizState.answer(for: today) != nil
     }
 
-    private var recentlyAdded: [Fact] {
-        let shown = Set(([todaysFact].compactMap { $0 } + moreFromCategory).map(\.id))
-        return Array(
-            facts.filter { !shown.contains($0.id) }
-                .sorted { ($0.releaseDay ?? .distantPast) > ($1.releaseDay ?? .distantPast) }
-                .prefix(5)
-        )
+    @ViewBuilder
+    private var stage: some View {
+        if let today = todaysFact, let quiz = today.validQuiz {
+            if let answer = quizState.answer(for: today) {
+                TodayAnswerStage(fact: today, quiz: quiz, answer: answer, answeredDays: quizState.answeredDays)
+            } else {
+                TodayQuestionStage(fact: today, quiz: quiz, answeredDays: quizState.answeredDays) { choice in
+                    quizState.choose(choice, for: today)
+                }
+            }
+        } else if let today = todaysFact {
+            TodayFactStage(fact: today)
+        } else {
+            ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
+                                   description: Text("Pull down to check for new facts."))
+        }
+    }
+
+    private var quietLinks: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if WidgetTutorial.shouldShowCard(installedWidgets: installedWidgets, dismissed: tutorialDismissed) {
+                WidgetPromptRow(
+                    onOpen: { showingWidgetTutorial = true },
+                    onDismiss: { withAnimation(DSMotion.standard) { tutorialDismissed = true } }
+                )
+                Divider()
+            }
+            NavigationLink {
+                PastFactsView()
+            } label: {
+                HStack {
+                    Label("Past facts", systemImage: "calendar")
+                        .font(.subheadline)
+                        .foregroundStyle(DSColors.Text.primary)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(DSColors.Text.tertiary)
+                }
+                .frame(minHeight: 44)
+            }
+        }
     }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: DSSpacing.section) {
-                    if let today = todaysFact, let quiz = today.validQuiz {
-                        // Guess first: the question, then the reveal, then the sourced fact.
-                        if let answer = quizState.answer(for: today) {
-                            NavigationLink(value: today) {
-                                RevealCard(fact: today, quiz: quiz, answer: answer,
-                                           answeredDays: quizState.answeredDays)
-                            }
-                            .buttonStyle(PressableButtonStyle())
-                            .transition(.opacity.combined(with: .scale(scale: 0.98)))
-                        } else {
-                            QuizCard(fact: today, quiz: quiz) { choice in
-                                withAnimation(DSMotion.standard) { quizState.choose(choice, for: today) }
-                            }
+                VStack(alignment: .leading, spacing: DSSpacing.xxl) {
+                    stage
+                        .padding(.top, DSSpacing.lg)
+
+                    // Nothing competes with the question. Once it is answered (or there
+                    // is no question today), two quiet links appear.
+                    if isSettled {
+                        quietLinks
                             .transition(.opacity)
-                        }
-                    } else if let today = todaysFact {
-                        NavigationLink(value: today) {
-                            CardHeroComponent(fact: today)
-                        }
-                        .buttonStyle(PressableButtonStyle())
-                        .accessibilityHint("Opens the full fact and its sources")
-                    } else {
-                        ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
-                                               description: Text("Pull down to check for new facts."))
                     }
-
-                    if WidgetTutorial.shouldShowCard(installedWidgets: installedWidgets, dismissed: tutorialDismissed) {
-                        WidgetTutorialCard(
-                            onOpen: { showingWidgetTutorial = true },
-                            onDismiss: { withAnimation(DSMotion.standard) { tutorialDismissed = true } }
-                        )
-                        .transition(.opacity)
-                    }
-
-                    if let today = todaysFact, !moreFromCategory.isEmpty {
-                        section("More from \(today.categoryName)", facts: moreFromCategory)
-                    }
-                    if !recentlyAdded.isEmpty {
-                        section("Recently Added", facts: recentlyAdded)
-                    }
-                    NavigationLink {
-                        PastFactsView()
-                    } label: {
-                        HStack {
-                            Label("Past facts", systemImage: "calendar")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(DSColors.Text.primary)
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(DSColors.Text.secondary)
-                        }
-                        .padding(DSSpacing.md)
-                        .frame(maxWidth: .infinity)
-                        .dsCard(radius: DSRadius.sm)
-                    }
-                    .buttonStyle(PressableButtonStyle(scale: 0.98))
                 }
                 .readableWidth()
                 .padding(.horizontal, DSSpacing.gutter)
-                .padding(.bottom, DSSpacing.xl)
+                .padding(.bottom, DSSpacing.xxl)
+                .animation(DSMotion.standard, value: quizState.todaysAnswer)
             }
             .background(DSBackground())
             .refreshable {
@@ -152,18 +141,6 @@ struct TodayView: View {
         installedWidgets = count
         if WidgetTutorial.hasUsedWidget(installedWidgets: count) {
             WidgetTutorial.markUsed()
-        }
-    }
-
-    private func section(_ title: String, facts: [Fact]) -> some View {
-        VStack(alignment: .leading, spacing: DSSpacing.sm) {
-            SectionHeader(title: title)
-            ForEach(facts) { fact in
-                NavigationLink(value: fact) {
-                    Card(fact: fact)
-                }
-                .buttonStyle(PressableButtonStyle(scale: 0.98))
-            }
         }
     }
 }

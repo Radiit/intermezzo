@@ -101,6 +101,10 @@ enum DSColors {
         /// Tinted background behind accent elements.
         /// Light: #EAE7FD · Dark: #1E1A3A
         static let tint      = adaptive(light: "EAE7FD", dark: "1E1A3A")
+        /// Text and icons on a filled `primary` (buttons).
+        /// Light: white on #5B4ED4 = 6.0:1 · Dark: #111113 on #8B7CF0 = 5.6:1.
+        /// White on the brighter dark accent would only be 3.4:1 (fails AA).
+        static let onPrimary = adaptive(light: "FFFFFF", dark: "111113")
     }
 
     // MARK: Accent2 — Orange (secondary)
