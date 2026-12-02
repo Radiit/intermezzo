@@ -49,6 +49,29 @@ MIN_QUESTION_WORDS = 6
 MAX_CHOICE_CHARS = 24
 
 
+def image_errors(image) -> List[str]:
+    """Photo of the day: a Wikimedia file with a credit and a reusable licence."""
+    if not isinstance(image, dict):
+        return ["image must be an object"]
+    errors = []
+    url = image.get("url")
+    if not isinstance(url, str) or not re.match(r"https://[a-z.]*wikimedia\.org/", url):
+        errors.append("image.url must be an https wikimedia.org URL")
+    page = image.get("page")
+    if not isinstance(page, str) or not page.startswith("https://"):
+        errors.append("image.page must be an https URL")
+    for key, limit in (("credit", 80), ("license", 40)):
+        value = image.get(key)
+        if not isinstance(value, str) or not value.strip() or len(value) > limit:
+            errors.append(f"image.{key} must be a non-empty string of at most {limit} chars")
+    lic = str(image.get("license", ""))
+    if re.search(r"\bN[CD]\b", lic) or "non-free" in lic.lower():
+        errors.append("image.license must allow reuse with changes (no NC/ND/non-free)")
+    if "licenseUrl" in image and not str(image["licenseUrl"]).startswith("https://"):
+        errors.append("image.licenseUrl must be an https URL")
+    return errors
+
+
 def quiz_errors(quiz) -> List[str]:
     """Rules for the "guess first" question. Keep in sync with Quiz.isValid (FactModel.swift)."""
     if not isinstance(quiz, dict):
@@ -130,6 +153,12 @@ def validate(data: dict) -> List[str]:
                 errors.append(f"{where}.sourceQuote must be a non-empty string of at most {MAX_QUOTE_CHARS} characters")
         if "quiz" in fact:
             errors += [f"{where}.{e}" for e in quiz_errors(fact["quiz"])]
+        if "image" in fact:
+            errors += [f"{where}.{e}" for e in image_errors(fact["image"])]
+        if "imageChecked" in fact:
+            ic = fact["imageChecked"]
+            if not isinstance(ic, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ic):
+                errors.append(f"{where}.imageChecked must be a YYYY-MM-DD date")
         if "quizAttempts" in fact:
             qa = fact["quizAttempts"]
             if not isinstance(qa, int) or isinstance(qa, bool) or not 0 <= qa <= 10:

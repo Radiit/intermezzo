@@ -21,6 +21,7 @@ class MainTests(unittest.TestCase):
             mock.patch.dict(os.environ, {"GITHUB_OUTPUT": self.output_path}),
             # Quizzes have their own tests (test_quiz.py); keep these offline.
             mock.patch.object(g, "make_quiz", lambda *_a, **_k: (None, "skipped in tests")),
+            mock.patch.object(g.images, "find_image", lambda *_a, **_k: (None, "skipped in tests")),
         ]
         for p in patches:
             p.start()
