@@ -81,3 +81,50 @@ struct NotificationPlanTests {
         #expect(items.first?.minute == 30)
     }
 }
+
+@Suite("Notification plan with a question")
+struct NotificationQuizPlanTests {
+    private func quizFact(_ id: String, release: String) -> Fact {
+        var f = Fact(id: id, categoryId: "space-physics", topic: "T", fact: "Octopuses have three hearts. Really.",
+                     deliveredAt: ["\(release)T07:00:00+08:00"], count: 1, sources: [])
+        f.quiz = Quiz(question: "How many hearts does an octopus have?", choices: ["One", "Two", "Three"], answer: 2)
+        return f
+    }
+
+    private func at(_ iso: String, hour: Int) -> (Day, Date) {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "Asia/Makassar")!
+        let d = Day(isoPrefix: iso)!
+        return (d, cal.date(from: DateComponents(year: d.year, month: d.month, day: d.day, hour: hour))!)
+    }
+
+    @Test func aQuestionDayAsksInsteadOfTelling() {
+        let (today, now) = at("2026-12-03", hour: 6)
+        let item = NotificationPlan.plan(facts: [quizFact("q", release: "2026-12-03")],
+                                         categoryNames: ["space-physics": "Space & Physics"],
+                                         today: today, now: now, minutes: 8 * 60, days: 1).first
+        #expect(item?.title == "Today's question")
+        #expect(item?.subtitle == "Space & Physics")
+        #expect(item?.body == "How many hearts does an octopus have?")
+        #expect(item?.choices == ["One", "Two", "Three"])
+        #expect(item?.categoryID == "quiz-2026-12-03")
+    }
+
+    @Test func aFactWithoutQuizHasNoAnswerButtons() {
+        let (today, now) = at("2026-12-03", hour: 6)
+        let plain = Fact(id: "p", categoryId: "space-physics", topic: "T", fact: "A plain fact that is long enough. More.",
+                         deliveredAt: ["2026-12-03T07:00:00+08:00"], count: 1, sources: [])
+        let item = NotificationPlan.plan(facts: [plain], categoryNames: [:], today: today, now: now,
+                                         minutes: 8 * 60, days: 1).first
+        #expect(item?.choices.isEmpty == true)
+        #expect(item?.categoryID == nil)
+        #expect(item?.title == "Fact of the day")
+    }
+
+    @Test func eachQuestionDayGetsItsOwnCategory() {
+        let (today, now) = at("2026-12-03", hour: 6)
+        let items = NotificationPlan.plan(facts: [quizFact("a", release: "2026-12-03"), quizFact("b", release: "2026-12-04")],
+                                          categoryNames: [:], today: today, now: now, minutes: 8 * 60, days: 2)
+        #expect(Set(items.compactMap(\.categoryID)) == ["quiz-2026-12-03", "quiz-2026-12-04"])
+    }
+}

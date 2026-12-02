@@ -22,10 +22,20 @@ public nonisolated struct PlannedNotification: Equatable, Sendable {
     public let title: String
     public let body: String
     public let factID: String
+    /// Category name under the title for questions; empty in statement mode.
+    public var subtitle: String = ""
+    /// Answer buttons (long-press) when the day's fact has a quiz; empty otherwise.
+    public var choices: [String] = []
+
+    /// Notification category for the answer buttons: one per day, because the
+    /// button titles are that day's choices.
+    public var categoryID: String? { choices.isEmpty ? nil : NotificationPlan.quizCategoryPrefix + day.iso }
 }
 
 public nonisolated enum NotificationPlan {
     public static let idPrefix = "daily-"
+    public static let quizCategoryPrefix = "quiz-"
+    public static let choiceActionPrefix = "choice-"
 
     /// The notifications to schedule: one per day for `days` days starting at `today`.
     /// A day with no fact is skipped, and so is today when its time has already passed.
@@ -49,15 +59,18 @@ public nonisolated enum NotificationPlan {
                     year: day.year, month: day.month, day: day.day, hour: hour, minute: minute))
                 if let fire, fire <= now { continue }
             }
-            result.append(PlannedNotification(
-                id: idPrefix + day.iso,
-                day: day,
-                hour: hour,
-                minute: minute,
-                title: categoryNames[fact.categoryId] ?? "Fact of the day",
-                body: preview(of: fact),
-                factID: fact.id
-            ))
+            let category = categoryNames[fact.categoryId] ?? "Fact of the day"
+            if let quiz = fact.validQuiz {
+                // Guess first: ask, don't tell. Long-press shows the three answers.
+                result.append(PlannedNotification(
+                    id: idPrefix + day.iso, day: day, hour: hour, minute: minute,
+                    title: "Today's question", body: quiz.question, factID: fact.id,
+                    subtitle: category, choices: quiz.choices))
+            } else {
+                result.append(PlannedNotification(
+                    id: idPrefix + day.iso, day: day, hour: hour, minute: minute,
+                    title: category, body: preview(of: fact), factID: fact.id))
+            }
         }
         return result
     }
@@ -122,12 +135,25 @@ enum DailyNotifications {
             now: .now,
             minutes: minutes
         )
+        // Answer buttons: one category per question day (titles are that day's choices).
+        let categories = items.compactMap { item -> UNNotificationCategory? in
+            guard let id = item.categoryID else { return nil }
+            let actions = item.choices.enumerated().map { index, choice in
+                UNNotificationAction(identifier: NotificationPlan.choiceActionPrefix + String(index),
+                                     title: choice, options: [])
+            }
+            return UNNotificationCategory(identifier: id, actions: actions, intentIdentifiers: [], options: [])
+        }
+        center.setNotificationCategories(Set(categories))
+
         for item in items {
             let content = UNMutableNotificationContent()
             content.title = item.title
+            content.subtitle = item.subtitle
             content.body = item.body
             content.sound = .default
-            content.userInfo = ["factID": item.factID]
+            content.userInfo = ["factID": item.factID, "day": item.day.iso]
+            if let category = item.categoryID { content.categoryIdentifier = category }
             let trigger = UNCalendarNotificationTrigger(
                 dateMatching: DateComponents(year: item.day.year, month: item.day.month, day: item.day.day,
                                              hour: item.hour, minute: item.minute),
@@ -159,7 +185,21 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, @u
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
-        guard let id = response.notification.request.content.userInfo["factID"] as? String else { return }
+        let info = response.notification.request.content.userInfo
+        guard let id = info["factID"] as? String else { return }
+
+        // An answer button: record it without opening the app. Only today's question counts.
+        let action = response.actionIdentifier
+        if action.hasPrefix(NotificationPlan.choiceActionPrefix),
+           let choice = Int(action.dropFirst(NotificationPlan.choiceActionPrefix.count)) {
+            if info["day"] as? String == Day(.now).iso {
+                let facts = FactStore.released(FactStore.loadBestLocal()?.delivered ?? [])
+                QuizLog.answer(factID: id, choice: choice, facts: facts)
+                await MainActor.run { QuizState.shared.reload() }
+            }
+            return
+        }
+
         await MainActor.run {
             pendingFactID = id
             deliverPending()
