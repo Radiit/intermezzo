@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 19,
+  "version": 20,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -3835,6 +3835,98 @@
         "page": "https://commons.wikimedia.org/wiki/File:Tree.ring.arp.jpg"
       },
       "imageChecked": "2026-12-02"
+    },
+    {
+      "id": "p Pareidolia-phenomenon",
+      "categoryId": "psychology-perception",
+      "topic": "CognitiveBiases/Perception",
+      "fact": "Humans see patterns: faces in objects, like the moon or toast, due to pareidolia.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pareidolia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Common examples include perceived images of animals, faces, or objects in cloud formations; seeing faces in inanimate objects; or lunar pareidolia like the Man in the Moon or the Moon rabbit.",
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg/960px-Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg",
+        "credit": "Merlingenial",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Felsengesicht_von_Dwejra_(Gozo,_Malta).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "enigma-machine-cryptography",
+      "categoryId": "technology-computing",
+      "topic": "ComputerScience/Cryptography",
+      "fact": "The Enigma machine, invented by German engineer Arthur Scherbius, used a complex system of rotors and substitution tables to encrypt messages, and its decryption played a crucial role in Allied victory in WWII.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Many commentators say the flow of Ultra communications intelligence from the decrypting of Enigma, Lorenz, and other ciphers shortened the war substantially and may even have altered its outcome.",
+      "quiz": {
+        "question": "How did Enigma decryption affect WWII outcome?",
+        "choices": [
+          "Lengthened",
+          "Shortened",
+          "No effect"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg/960px-Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg",
+        "credit": "Alessandro Nassiri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "chaitin-omega-number",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/InformationTheory",
+      "fact": "Chaitin's Omega number is a mathematical constant that represents the probability of a random program halting, and its digits are unknowable.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Chaitin%27s_constant",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Each halting probability is a normal and transcendental real number that is not computable, which means that there is no algorithm to compute its digits.",
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
     }
   ],
   "removed": [
