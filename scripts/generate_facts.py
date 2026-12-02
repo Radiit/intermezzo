@@ -376,22 +376,28 @@ from validate_facts import quiz_errors  # noqa: E402  (same rules as the validat
 MAX_FACT_CHARS = 280
 
 QUIZ_PROMPT = """You write ONE multiple-choice question for a daily trivia app, from a FACT and a QUOTE from its source.
+The question appears alone on a phone's Home Screen, so a person who has NOT read the fact must understand exactly what is asked.
 
 Rules:
+- Name the subject in the question. 6 to 16 words, at most 110 characters, ends with "?".
 - Ask about the most surprising part of the fact.
 - The correct answer must be stated in the QUOTE or the FACT, using the same words or number.
-- Exactly 3 choices, each 1-24 characters: short answers (a number, a name, a word or a short phrase). Never a sentence. No periods.
-- The two wrong choices are the same kind of thing as the right one and are clearly wrong according to the fact.
-- The question is at most 110 characters and ends with "?". No trick wording, no "all of the above".
-- Put the correct choice at a random position.
+- Exactly 3 choices, each 1-24 characters: short answers (a number with its unit, a name, a word or a short phrase). Never a sentence. No periods.
+- All three choices use the same format and unit, and the two wrong ones are clearly wrong according to the fact.
+- No trick wording, no "all of the above". Put the correct choice at a random position.
+
+Good: "How many hearts does an octopus have?" -> ["One", "Two", "Three"]
+Good: "Roughly how much would a teaspoon of neutron star weigh on Earth?" -> ["1 ton", "1 million tons", "1 billion tons"]
+Bad: "How many hearts?" (no subject)   Bad: "Who described?" (no subject or object)
+Bad: ["1m", "600 million", "300m"] (mixed units)
 
 Return ONLY JSON: {"question": "...", "choices": ["...", "...", "..."], "answer": <0, 1 or 2>}"""
 
 QUIZ_VERIFY_PROMPT = """You check a trivia question against a FACT and a QUOTE from its source.
-Using ONLY the fact and the quote, which choice answers the question?
-If none of them, or more than one of them, is supported, say so.
+1. Using ONLY the fact and the quote, which choice answers the question? If none of them, or more than one of them, is supported, say so.
+2. Standalone: shown alone without the fact, does the question clearly say what it is about (its subject) and what is asked? Answer false for vague questions like "How many hearts?" or "Who described?".
 
-Return ONLY JSON: {"answer": <0, 1, 2 or null>, "ambiguous": <true or false>, "reason": "<short>"}"""
+Return ONLY JSON: {"answer": <0, 1, 2 or null>, "ambiguous": <true or false>, "standalone": <true or false>, "reason": "<short>"}"""
 
 _STOP = {"the", "a", "an", "of", "and", "or", "in", "on", "to", "for", "by", "with", "at", "its", "it"}
 
@@ -454,6 +460,8 @@ def make_quiz(client: OpenAI, fact_text: str, quote: str) -> Tuple[Optional[dict
     verdict = parse_json(response.choices[0].message.content)
     if verdict.get("ambiguous") or verdict.get("answer") != quiz["answer"]:
         return None, f"quiz rejected by blind check: {verdict.get('reason', '')}"
+    if verdict.get("standalone") is not True:
+        return None, f"quiz rejected: question is not clear on its own ({verdict.get('reason', '')})"
     return quiz, "ok"
 
 

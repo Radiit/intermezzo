@@ -43,12 +43,16 @@ public nonisolated struct Quiz: Codable, Hashable, Sendable {
     }
 
     public static let maxQuestionLength = 110
+    /// The question is shown on its own (widget, notification), so it must name its subject.
+    public static let minQuestionLength = 30
+    public static let minQuestionWords = 6
     public static let maxChoiceLength = 24
 
     /// Same rules as scripts/validate_facts.py. A quiz that breaks them is not shown.
     public var isValid: Bool {
         let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (10...Self.maxQuestionLength).contains(q.count), q.hasSuffix("?") else { return false }
+        guard (Self.minQuestionLength...Self.maxQuestionLength).contains(q.count), q.hasSuffix("?"),
+              q.split(whereSeparator: \.isWhitespace).count >= Self.minQuestionWords else { return false }
         guard choices.count == 3, (0..<3).contains(answer) else { return false }
         let trimmed = choices.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         guard trimmed.allSatisfy({ (1...Self.maxChoiceLength).contains($0.count) && !$0.contains(".") }) else { return false }

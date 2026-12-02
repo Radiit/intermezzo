@@ -44,6 +44,8 @@ FACT_FIELDS = {
 }
 MAX_QUOTE_CHARS = 300
 MAX_QUESTION_CHARS = 110
+MIN_QUESTION_CHARS = 30
+MIN_QUESTION_WORDS = 6
 MAX_CHOICE_CHARS = 24
 
 
@@ -53,9 +55,10 @@ def quiz_errors(quiz) -> List[str]:
         return ["quiz must be an object"]
     errors = []
     question = quiz.get("question")
-    if not isinstance(question, str) or not 10 <= len(question.strip()) <= MAX_QUESTION_CHARS \
-            or not question.strip().endswith("?"):
-        errors.append(f"quiz.question must be 10-{MAX_QUESTION_CHARS} chars and end with '?'")
+    if not isinstance(question, str) or not MIN_QUESTION_CHARS <= len(question.strip()) <= MAX_QUESTION_CHARS \
+            or not question.strip().endswith("?") or len(question.split()) < MIN_QUESTION_WORDS:
+        errors.append(f"quiz.question must be {MIN_QUESTION_CHARS}-{MAX_QUESTION_CHARS} chars, "
+                      f"at least {MIN_QUESTION_WORDS} words, and end with '?' (it is shown on its own)")
     choices = quiz.get("choices")
     if not isinstance(choices, list) or len(choices) != 3 or not all(isinstance(c, str) for c in choices):
         errors.append("quiz.choices must be exactly 3 strings")
