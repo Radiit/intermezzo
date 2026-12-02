@@ -28,6 +28,36 @@ public nonisolated struct FactSource: Codable, Hashable, Sendable {
     public let publicationYear: String?
 }
 
+/// A 3-option question about a fact ("guess first"). Options are short answers,
+/// never statements, so nothing false is ever shown as a claim.
+public nonisolated struct Quiz: Codable, Hashable, Sendable {
+    public let question: String
+    public let choices: [String]
+    /// Index into `choices` of the correct option.
+    public let answer: Int
+
+    public init(question: String, choices: [String], answer: Int) {
+        self.question = question
+        self.choices = choices
+        self.answer = answer
+    }
+
+    public static let maxQuestionLength = 110
+    public static let maxChoiceLength = 24
+
+    /// Same rules as scripts/validate_facts.py. A quiz that breaks them is not shown.
+    public var isValid: Bool {
+        let q = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard (10...Self.maxQuestionLength).contains(q.count), q.hasSuffix("?") else { return false }
+        guard choices.count == 3, (0..<3).contains(answer) else { return false }
+        let trimmed = choices.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        guard trimmed.allSatisfy({ (1...Self.maxChoiceLength).contains($0.count) && !$0.contains(".") }) else { return false }
+        return Set(trimmed.map { $0.lowercased() }).count == 3
+    }
+
+    public var correctChoice: String { choices[answer] }
+}
+
 public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     public let id: String
     public let categoryId: String
@@ -45,10 +75,18 @@ public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     public var sourceQuote: String? = nil
     /// "YYYY-MM-DD" (UTC) of the last source check. nil = never checked.
     public var checkedAt: String? = nil
+    /// The day's question. nil = statement mode (no quiz yet, or it failed its check).
+    public var quiz: Quiz? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
-        case sourceQuote, checkedAt
+        case sourceQuote, checkedAt, quiz
+    }
+
+    /// The quiz only when it passes every rule; anything else falls back to statement mode.
+    public var validQuiz: Quiz? {
+        guard let quiz, quiz.isValid else { return nil }
+        return quiz
     }
 
     /// Day of the last source check, for display.

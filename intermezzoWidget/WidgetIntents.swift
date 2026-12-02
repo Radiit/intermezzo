@@ -47,3 +47,26 @@ struct ToggleBookmarkIntent: AppIntent {
         return .result()
     }
 }
+
+/// Answer today's question from the widget ("guess first"). Only today's fact can
+/// be answered, and only once; a tap on a stale widget after midnight is ignored.
+struct AnswerQuizIntent: AppIntent {
+    static var title: LocalizedStringResource { "Answer Today's Question" }
+    static var description: IntentDescription { "Answers today's Intermezzo question." }
+    static var isDiscoverable: Bool { false }
+
+    @Parameter(title: "Fact ID") var factID: String
+    @Parameter(title: "Choice", default: 0) var choice: Int
+
+    init() {}
+    init(factID: String, choice: Int) {
+        self.factID = factID
+        self.choice = choice
+    }
+
+    func perform() async throws -> some IntentResult {
+        let facts = FactStore.loadBestLocal()?.delivered ?? []
+        QuizLog.answer(factID: factID, choice: choice, facts: FactStore.released(facts))
+        return .result()
+    }
+}
