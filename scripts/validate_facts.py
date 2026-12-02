@@ -130,6 +130,10 @@ def validate(data: dict) -> List[str]:
                 errors.append(f"{where}.sourceQuote must be a non-empty string of at most {MAX_QUOTE_CHARS} characters")
         if "quiz" in fact:
             errors += [f"{where}.{e}" for e in quiz_errors(fact["quiz"])]
+        if "quizAttempts" in fact:
+            qa = fact["quizAttempts"]
+            if not isinstance(qa, int) or isinstance(qa, bool) or not 0 <= qa <= 10:
+                errors.append(f"{where}.quizAttempts must be an int 0-10")
         if "quizChecked" in fact:
             qc = fact["quizChecked"]
             if not isinstance(qc, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", qc):
