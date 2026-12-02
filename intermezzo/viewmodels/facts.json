@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 17,
+  "version": 18,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2477,7 +2477,7 @@
       "id": "ulam-spiral-patterns",
       "categoryId": "mathematics-logic",
       "topic": "Mathematics/NumberTheory",
-      "fact": "The Ulam spiral, a mathematical curiosity discovered by Stanislaw Ulam in 1963, reveals intriguing patterns when prime numbers are marked on a grid of integers arranged in a spiral pattern. This spiral displays a surprising tendency for prime numbers to cluster along certain diagonals, a phenomenon not fully understood to this day. The Ulam spiral has been extensively studied, yet its properties and the reasons behind the observed patterns remain a subject of ongoing research and fascination in number theory. The discovery of the Ulam spiral has also led to the identification of other spiral patterns in mathematics, such as the Sackur-Tetrode equation in thermodynamics.",
+      "fact": "The Ulam spiral, a mathematical curiosity discovered by Stanislaw Ulam in 1963, reveals intriguing patterns when prime numbers are marked on a grid of integers arranged in a spiral pattern. This spiral displays a surprising tendency for prime numbers to cluster along certain diagonals, a phenomenon not fully understood to this day. The Ulam spiral has been extensively studied, yet its properties and the reasons behind the observed patterns remain a subject of ongoing research and fascination in number theory.",
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Ulam_spiral",
