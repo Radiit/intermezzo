@@ -11,10 +11,17 @@ struct CardHeroComponent: View {
     let fact: Fact
 
     static let minHeight: CGFloat = 260
+    /// Line budgets for the teaser (they scale with Dynamic Type, since they count lines).
+    static let hookLines = 3
+    static let bodyLines = 3
+    static let textOnlyLines = 6
 
     var body: some View {
             VStack(alignment: .leading, spacing: DSSpacing.md) {
                 // Hook + body: one clear entry point instead of a uniform wall of text.
+                // The hero is a teaser, not the article: it is clamped so one fact never
+                // fills the screen (older facts run to ~600 characters). The full text is
+                // one tap away in FactDetailView, and VoiceOver reads all of it here.
                 let parts = fact.hookAndBody
                 VStack(alignment: .leading, spacing: DSSpacing.sm) {
                     if let hook = parts.hook {
@@ -22,15 +29,19 @@ struct CardHeroComponent: View {
                             .font(.system(.title, design: .serif, weight: .bold))
                             .tracking(-0.5)
                             .foregroundStyle(.white)
+                            .lineLimit(Self.hookLines)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Text(parts.body)
                         .font(parts.hook == nil ? DSType.heroFact : .system(.body, design: .serif))
                         .foregroundStyle(.white.opacity(parts.hook == nil ? 1 : 0.82))
                         .lineSpacing(4)
+                        .lineLimit(parts.hook == nil ? Self.textOnlyLines : Self.bodyLines)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .multilineTextAlignment(.leading)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(fact.fact)
 
                 Spacer(minLength: 0)
 
