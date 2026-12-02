@@ -40,7 +40,11 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 
 ## Next (v2: question of the day)
 
-- [ ] Review `ideation/v2/03-spec.md` (guess-first loop). Builder feedback 2026-12-01: ignores the notification, has the widget but doesn't read it; "guess first" would bring him back.
+- [x] Spec reviewed and built (2026-12-03): quiz in data + pipeline (#1), shared answer log + widget intent (#2), widget asks/answers (#3), Today question card + reveal (#4), notification asks with long-press answers (#5). Pipeline parts are on `main`; app parts are committed locally, not pushed.
+- [ ] Quiz backfill: running daily 03:00 UTC (25 facts/run, 2 tries each, up to 3 days per fact). First real run showed vague questions; fixed with a stricter prompt + standalone check (yield then 3/10, retries added). Watch the yield; target >= 80% of facts with a quiz.
+- [ ] Not verified yet: the widget answer buttons and the notification long-press answers on a real device (#3, #5). The app flow was checked in the simulator.
+- [ ] #6 Dogfood week: builder >= 5/7 days, 3 friends >= 4/7. If it fails, re-run office hours; do not add features.
+- [ ] Small copy follow-up: the "Add the widget" card still says "See today's fact"; it could say "Answer today's question".
 
 ## Deferred
 
