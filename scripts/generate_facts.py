@@ -424,14 +424,32 @@ def quiz_code_check(quiz: dict, fact_text: str, quote: str) -> Tuple[bool, str]:
     return True, "ok"
 
 
+QUIZ_TRIES_PER_RUN = 2    # a rejected quiz gets one more try, told why it was rejected
+MAX_QUIZ_ATTEMPTS = 3     # runs (days) a fact is tried before it stays in statement mode
+
+
 def make_quiz(client: OpenAI, fact_text: str, quote: str) -> Tuple[Optional[dict], str]:
-    """Write and check a quiz. Returns (quiz or None, note). API errors propagate."""
+    """Write and check a quiz, retrying once with the rejection reason.
+    Returns (quiz or None, note). API errors propagate."""
+    feedback = ""
+    note = "quiz rejected"
+    for _ in range(QUIZ_TRIES_PER_RUN):
+        quiz, note = _make_quiz_once(client, fact_text, quote, feedback)
+        if quiz:
+            return quiz, note
+        feedback = note
+    return None, note
+
+
+def _make_quiz_once(client: OpenAI, fact_text: str, quote: str, feedback: str) -> Tuple[Optional[dict], str]:
+    retry = (f"\n\nYOUR PREVIOUS QUESTION WAS REJECTED: {feedback}\nWrite a different, better one."
+             if feedback else "")
     response = chat(
         client,
         model=MODEL,
         messages=[
             {"role": "system", "content": QUIZ_PROMPT},
-            {"role": "user", "content": f"FACT:\n{fact_text}\n\nQUOTE:\n{quote or '(none)'}"},
+            {"role": "user", "content": f"FACT:\n{fact_text}\n\nQUOTE:\n{quote or '(none)'}{retry}"},
         ],
         response_format={"type": "json_object"},
         temperature=0.4,
@@ -476,6 +494,7 @@ def attach_quiz(client: OpenAI, fact: dict) -> str:
     else:
         fact.pop("quiz", None)
     fact["quizChecked"] = today_utc()
+    fact["quizAttempts"] = int(fact.get("quizAttempts", 0)) + 1
     return note
 
 

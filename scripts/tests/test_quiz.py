@@ -90,31 +90,45 @@ class MakeQuizTests(unittest.TestCase):
         self.assertEqual(note, "ok")
 
     def test_rejected_when_not_standalone(self):
-        quiz, note = g.make_quiz(self.client(GOOD, {"answer": 2, "ambiguous": False, "standalone": False}), FACT, QUOTE)
+        verdict = {"answer": 2, "ambiguous": False, "standalone": False}
+        quiz, note = g.make_quiz(self.client(GOOD, verdict, GOOD, verdict), FACT, QUOTE)
         self.assertIsNone(quiz)
         self.assertIn("not clear on its own", note)
 
     def test_rejected_when_blind_check_disagrees(self):
-        quiz, note = g.make_quiz(self.client(GOOD, {"answer": 1, "ambiguous": False}), FACT, QUOTE)
+        verdict = {"answer": 1, "ambiguous": False, "standalone": True}
+        quiz, note = g.make_quiz(self.client(GOOD, verdict, GOOD, verdict), FACT, QUOTE)
         self.assertIsNone(quiz)
         self.assertIn("blind check", note)
 
     def test_rejected_when_ambiguous(self):
-        quiz, _ = g.make_quiz(self.client(GOOD, {"answer": 2, "ambiguous": True}), FACT, QUOTE)
+        verdict = {"answer": 2, "ambiguous": True, "standalone": True}
+        quiz, _ = g.make_quiz(self.client(GOOD, verdict, GOOD, verdict), FACT, QUOTE)
         self.assertIsNone(quiz)
 
-    def test_code_check_runs_before_the_second_call(self):
-        client = self.client({**GOOD, "choices": ["One", "Two", "Nine"]})
+    def test_code_check_runs_before_the_blind_check(self):
+        bad = {**GOOD, "choices": ["One", "Two", "Nine"]}
+        client = self.client(bad, bad)  # both tries fail the code check: no verify calls
         quiz, note = g.make_quiz(client, FACT, QUOTE)
         self.assertIsNone(quiz)
-        self.assertEqual(client.chat.completions.create.call_count, 1)
+        self.assertEqual(client.chat.completions.create.call_count, 2)
+
+    def test_retry_is_told_why_and_can_succeed(self):
+        bad = {**GOOD, "question": "How many hearts?"}
+        client = self.client(bad, GOOD, {"answer": 2, "ambiguous": False, "standalone": True})
+        quiz, note = g.make_quiz(client, FACT, QUOTE)
+        self.assertEqual(quiz, GOOD)
+        retry_messages = client.chat.completions.create.call_args_list[1].kwargs["messages"]
+        self.assertIn("REJECTED", retry_messages[1]["content"])
 
     def test_attach_quiz_records_the_attempt_even_on_failure(self):
         fact = make_fact("a", fact=FACT, sourceQuote=QUOTE)
         with mock.patch.object(g, "make_quiz", lambda *_a, **_k: (None, "quiz rejected: x")):
             g.attach_quiz(object(), fact)
+            g.attach_quiz(object(), fact)
         self.assertNotIn("quiz", fact)
         self.assertRegex(fact["quizChecked"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(fact["quizAttempts"], 2)
 
 
 class GeneratorLengthTests(unittest.TestCase):
@@ -132,12 +146,16 @@ class GeneratorLengthTests(unittest.TestCase):
 class QuizModeTests(unittest.TestCase):
     def setUp(self):
         facts = [make_fact("no-quote"), make_fact("with-quote", sourceQuote=QUOTE, fact=FACT),
-                 make_fact("done", quizChecked="2026-12-01")]
+                 make_fact("done", quizChecked="2026-12-01", quizAttempts=3),
+                 make_fact("has-quiz", quiz=GOOD, quizChecked="2026-12-01", quizAttempts=1)]
         self.path = write_facts_file(make_data(facts))
         out = tempfile.NamedTemporaryFile("w", delete=False)
         out.close()
+        def no_network(*_a, **_k):
+            raise AssertionError("tests must not call the model")
         for p in (mock.patch.object(g, "FACTS_FILE", self.path), mock.patch.object(g, "API_KEY", "k"),
-                  mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out.name})):
+                  mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out.name}),
+                  mock.patch.object(g, "make_quiz", no_network)):
             p.start()
             self.addCleanup(p.stop)
 
@@ -146,6 +164,13 @@ class QuizModeTests(unittest.TestCase):
             facts = json.load(fh)["delivered"]
         self.assertEqual([f["id"] for f in qf.pick_facts(facts, 5)], ["with-quote", "no-quote"])
         self.assertEqual(len(qf.pick_facts(facts, 1)), 1)
+
+    def test_failed_facts_are_retried_on_later_days_only(self):
+        tried_today = make_fact("t", quizChecked="2026-12-03", quizAttempts=1)
+        tried_before = make_fact("b", quizChecked="2026-12-02", quizAttempts=2)
+        legacy = make_fact("l", quizChecked="2026-12-01")  # before quizAttempts existed: counts as 1
+        picked = [f["id"] for f in qf.pick_facts([tried_today, tried_before, legacy], 5, today="2026-12-03")]
+        self.assertEqual(picked, ["l", "b"])
 
     def test_run_adds_quiz_and_never_touches_fact_text(self):
         def fake_make(_client, fact_text, quote):
@@ -160,10 +185,11 @@ class QuizModeTests(unittest.TestCase):
         self.assertNotIn("quiz", by_id["no-quote"])
         self.assertIn("quizChecked", by_id["no-quote"])
         self.assertEqual(by_id["done"]["quizChecked"], "2026-12-01")
+        self.assertEqual(by_id["with-quote"]["quizAttempts"], 1)
         self.assertEqual(data["version"], 2)
 
     def test_nothing_due_is_a_quiet_success(self):
-        data = make_data([make_fact("done", quizChecked="2026-12-01")])
+        data = make_data([make_fact("done", quizChecked="2026-12-01", quizAttempts=3)])
         with mock.patch.object(g, "FACTS_FILE", write_facts_file(data)):
             qf.main([])  # must not raise
 

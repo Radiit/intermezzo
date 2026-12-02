@@ -3,9 +3,9 @@
 Intermezzo — Quiz backfill ("guess first")
 ==========================================
 Adds a checked 3-option question to existing facts that don't have one yet.
-Facts with a verified source quote go first. Every fact it tries gets
-`quizChecked` (today's date), whether or not a quiz passed, so a fact is never
-retried forever. Fact text, sources and quotes are never changed.
+Facts with a verified source quote go first. Every attempt sets `quizChecked`
+(today) and increments `quizAttempts`; a fact is tried on up to 3 different days,
+then stays in statement mode. Fact text, sources and quotes are never changed.
 
 Runs daily (facts.yml, mode `quiz`); does nothing once every fact was tried.
 
@@ -23,13 +23,18 @@ from openai import OpenAI
 
 import generate_facts as g
 
-DEFAULT_LIMIT = 40
+DEFAULT_LIMIT = 25  # up to 4 calls per fact (2 tries x write + check); the Worker cap is 120/day
 
 
-def pick_facts(facts: List[dict], limit: int) -> List[dict]:
-    """Facts never tried, verified ones (with a quote) first, in file order."""
-    due = [f for f in facts if not f.get("quizChecked")]
-    due.sort(key=lambda f: 0 if f.get("sourceQuote") else 1)
+def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None) -> List[dict]:
+    """Facts without a quiz that have attempts left and were not tried today.
+    Verified ones (with a quote) first, then the fewest attempts, in file order."""
+    today = today or g.today_utc()
+    due = [f for f in facts
+           if not f.get("quiz")
+           and int(f.get("quizAttempts", 1 if f.get("quizChecked") else 0)) < g.MAX_QUIZ_ATTEMPTS
+           and f.get("quizChecked") != today]
+    due.sort(key=lambda f: (0 if f.get("sourceQuote") else 1, int(f.get("quizAttempts", 0))))
     return due[:limit]
 
 
