@@ -1,186 +1,445 @@
 import SwiftUI
+import UIKit
 
-// The Today screen is one calm stage: today's question, then its answer.
-// No cards, no wall of text. A small dithered swatch carries the category
-// color; the type does the rest. The full fact and its sources live one tap
-// away in FactDetailView.
+// Today is a daily ritual, in the spirit of a newspaper's games page: one
+// question, tactile tiles, a reveal worth waiting for, and a reason to come
+// back tomorrow. Intermezzo's own identity carries it: Mezzo (the glasses
+// mascot from the splash), the category dither, and New York serif.
 
-// MARK: - Shared pieces
+// MARK: - Edition
 
-/// "TODAY'S QUESTION · LIFE & BIOLOGY" with the category's dither swatch.
-private struct StageEyebrow: View {
-    let fact: Fact
-    let label: String
+enum Edition {
+    /// No. 1 is the first day of the daily question.
+    static let firstDay = Day(year: 2026, month: 11, day: 28)
+
+    static func number(for day: Day) -> Int { max(1, day.days(since: firstDay) + 1) }
+
+    static func line(for day: Day) -> String {
+        let date = day.date()?.formatted(.dateTime.weekday(.wide).day().month(.wide)) ?? day.iso
+        return "No. \(number(for: day)) · \(date)"
+    }
+}
+
+// MARK: - Mezzo
+
+/// The mascot on a dithered badge. When `playToken` changes it plays the end of
+/// the splash animation once (the eyes look around), then rests on the final pose.
+struct MezzoBadge: View {
+    let color: Color
+    var size: CGFloat = 28
+    var playToken: Int = 0
+
+    @State private var started: Date?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let frames = 40...78
+    private static let fps = 30.0
+    private static var cache: [Int: UIImage] = [:]
+
+    private static func image(_ index: Int) -> UIImage? {
+        if let hit = cache[index] { return hit }
+        let name = String(format: "splash_%04d", index)
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png"),
+              let image = UIImage(contentsOfFile: url.path) else { return nil }
+        cache[index] = image
+        return image
+    }
 
     var body: some View {
-        HStack(spacing: DSSpacing.xs) {
-            DitherTile(color: fact.color, size: 14)
-            Text("\(label) · \(fact.categoryName)")
-                .font(DSType.eyebrow)
-                .tracking(DSType.eyebrowTracking)
-                .textCase(.uppercase)
-                .foregroundStyle(DSColors.Text.secondary)
-                .lineLimit(2)
+        TimelineView(.animation(paused: started == nil)) { context in
+            let index = frameIndex(at: context.date)
+            ZStack {
+                DitherFill(color: color)
+                if let image = Self.image(index) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .interpolation(.medium)
+                        .scaledToFit()
+                        .padding(size * 0.08)
+                }
+            }
+            .frame(width: size, height: size)
+            .clipShape(Circle())
         }
+        .onChange(of: playToken) {
+            guard !reduceMotion else { return }
+            started = .now
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func frameIndex(at date: Date) -> Int {
+        guard let started else { return Self.frames.upperBound }
+        let frame = Self.frames.lowerBound + Int(date.timeIntervalSince(started) * Self.fps)
+        if frame >= Self.frames.upperBound {
+            DispatchQueue.main.async { self.started = nil }
+            return Self.frames.upperBound
+        }
+        return frame
+    }
+}
+
+/// Toolbar masthead: Mezzo + wordmark.
+struct Masthead: View {
+    var body: some View {
+        HStack(spacing: 8) {
+            MezzoBadge(color: DSColors.Accent.primary, size: 26)
+            Text("Intermezzo")
+                .font(.system(.title3, design: .serif, weight: .bold))
+                .foregroundStyle(DSColors.Text.primary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Intermezzo")
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+// MARK: - Tiles
+
+private let tileRadius: CGFloat = 14
+private let tileDepth: CGFloat = 4
+
+/// A tile with a solid edge under it, so it reads as something you can press.
+private struct TileFace<Label: View>: View {
+    let fill: Color
+    let edge: Color
+    var height: CGFloat = 62
+    var pressed = false
+    @ViewBuilder var label: Label
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: tileRadius, style: .continuous)
+                .fill(edge)
+                .offset(y: tileDepth)
+            label
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(fill, in: RoundedRectangle(cornerRadius: tileRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: tileRadius, style: .continuous)
+                    .strokeBorder(DSColors.border, lineWidth: 1))
+                .offset(y: pressed ? tileDepth : 0)
+        }
+        .padding(.bottom, tileDepth)
+    }
+}
+
+private struct TactileButtonStyle: ButtonStyle {
+    let fill: Color
+    let edge: Color
+    var height: CGFloat = 62
+
+    func makeBody(configuration: Configuration) -> some View {
+        TileFace(fill: fill, edge: edge, height: height, pressed: configuration.isPressed) {
+            configuration.label
+        }
+        .animation(.spring(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+/// Flips around the horizontal axis; shows `back` once past 90°.
+private struct FlipTile<Front: View, Back: View>: View, Animatable {
+    var angle: Double
+    let front: Front
+    let back: Back
+
+    var animatableData: Double {
+        get { angle }
+        set { angle = newValue }
+    }
+
+    init(angle: Double, @ViewBuilder front: () -> Front, @ViewBuilder back: () -> Back) {
+        self.angle = angle
+        self.front = front()
+        self.back = back()
+    }
+
+    var body: some View {
+        ZStack {
+            if angle < 90 {
+                front
+            } else {
+                back.rotation3DEffect(.degrees(180), axis: (x: 1, y: 0, z: 0))
+            }
+        }
+        .rotation3DEffect(.degrees(angle), axis: (x: 1, y: 0, z: 0), perspective: 0.4)
+    }
+}
+
+private func tileText(_ text: String, color: Color) -> some View {
+    Text(text.uppercased())
+        .font(.system(.headline, design: .default, weight: .heavy))
+        .tracking(0.8)
+        .foregroundStyle(color)
+        .multilineTextAlignment(.center)
+        .lineLimit(2)
+        .minimumScaleFactor(0.8)
+        .padding(.horizontal, DSSpacing.md)
+}
+
+// MARK: - Pieces
+
+private struct EditionLine: View {
+    let day: Day
+    var body: some View {
+        Text(Edition.line(for: day))
+            .font(.footnote.weight(.semibold))
+            .tracking(0.6)
+            .textCase(.uppercase)
+            .foregroundStyle(DSColors.Text.secondary)
+    }
+}
+
+/// The category as a small dithered chip, Connections-style.
+private struct CategoryChip: View {
+    let fact: Fact
+    var body: some View {
+        Text(fact.categoryName)
+            .font(.caption.weight(.heavy))
+            .tracking(0.6)
+            .textCase(.uppercase)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(DitherFill(color: fact.color).clipShape(Capsule()))
+    }
+}
+
+/// Played · Right · next question countdown.
+private struct RitualStats: View {
+    let played: Int
+    let right: Int
+    let today: Day
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            stat("\(played)", "Played")
+            stat("\(right)", "Right")
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                stat(countdown(from: context.date), "Next question")
+            }
+        }
+        .padding(.vertical, DSSpacing.md)
+        .overlay(alignment: .top) { Divider() }
+        .overlay(alignment: .bottom) { Divider() }
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(.system(.title2, design: .rounded, weight: .bold))
+                .monospacedDigit()
+                .foregroundStyle(DSColors.Text.primary)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(DSColors.Text.secondary)
+        }
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
-}
 
-/// The one strong action on the stage ("Read why", "Read more").
-private struct StagePrimaryButton: View {
-    let title: String
-
-    var body: some View {
-        HStack(spacing: DSSpacing.xs) {
-            Text(title)
-            Image(systemName: "chevron.right").imageScale(.small)
-        }
-        .font(.body.weight(.semibold))
-        .foregroundStyle(DSColors.Accent.onPrimary)
-        .frame(maxWidth: .infinity, minHeight: 52)
-        .background(DSColors.Accent.primary, in: Capsule())
+    private func countdown(from now: Date) -> String {
+        let midnight = Calendar.current.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0),
+                                                 matchingPolicy: .nextTime) ?? now
+        let s = max(0, Int(midnight.timeIntervalSince(now)))
+        return String(format: "%d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60)
     }
 }
 
-private struct DaysAnswered: View {
-    let days: Int
+private struct SourceCheckLine: View {
+    let fact: Fact
     var body: some View {
-        if days > 0 {
-            Text(days == 1 ? "1 day answered" : "\(days) days answered")
-                .font(.footnote)
-                .foregroundStyle(DSColors.Text.tertiary)
+        if let source = fact.sources?.first {
+            let domain = source.domain.hasPrefix("www.") ? String(source.domain.dropFirst(4)) : source.domain
+            Label {
+                Text(fact.sourceVerified == true ? "Checked against \(domain)" : "Source: \(domain)")
+            } icon: {
+                Image(systemName: fact.sourceVerified == true ? "checkmark.seal.fill" : "link")
+            }
+            .font(.footnote)
+            .foregroundStyle(DSColors.Text.secondary)
         }
     }
 }
 
-// MARK: - Question
+private struct StoryButtons: View {
+    let fact: Fact
+    let shareText: String
+    var title = "The full story"
 
-struct TodayQuestionStage: View {
+    var body: some View {
+        HStack(spacing: DSSpacing.sm) {
+            NavigationLink(value: fact) {
+                tileText(title, color: DSColors.onInverse)
+            }
+            .buttonStyle(TactileButtonStyle(fill: DSColors.inverseFill, edge: DSColors.Text.tertiary, height: 54))
+            .accessibilityHint("Opens the full fact and its sources")
+
+            ShareLink(item: shareText) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(DSColors.Text.primary)
+            }
+            .buttonStyle(TactileButtonStyle(fill: DSColors.Surface.secondary, edge: DSColors.borderStrong, height: 54))
+            .frame(width: 64)
+            .accessibilityLabel("Share")
+        }
+    }
+}
+
+// MARK: - The question and its reveal
+
+struct TodayQuizStage: View {
     let fact: Fact
     let quiz: Quiz
-    let answeredDays: Int
+    let answer: QuizAnswer?
+    let played: Int
+    let right: Int
     var onAnswer: (Int) -> Void
+
+    @State private var flipped = false
+    @State private var showReveal = false
+    @State private var mezzoToken = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var today: Day { Day(.now) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
-            StageEyebrow(fact: fact, label: "Today's question")
+            VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                EditionLine(day: today)
+                CategoryChip(fact: fact)
+            }
 
             Text(quiz.question)
-                .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                .tracking(DSType.displayTracking)
+                .font(.system(.largeTitle, design: .serif, weight: .bold))
+                .tracking(-0.4)
                 .foregroundStyle(DSColors.Text.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
 
-            VStack(spacing: DSSpacing.sm) {
-                ForEach(Array(quiz.choices.enumerated()), id: \.offset) { index, choice in
-                    Button {
-                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        onAnswer(index)
-                    } label: {
-                        HStack {
-                            Text(choice)
-                                .font(.title3.weight(.medium))
-                                .foregroundStyle(DSColors.Text.primary)
-                                .multilineTextAlignment(.leading)
-                            Spacer(minLength: DSSpacing.sm)
-                            Image(systemName: "circle")
-                                .font(.title3)
-                                .foregroundStyle(DSColors.Text.tertiary)
-                        }
-                        .padding(.horizontal, DSSpacing.lg)
-                        .frame(maxWidth: .infinity, minHeight: 60)
-                        .background(DSColors.Surface.primary,
-                                    in: RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous)
-                            .strokeBorder(DSColors.border, lineWidth: 1))
-                    }
-                    .buttonStyle(PressableButtonStyle(scale: 0.98))
-                    .accessibilityLabel("Answer: \(choice)")
-                }
-            }
-
-            DaysAnswered(days: answeredDays)
-        }
-    }
-}
-
-// MARK: - Answer
-
-struct TodayAnswerStage: View {
-    let fact: Fact
-    let quiz: Quiz
-    let answer: QuizAnswer
-    let answeredDays: Int
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: DSSpacing.lg) {
-            StageEyebrow(fact: fact, label: "Today's question")
-
-            Label {
-                Text(answer.correct ? "Right" : "Not quite")
-            } icon: {
-                Image(systemName: answer.correct ? "checkmark.circle.fill" : "lightbulb.fill")
-                    .foregroundStyle(answer.correct ? DSColors.Accent3.primary : DSColors.Accent2.primary)
-            }
-            .font(.title3.weight(.semibold))
-            .foregroundStyle(DSColors.Text.primary)
-
-            Text(quiz.question)
-                .font(.system(.title2, design: .serif, weight: .semibold))
-                .foregroundStyle(DSColors.Text.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            // The choices again, now showing the answer and what you picked.
             VStack(spacing: DSSpacing.xs) {
                 ForEach(Array(quiz.choices.enumerated()), id: \.offset) { index, choice in
-                    revealedRow(choice, isAnswer: index == quiz.answer, isYours: index == answer.choice)
+                    FlipTile(angle: flipped ? 180 : 0) {
+                        Button {
+                            choose(index)
+                        } label: {
+                            tileText(choice, color: DSColors.Text.primary)
+                        }
+                        .buttonStyle(TactileButtonStyle(fill: DSColors.Surface.primary, edge: DSColors.borderStrong))
+                        .disabled(answer != nil)
+                        .accessibilityLabel("Answer: \(choice)")
+                    } back: {
+                        revealedTile(choice, index: index)
+                    }
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.45).delay(Double(index) * 0.14),
+                               value: flipped)
                 }
             }
 
-            // One short line, the surprise. The rest is behind "Read why".
-            Text(fact.hookAndBody.hook ?? fact.fact)
-                .font(.system(.title3, design: .serif))
-                .foregroundStyle(DSColors.Text.primary)
-                .lineLimit(3)
-
-            NavigationLink(value: fact) {
-                StagePrimaryButton(title: "Read why")
+            if showReveal, let answer {
+                reveal(answer)
+                    .transition(.opacity.combined(with: .offset(y: 8)))
             }
-            .buttonStyle(PressableButtonStyle(scale: 0.98))
-            .accessibilityHint("Opens the full fact and its sources")
-
-            DaysAnswered(days: answeredDays)
+        }
+        .onAppear {
+            // Already answered (here, on the widget or from a notification): no replay.
+            var quiet = Transaction()
+            quiet.disablesAnimations = true
+            withTransaction(quiet) {
+                flipped = answer != nil
+                showReveal = answer != nil
+            }
+        }
+        .onChange(of: answer) { _, new in
+            // An answer that arrives from elsewhere while the screen is open.
+            guard new != nil, !flipped else { return }
+            runReveal()
         }
     }
 
-    private func revealedRow(_ choice: String, isAnswer: Bool, isYours: Bool) -> some View {
-        HStack(spacing: DSSpacing.sm) {
-            Text(choice)
-                .font(.body.weight(isAnswer ? .semibold : .regular))
-                .foregroundStyle(isAnswer ? DSColors.Text.primary : DSColors.Text.tertiary)
-            Spacer(minLength: DSSpacing.sm)
-            if isYours && !isAnswer {
-                Text("Your answer").font(.footnote).foregroundStyle(DSColors.Text.tertiary)
-            }
-            if isAnswer {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(DSColors.Accent3.primary)
-            }
+    private func choose(_ index: Int) {
+        guard answer == nil else { return }
+        let correct = index == quiz.answer
+        UINotificationFeedbackGenerator().notificationOccurred(correct ? .success : .warning)
+        onAnswer(index)
+        runReveal()
+    }
+
+    private func runReveal() {
+        flipped = true
+        let wait = reduceMotion ? 0 : 0.75
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+            withAnimation(.spring(duration: 0.45)) { showReveal = true }
+            mezzoToken += 1
         }
-        .padding(.horizontal, DSSpacing.lg)
-        .frame(maxWidth: .infinity, minHeight: 48)
-        .background(isAnswer ? DSColors.Accent3.tint : Color.clear,
-                    in: RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(isAnswer ? "\(choice), the answer" : (isYours ? "\(choice), your answer" : choice))
+    }
+
+    @ViewBuilder
+    private func revealedTile(_ choice: String, index: Int) -> some View {
+        let isAnswer = index == quiz.answer
+        let isYours = index == answer?.choice
+        if isAnswer {
+            TileFace(fill: .clear, edge: fact.color.mix(with: .black, by: 0.55)) {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark").font(.headline.weight(.heavy))
+                    tileText(choice, color: .white)
+                }
+                .foregroundStyle(.white)
+            }
+            .background(alignment: .top) {
+                DitherFill(color: fact.color)
+                    .clipShape(RoundedRectangle(cornerRadius: tileRadius, style: .continuous))
+                    .padding(.bottom, tileDepth)
+            }
+            .accessibilityLabel("\(choice), the answer")
+        } else if isYours {
+            TileFace(fill: DSColors.Text.tertiary, edge: DSColors.Text.secondary) {
+                tileText(choice, color: DSColors.onInverse)
+            }
+            .accessibilityLabel("\(choice), your answer")
+        } else {
+            TileFace(fill: DSColors.Background.secondary, edge: DSColors.border) {
+                tileText(choice, color: DSColors.Text.tertiary)
+            }
+            .accessibilityLabel(choice)
+        }
+    }
+
+    private func reveal(_ answer: QuizAnswer) -> some View {
+        VStack(alignment: .leading, spacing: DSSpacing.md) {
+            HStack(spacing: DSSpacing.sm) {
+                MezzoBadge(color: fact.color, size: 44, playToken: mezzoToken)
+                Text(answer.correct ? "You knew it." : "Now you know.")
+                    .font(.system(.title3, design: .serif, weight: .bold).italic())
+                    .foregroundStyle(DSColors.Text.primary)
+            }
+
+            Text(fact.hookAndBody.hook ?? TodayFactStage.leadSentence(of: fact))
+                .font(.system(.title2, design: .serif, weight: .semibold))
+                .foregroundStyle(DSColors.Text.primary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            SourceCheckLine(fact: fact)
+
+            StoryButtons(fact: fact, shareText: shareText(answer))
+
+            RitualStats(played: played, right: right, today: today)
+                .padding(.top, DSSpacing.sm)
+        }
+    }
+
+    private func shareText(_ answer: QuizAnswer) -> String {
+        let mark = answer.correct ? "✅" : "💡"
+        return "Intermezzo No. \(Edition.number(for: today)) \(mark)\n\(quiz.question)\nOne question a day, with its source."
     }
 }
 
-// MARK: - Fact (no question yet)
+// MARK: - A day without a question
 
-/// A fact without a checked question: the same calm stage, one line and "Read more".
 struct TodayFactStage: View {
     let fact: Fact
+    let played: Int
+    let right: Int
 
     /// The short hook when there is one, otherwise the first full sentence.
     static func leadSentence(of fact: Fact) -> String {
@@ -195,30 +454,32 @@ struct TodayFactStage: View {
     }
 
     var body: some View {
+        let today = Day(.now)
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
-            StageEyebrow(fact: fact, label: "Today's fact")
-
-            // A whole sentence, never cut mid-word: the first sentence, with the type
-            // stepping down for longer ones (older facts open with ~200-character sentences).
+            VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                EditionLine(day: today)
+                CategoryChip(fact: fact)
+            }
             let lead = Self.leadSentence(of: fact)
             Text(lead)
-                .font(.system(lead.count <= 120 ? .title : (lead.count <= 200 ? .title2 : .title3),
-                              design: .serif, weight: .semibold))
+                .font(.system(lead.count <= 120 ? .largeTitle : (lead.count <= 200 ? .title : .title2),
+                              design: .serif, weight: .bold))
                 .foregroundStyle(DSColors.Text.primary)
-                .lineLimit(8)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(fact.fact)
 
-            NavigationLink(value: fact) {
-                StagePrimaryButton(title: "Read more")
-            }
-            .buttonStyle(PressableButtonStyle(scale: 0.98))
-            .accessibilityHint("Opens the full fact and its sources")
+            SourceCheckLine(fact: fact)
+
+            StoryButtons(fact: fact,
+                         shareText: "Intermezzo No. \(Edition.number(for: today))\n\(lead)")
+
+            RitualStats(played: played, right: right, today: today)
+                .padding(.top, DSSpacing.sm)
         }
     }
 }
 
-// MARK: - Quiet links (after answering)
+// MARK: - Quiet links
 
 /// One line instead of the big widget card.
 struct WidgetPromptRow: View {
@@ -228,7 +489,7 @@ struct WidgetPromptRow: View {
     var body: some View {
         HStack(spacing: DSSpacing.sm) {
             Button(action: onOpen) {
-                Label("Answer from your Home Screen: add the widget", systemImage: "rectangle.badge.plus")
+                Label("Play from your Home Screen: add the widget", systemImage: "rectangle.badge.plus")
                     .font(.subheadline)
                     .foregroundStyle(DSColors.Accent.primary)
                     .multilineTextAlignment(.leading)

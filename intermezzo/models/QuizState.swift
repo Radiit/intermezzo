@@ -16,6 +16,7 @@ final class QuizState {
 
     private(set) var todaysAnswer: QuizAnswer?
     private(set) var answeredDays = 0
+    private(set) var rightCount = 0
 
     private init() { reload() }
 
@@ -23,6 +24,7 @@ final class QuizState {
         let core = QuizLog.core
         todaysAnswer = core.answer(for: today)
         answeredDays = core.answeredDays
+        rightCount = core.rightCount
     }
 
     /// Answer for `fact` if it is the fact answered today.

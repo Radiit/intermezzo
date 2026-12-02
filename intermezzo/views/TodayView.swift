@@ -32,15 +32,13 @@ struct TodayView: View {
     @ViewBuilder
     private var stage: some View {
         if let today = todaysFact, let quiz = today.validQuiz {
-            if let answer = quizState.answer(for: today) {
-                TodayAnswerStage(fact: today, quiz: quiz, answer: answer, answeredDays: quizState.answeredDays)
-            } else {
-                TodayQuestionStage(fact: today, quiz: quiz, answeredDays: quizState.answeredDays) { choice in
-                    quizState.choose(choice, for: today)
-                }
+            TodayQuizStage(fact: today, quiz: quiz, answer: quizState.answer(for: today),
+                           played: quizState.answeredDays, right: quizState.rightCount) { choice in
+                quizState.choose(choice, for: today)
             }
+            .id(today.id)
         } else if let today = todaysFact {
-            TodayFactStage(fact: today)
+            TodayFactStage(fact: today, played: quizState.answeredDays, right: quizState.rightCount)
         } else {
             ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
                                    description: Text("Pull down to check for new facts."))
@@ -90,15 +88,17 @@ struct TodayView: View {
                 .readableWidth()
                 .padding(.horizontal, DSSpacing.gutter)
                 .padding(.bottom, DSSpacing.xxl)
-                .animation(DSMotion.standard, value: quizState.todaysAnswer)
+                // Links wait until the reveal has played (tiles flip, then Mezzo).
+                .animation(DSMotion.standard.delay(1.2), value: isSettled)
             }
             .background(DSBackground())
             .refreshable {
                 await FactLoader.shared.fetchRemoteIfNewer()
             }
             .navigationTitle("Today")
-            .navigationSubtitle(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day()))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { Masthead() }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showingAbout = true

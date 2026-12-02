@@ -42,6 +42,9 @@ public nonisolated enum QuizLog {
         /// Days with an answer (not a streak: missing a day resets nothing).
         public var answeredDays: Int { answers.count }
 
+        /// Days answered correctly.
+        public var rightCount: Int { answers.values.filter(\.correct).count }
+
         mutating func prune(today: Day) {
             answers = answers.filter { key, _ in
                 guard let day = Day(isoPrefix: key) else { return false }
