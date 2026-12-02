@@ -38,6 +38,10 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 - [ ] Decide whether to keep or delete the local export zips and `ios 2/`, `ipad/` (now git-ignored, not deleted).
 - [ ] Make sure pushing to `main` does not start an unwanted Xcode Cloud build (`intermezzo.xcodeproj/xcshareddata/xcodecloud/` is untracked).
 
+## Next (v2: question of the day)
+
+- [ ] Review `ideation/v2/03-spec.md` (guess-first loop). Builder feedback 2026-12-01: ignores the notification, has the widget but doesn't read it; "guess first" would bring him back.
+
 ## Deferred
 
 - [ ] Widget topic picker (App Intent category setting). Revisit when saves show which categories people like.
