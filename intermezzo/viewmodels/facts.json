@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 17,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -98,7 +98,17 @@
       "count": 4,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "2. Octopuses have three hearts. Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops…"
+      "sourceQuote": "2. Octopuses have three hearts. Two of the hearts work exclusively to move blood past the animal’s gills, where it releases carbon dioxide and gains oxygen. Then, the third heart circulates that oxygen-rich blood to the organs and muscles, giving them energy. But the latter heart actually stops…",
+      "quiz": {
+        "question": "How many hearts does an octopus have?",
+        "choices": [
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "neutron-star-density",
@@ -127,7 +137,17 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "On Earth, one teaspoon of neutron star matter would weigh a billion tons."
+      "sourceQuote": "On Earth, one teaspoon of neutron star matter would weigh a billion tons.",
+      "quiz": {
+        "question": "Roughly how much would a teaspoon of neutron star weigh on Earth?",
+        "choices": [
+          "1 ton",
+          "1 million tons",
+          "1 billion tons"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "mpemba-effect",
@@ -184,7 +204,8 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent."
+      "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent.",
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "voynich-manuscript",
@@ -269,7 +290,17 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "It also makes nuclear fusion possible in the Sun, where protons would otherwise lack the energy to overcome their mutual repulsion."
+      "sourceQuote": "It also makes nuclear fusion possible in the Sun, where protons would otherwise lack the energy to overcome their mutual repulsion.",
+      "quiz": {
+        "question": "What makes nuclear fusion possible in the Sun?",
+        "choices": [
+          "Gravity",
+          "Quantum tunneling",
+          "Friction"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "honey-fungus-oregon",
@@ -410,7 +441,8 @@
       "count": 1,
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
-      "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias."
+      "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias.",
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "brain-led-power",
@@ -1260,7 +1292,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "kolmogorov-complexity",
@@ -1280,7 +1313,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Kolmogorov complexity of an object, such as a piece of text, is the length of a shortest computer program (in a predetermined programming language) that produces the object as output.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "dunning-kruger-effect",
@@ -1307,7 +1341,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Dunning–Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive assessments of their ability.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "antikythera-mechanism",
@@ -1334,7 +1369,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "It could be used to predict astronomical positions and eclipses decades in advance.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "placebo-effect-pain-reduction",
@@ -1361,7 +1397,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A 2001 meta-analysis of the placebo effect looked at trials in 40 different medical conditions, and concluded the only one where it had been shown to have a significant effect was for pain.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quizChecked": "2026-12-02"
     },
     {
       "id": "vantablack-darkness-material",
