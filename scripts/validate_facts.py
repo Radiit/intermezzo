@@ -43,6 +43,34 @@ FACT_FIELDS = {
     "count": int,
 }
 MAX_QUOTE_CHARS = 300
+MAX_QUESTION_CHARS = 110
+MAX_CHOICE_CHARS = 24
+
+
+def quiz_errors(quiz) -> List[str]:
+    """Rules for the "guess first" question. Keep in sync with Quiz.isValid (FactModel.swift)."""
+    if not isinstance(quiz, dict):
+        return ["quiz must be an object"]
+    errors = []
+    question = quiz.get("question")
+    if not isinstance(question, str) or not 10 <= len(question.strip()) <= MAX_QUESTION_CHARS \
+            or not question.strip().endswith("?"):
+        errors.append(f"quiz.question must be 10-{MAX_QUESTION_CHARS} chars and end with '?'")
+    choices = quiz.get("choices")
+    if not isinstance(choices, list) or len(choices) != 3 or not all(isinstance(c, str) for c in choices):
+        errors.append("quiz.choices must be exactly 3 strings")
+    else:
+        cleaned = [c.strip() for c in choices]
+        if any(not 1 <= len(c) <= MAX_CHOICE_CHARS for c in cleaned):
+            errors.append(f"quiz.choices must each be 1-{MAX_CHOICE_CHARS} chars")
+        if any("." in c for c in cleaned):
+            errors.append("quiz.choices must be short options, not sentences (no '.')")
+        if len({c.lower() for c in cleaned}) != 3:
+            errors.append("quiz.choices must be different")
+    answer = quiz.get("answer")
+    if not isinstance(answer, int) or isinstance(answer, bool) or not 0 <= answer <= 2:
+        errors.append("quiz.answer must be 0, 1 or 2")
+    return errors
 CATEGORY_FIELDS = {"id": str, "name": str, "color": str, "description": str}
 
 
@@ -97,6 +125,12 @@ def validate(data: dict) -> List[str]:
             quote = fact["sourceQuote"]
             if not isinstance(quote, str) or not quote.strip() or len(quote) > MAX_QUOTE_CHARS:
                 errors.append(f"{where}.sourceQuote must be a non-empty string of at most {MAX_QUOTE_CHARS} characters")
+        if "quiz" in fact:
+            errors += [f"{where}.{e}" for e in quiz_errors(fact["quiz"])]
+        if "quizChecked" in fact:
+            qc = fact["quizChecked"]
+            if not isinstance(qc, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", qc):
+                errors.append(f"{where}.quizChecked must be a YYYY-MM-DD date")
         if "checkedAt" in fact:
             checked = fact["checkedAt"]
             if not isinstance(checked, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):

@@ -111,7 +111,7 @@ FACT_SYSTEM_PROMPT = """You are a research-grade fact generator for a "fact of t
 
 1. ACCURATE — verifiable against real sources. Prefer Wikipedia, Smithsonian, NASA, Nature, Science, National Geographic, or peer-reviewed journals.
 2. SURPRISING — facts should make the reader say "wow, I didn't know that." Avoid common knowledge.
-3. CONCISE — 2-4 sentences. Dense with information, zero filler.
+3. CONCISE — 1-2 sentences, at most 280 characters, the surprising part first. Zero filler.
 4. SOURCED — provide at least 1 real, existing Wikipedia or reputable science publication URL.
 
 Return ONLY valid JSON with exactly this schema:
@@ -119,7 +119,7 @@ Return ONLY valid JSON with exactly this schema:
   "id": "kebab-case-unique-descriptive-id",
   "categoryId": "<category_id>",
   "topic": "SpecificField/SubTopic",
-  "fact": "The 2-4 sentence engaging, accurate, surprising fact text.",
+  "fact": "1-2 sentences (max 280 characters), surprising part first.",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/RealPage",
@@ -362,6 +362,115 @@ def fact_check(client: OpenAI, fact: dict) -> Tuple[bool, str]:
     return True, quote
 
 
+# ── Quiz ("guess first") ───────────────────────────────────────────────────
+#
+# Each fact gets one 3-option question, written from the fact and its verified
+# source quote. It is checked twice before it can be shown:
+#   1. code: the correct option's words and numbers must appear in the fact or quote;
+#   2. model, blind: it answers the question from the fact + quote without seeing
+#      which option was marked, and must pick the same one.
+# A failed quiz never rejects the fact; the fact just stays in statement mode.
+
+from validate_facts import quiz_errors  # noqa: E402  (same rules as the validator)
+
+MAX_FACT_CHARS = 280
+
+QUIZ_PROMPT = """You write ONE multiple-choice question for a daily trivia app, from a FACT and a QUOTE from its source.
+
+Rules:
+- Ask about the most surprising part of the fact.
+- The correct answer must be stated in the QUOTE or the FACT, using the same words or number.
+- Exactly 3 choices, each 1-24 characters: short answers (a number, a name, a word or a short phrase). Never a sentence. No periods.
+- The two wrong choices are the same kind of thing as the right one and are clearly wrong according to the fact.
+- The question is at most 110 characters and ends with "?". No trick wording, no "all of the above".
+- Put the correct choice at a random position.
+
+Return ONLY JSON: {"question": "...", "choices": ["...", "...", "..."], "answer": <0, 1 or 2>}"""
+
+QUIZ_VERIFY_PROMPT = """You check a trivia question against a FACT and a QUOTE from its source.
+Using ONLY the fact and the quote, which choice answers the question?
+If none of them, or more than one of them, is supported, say so.
+
+Return ONLY JSON: {"answer": <0, 1, 2 or null>, "ambiguous": <true or false>, "reason": "<short>"}"""
+
+_STOP = {"the", "a", "an", "of", "and", "or", "in", "on", "to", "for", "by", "with", "at", "its", "it"}
+
+
+def _numbers(text: str) -> List[str]:
+    return [n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)]
+
+
+def quiz_code_check(quiz: dict, fact_text: str, quote: str) -> Tuple[bool, str]:
+    """Deterministic part of the quiz check."""
+    errors = quiz_errors(quiz)
+    if errors:
+        return False, "; ".join(errors)
+    support = f"{fact_text} {quote}"
+    correct = quiz["choices"][quiz["answer"]]
+    support_numbers = set(_numbers(support))
+    if any(n not in support_numbers for n in _numbers(correct)):
+        return False, f"number in the answer '{correct}' is not in the fact or quote"
+    support_words = set(normalize(support).split())
+    words = [w for w in normalize(correct).split() if w not in _STOP and len(w) > 2 and not w.isdigit()]
+    missing = [w for w in words if w not in support_words]
+    if missing:
+        return False, f"answer '{correct}' not found in the fact or quote ({', '.join(missing)})"
+    return True, "ok"
+
+
+def make_quiz(client: OpenAI, fact_text: str, quote: str) -> Tuple[Optional[dict], str]:
+    """Write and check a quiz. Returns (quiz or None, note). API errors propagate."""
+    response = chat(
+        client,
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": QUIZ_PROMPT},
+            {"role": "user", "content": f"FACT:\n{fact_text}\n\nQUOTE:\n{quote or '(none)'}"},
+        ],
+        response_format={"type": "json_object"},
+        temperature=0.4,
+        max_tokens=250,
+    )
+    raw = parse_json(response.choices[0].message.content)
+    quiz = {"question": str(raw.get("question", "")).strip(),
+            "choices": [str(c).strip() for c in (raw.get("choices") or [])],
+            "answer": raw.get("answer")}
+    ok, note = quiz_code_check(quiz, fact_text, quote)
+    if not ok:
+        return None, f"quiz rejected: {note}"
+
+    response = chat(
+        client,
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": QUIZ_VERIFY_PROMPT},
+            {"role": "user", "content": f"FACT:\n{fact_text}\n\nQUOTE:\n{quote or '(none)'}\n\n"
+                                        f"QUESTION: {quiz['question']}\nCHOICES: {json.dumps(quiz['choices'])}"},
+        ],
+        response_format={"type": "json_object"},
+        temperature=0,
+        max_tokens=150,
+    )
+    verdict = parse_json(response.choices[0].message.content)
+    if verdict.get("ambiguous") or verdict.get("answer") != quiz["answer"]:
+        return None, f"quiz rejected by blind check: {verdict.get('reason', '')}"
+    return quiz, "ok"
+
+
+def attach_quiz(client: OpenAI, fact: dict) -> str:
+    """Add a checked quiz to `fact` when possible; always records the attempt."""
+    try:
+        quiz, note = make_quiz(client, fact["fact"], fact.get("sourceQuote", ""))
+    except (json.JSONDecodeError, ValueError, TypeError) as e:
+        quiz, note = None, f"quiz failed: {type(e).__name__}"
+    if quiz:
+        fact["quiz"] = quiz
+    else:
+        fact.pop("quiz", None)
+    fact["quizChecked"] = today_utc()
+    return note
+
+
 # ── Generation ─────────────────────────────────────────────────────────────
 
 REQUIRED_FIELDS = {"id", "categoryId", "topic", "fact", "sources"}
@@ -386,6 +495,10 @@ def generate_candidate(client: OpenAI, category_id: str, category_name: str,
         print(f"    ✗ missing fields {missing}")
         return None
     fact["categoryId"] = category_id  # never trust the model to echo it correctly
+    fact.pop("quiz", None)  # quizzes are written later, from the verified quote
+    if len(fact["fact"]) > MAX_FACT_CHARS:
+        print(f"    ✗ too long ({len(fact['fact'])} > {MAX_FACT_CHARS} chars)")
+        return None
     return fact
 
 
@@ -439,7 +552,9 @@ def write_summary(path: str, data: dict, accepted: List[dict], rejected: List[Tu
         check = "✅" if f.get("sourceVerified") else "⚠️ unverified"
         note = f.pop("_check_note", "").replace("|", "\\|")
         text = f["fact"].replace("|", "\\|")
-        lines.append(f"| {rel} | {f['categoryId']} | **{f['id']}**<br>{text} | {check} [source]({url})<br><sub>{note}</sub> |")
+        q = f.get("quiz")
+        quiz_line = (f"<br>❓ {q['question']} → **{q['choices'][q['answer']]}**".replace("|", "\\|") if q else "<br>· no quiz")
+        lines.append(f"| {rel} | {f['categoryId']} | **{f['id']}**<br>{text}{quiz_line} | {check} [source]({url})<br><sub>{note}</sub> |")
     if rejected:
         lines += ["", "<details><summary>Rejected candidates</summary>", ""]
         lines += [f"- `{cid}` — {why}" for cid, why in rejected]
@@ -567,6 +682,11 @@ def main(argv: Optional[List[str]] = None) -> None:
             fact["checkedAt"] = today_utc()
             if verified:
                 fact["sourceQuote"] = trim_quote(note)
+                try:
+                    quiz_note = attach_quiz(client, fact)
+                except openai.RateLimitError:
+                    quiz_note = "quiz skipped: rate limited (the quiz mode will retry)"
+                print(f"    {'?' if fact.get('quiz') else '·'} {quiz_note}")
             fact["_check_note"] = note
             accepted.append(fact)
             print(f"    {'✓' if verified else '⚠'} {fact['id']}")
