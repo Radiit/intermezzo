@@ -109,6 +109,18 @@ struct FactDetailView: View {
                     }
                     .accessibilityHidden(true)
 
+                if let quiz = fact.validQuiz, let answer = QuizState.shared.answer(for: fact) {
+                    Label {
+                        Text("\(quiz.question) You said \(quiz.choices[answer.choice])"
+                             + (answer.correct ? ". Right." : ". The answer is \(quiz.correctChoice)."))
+                    } icon: {
+                        Image(systemName: answer.correct ? "checkmark.circle.fill" : "lightbulb.fill")
+                            .foregroundStyle(DSColors.Accent.primary)
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(DSColors.Text.secondary)
+                }
+
                 Text(fact.fact)
                     .font(.system(.title3, design: .serif))
                     .foregroundStyle(DSColors.Text.primary)

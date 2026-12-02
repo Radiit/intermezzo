@@ -17,6 +17,10 @@ struct FactEntry: TimelineEntry {
     var isBookmarked: Bool = false
     /// Which page of the fact to show (long facts are paged, never truncated).
     var page: Int = 0
+    /// Today's answer to the fact's quiz, if given (widget, app or notification).
+    var answer: QuizAnswer? = nil
+    /// Days with an answer, shown quietly after answering (not a streak).
+    var answeredDays: Int = 0
 }
 
 // MARK: - Timeline Provider
@@ -90,12 +94,16 @@ struct Provider: TimelineProvider {
 
         // One fact per day: same pick for every widget size, changes at midnight.
         let fact = DailyPick.fact(for: today, in: facts) ?? facts[0]
+        let log = QuizLog.core
+        let answer = log.answer(for: today).flatMap { $0.factID == fact.id ? $0 : nil }
         let entries = [FactEntry(
             date: currentDate,
             fact: fact,
             categoryName: categoryNames[fact.categoryId],
             isBookmarked: bookmarks.contains(fact.id),
-            page: WidgetState.page(for: fact.id)
+            page: WidgetState.page(for: fact.id),
+            answer: answer,
+            answeredDays: log.answeredDays
         )]
         // Facts are released by local calendar day, so the next change is local midnight.
         let midnight = Calendar.current.nextDate(
@@ -128,6 +136,9 @@ struct intermezzoWidgetEntryView : View {
             switch family {
             case .accessoryRectangular, .accessoryInline:
                 LockScreenView(entry: entry)
+            case _ where entry.fact.validQuiz != nil:
+                // Guess first: today's fact has a checked question.
+                QuizWidgetView(entry: entry, quiz: entry.fact.validQuiz!)
             case .systemMedium:
                 MediumWidgetView(entry: entry)
             case .systemLarge:
@@ -160,6 +171,49 @@ private struct LockScreenView: View {
     private var hook: String { entry.fact.hookAndBody.hook ?? entry.fact.fact }
 
     var body: some View {
+        if let quiz = entry.fact.validQuiz {
+            quizBody(quiz)
+        } else {
+            factBody
+        }
+    }
+
+    /// Lock Screen widgets cannot hold answer buttons: they ask, and the tap opens the app.
+    @ViewBuilder
+    private func quizBody(_ quiz: Quiz) -> some View {
+        switch family {
+        case .accessoryInline:
+            if let answer = entry.answer {
+                Text(answer.correct ? "✓ \(quiz.correctChoice)" : "Answer: \(quiz.correctChoice)")
+            } else {
+                Text(quiz.question)
+            }
+        default:
+            VStack(alignment: .leading, spacing: 2) {
+                if let answer = entry.answer {
+                    Text(answer.correct ? "✓ \(quiz.correctChoice)" : "Answer: \(quiz.correctChoice)")
+                        .font(.caption.weight(.semibold))
+                        .widgetAccentable()
+                    Text(hook)
+                        .font(.system(.footnote, design: .serif))
+                        .lineLimit(2)
+                } else {
+                    Text("Today's question")
+                        .font(.caption2.weight(.semibold))
+                        .textCase(.uppercase)
+                        .widgetAccentable()
+                    Text(quiz.question)
+                        .font(.system(.footnote, design: .serif))
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.85)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private var factBody: some View {
         switch family {
         case .accessoryInline:
             Text(hook)
@@ -415,6 +469,119 @@ private struct SourceLink: View {
     }
 }
 
+// MARK: - Guess first
+
+/// Today's question on the Home Screen. Medium and large widgets answer in place
+/// (AppIntent buttons, no app launch); the small widget asks and the tap opens the app.
+/// After answering it shows the result and the fact's hook; "Read why" opens the app.
+struct QuizWidgetView: View {
+    let entry: FactEntry
+    let quiz: Quiz
+    @Environment(\.widgetFamily) private var family
+
+    private var hook: String {
+        let parts = entry.fact.hookAndBody
+        return parts.hook ?? entry.fact.fact
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: family == .systemSmall ? 6 : 10) {
+            if family != .systemSmall {
+                HStack(spacing: 6) {
+                    Text(entry.categoryName ?? "Today's question")
+                        .font(WidgetType.meta).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
+                    Spacer(minLength: 4)
+                    Text(entry.date, format: .dateTime.month(.abbreviated).day())
+                        .font(WidgetType.meta).foregroundStyle(.white.opacity(0.6))
+                }
+            }
+            if let answer = entry.answer {
+                result(answer)
+            } else {
+                ask
+            }
+        }
+        .padding(family == .systemSmall ? 14 : 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    // MARK: Ask
+
+    @ViewBuilder
+    private var ask: some View {
+        Text(quiz.question)
+            .font(WidgetType.fact(family == .systemLarge ? .title3 : .subheadline))
+            .foregroundStyle(.white)
+            .lineLimit(family == .systemSmall ? 5 : 3)
+            .minimumScaleFactor(0.8)
+            .widgetAccentable()
+        Spacer(minLength: 4)
+        if family == .systemSmall {
+            HStack(spacing: 6) {
+                BrandGlyph()
+                Text("Tap to answer").font(WidgetType.meta).foregroundStyle(.white.opacity(0.8))
+            }
+        } else if family == .systemLarge {
+            VStack(spacing: 8) { choiceButtons(height: 44) }
+        } else {
+            HStack(spacing: 8) { choiceButtons(height: 40) }
+        }
+    }
+
+    @ViewBuilder
+    private func choiceButtons(height: CGFloat) -> some View {
+        ForEach(Array(quiz.choices.enumerated()), id: \.offset) { index, choice in
+            Button(intent: AnswerQuizIntent(factID: entry.fact.id, choice: index)) {
+                Text(choice)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity, minHeight: height)
+                    .background(.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Answer: \(choice)")
+            .widgetAccentable()
+        }
+    }
+
+    // MARK: Result
+
+    @ViewBuilder
+    private func result(_ answer: QuizAnswer) -> some View {
+        Label {
+            Text(answer.correct ? "Right: \(quiz.correctChoice)" : "Not quite: it's \(quiz.correctChoice)")
+        } icon: {
+            Image(systemName: answer.correct ? "checkmark.circle.fill" : "lightbulb.fill")
+        }
+        .font(.subheadline.weight(.bold))
+        .foregroundStyle(.white)
+        .lineLimit(2)
+        .minimumScaleFactor(0.8)
+        .widgetAccentable()
+
+        Text(family == .systemLarge ? entry.fact.fact : hook)
+            .font(WidgetType.fact(family == .systemLarge ? .callout : .footnote))
+            .foregroundStyle(.white.opacity(0.9))
+            .lineLimit(family == .systemLarge ? 9 : (family == .systemSmall ? 3 : 2))
+            .minimumScaleFactor(0.85)
+
+        Spacer(minLength: 2)
+        HStack(spacing: 8) {
+            BrandGlyph()
+            if family != .systemSmall {
+                Text(entry.answeredDays == 1 ? "1 day" : "\(entry.answeredDays) days")
+                    .font(WidgetType.meta).foregroundStyle(.white.opacity(0.7))
+            }
+            Spacer(minLength: 4)
+            Text("Read why ›").font(WidgetType.meta).foregroundStyle(.white)
+        }
+    }
+}
+
 // MARK: - Subviews for Different Sizes
 
 struct SmallWidgetView: View {
@@ -561,6 +728,21 @@ private let previewFact: Fact = FactStore.released(FactStore.loadBestLocal()?.de
     intermezzoWidget()
 } timeline: {
     FactEntry(date: .now, fact: previewFact)
+}
+
+private let previewQuizFact: Fact = {
+    var fact = previewFact
+    fact.quiz = Quiz(question: "How many hearts does an octopus have?", choices: ["One", "Two", "Three"], answer: 2)
+    return fact
+}()
+
+#Preview("Question", as: .systemMedium) {
+    intermezzoWidget()
+} timeline: {
+    FactEntry(date: .now, fact: previewQuizFact, categoryName: "Life & Biology")
+    FactEntry(date: .now, fact: previewQuizFact, categoryName: "Life & Biology",
+              answer: QuizAnswer(day: Day(.now).iso, factID: previewQuizFact.id, choice: 2, correct: true, at: .now),
+              answeredDays: 12)
 }
 
 #Preview(as: .systemLarge) {

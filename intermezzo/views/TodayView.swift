@@ -9,6 +9,7 @@ struct TodayView: View {
     var isReady = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
+    @State private var quizState = QuizState.shared
     @State private var showingWidgetTutorial = false
     /// nil until WidgetKit answers; the card stays hidden while we do not know.
     @State private var installedWidgets: Int?
@@ -40,7 +41,22 @@ struct TodayView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: DSSpacing.section) {
-                    if let today = todaysFact {
+                    if let today = todaysFact, let quiz = today.validQuiz {
+                        // Guess first: the question, then the reveal, then the sourced fact.
+                        if let answer = quizState.answer(for: today) {
+                            NavigationLink(value: today) {
+                                RevealCard(fact: today, quiz: quiz, answer: answer,
+                                           answeredDays: quizState.answeredDays)
+                            }
+                            .buttonStyle(PressableButtonStyle())
+                            .transition(.opacity.combined(with: .scale(scale: 0.98)))
+                        } else {
+                            QuizCard(fact: today, quiz: quiz) { choice in
+                                withAnimation(DSMotion.standard) { quizState.choose(choice, for: today) }
+                            }
+                            .transition(.opacity)
+                        }
+                    } else if let today = todaysFact {
                         NavigationLink(value: today) {
                             CardHeroComponent(fact: today)
                         }
@@ -122,6 +138,8 @@ struct TodayView: View {
             }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
+                // Answers may have come from the widget or a notification meanwhile.
+                quizState.reload()
                 Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
