@@ -372,6 +372,7 @@ def fact_check(client: OpenAI, fact: dict) -> Tuple[bool, str]:
 # A failed quiz never rejects the fact; the fact just stays in statement mode.
 
 from validate_facts import quiz_errors  # noqa: E402  (same rules as the validator)
+import images  # noqa: E402  (photo of the day)
 
 MAX_FACT_CHARS = 280
 
@@ -714,6 +715,13 @@ def main(argv: Optional[List[str]] = None) -> None:
                 except openai.RateLimitError:
                     quiz_note = "quiz skipped: rate limited (the quiz mode will retry)"
                 print(f"    {'?' if fact.get('quiz') else '·'} {quiz_note}")
+            try:
+                image, _ = images.find_image(fact)
+                if image:
+                    fact["image"] = image
+                fact["imageChecked"] = today_utc()
+            except Exception as e:  # a photo is a bonus; never lose the fact over it
+                print(f"    · photo lookup failed: {type(e).__name__}")
             fact["_check_note"] = note
             accepted.append(fact)
             print(f"    {'✓' if verified else '⚠'} {fact['id']}")

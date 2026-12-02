@@ -12,7 +12,8 @@ name: Generate Weekly Facts
 #            150 facts (then it does nothing). Also manual with `count`.
 #   backfill `count` new facts, visible at once        (manual, to fill the pool)
 #   recheck  re-verify sources of facts not checked in 90 days (1st of month, 02:00 UTC)
-#   quiz     add a checked 3-option question to facts without one (daily 03:00 UTC, 40 per run)
+#   quiz     add a checked 3-option question to facts without one (daily 03:00 UTC)
+#   images   add a freely licensed photo from the cited Wikipedia page (daily 03:30 UTC, no AI)
 #
 # One-time repo setting required:
 #   Settings → Actions → General → Workflow permissions →
@@ -32,12 +33,13 @@ on:
     - cron: '0 1 * * *'   # daily backfill until the pool has 150 facts (see --until-total)
     - cron: '0 2 1 * *'   # monthly source re-check
     - cron: '0 3 * * *'   # daily quiz backfill (does nothing once every fact was tried)
+    - cron: '30 3 * * *'  # daily photo backfill (does nothing once every fact was checked)
   workflow_dispatch:
     inputs:
       mode:
         description: 'What to run'
         type: choice
-        options: [weekly, backfill, recheck, quiz]
+        options: [weekly, backfill, recheck, quiz, images]
         default: weekly
       count:
         description: 'Facts to add (backfill, 1-50) or to quiz (quiz mode)'
@@ -58,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 2 1 * *' && 'recheck' || (github.event.schedule == '0 1 * * *' && 'backfill' || (github.event.schedule == '0 3 * * *' && 'quiz' || 'weekly'))) }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 2 1 * *' && 'recheck' || (github.event.schedule == '0 1 * * *' && 'backfill' || (github.event.schedule == '0 3 * * *' && 'quiz' || (github.event.schedule == '30 3 * * *' && 'images' || 'weekly')))) }}
 
     steps:
       - name: Checkout main
@@ -98,6 +100,7 @@ jobs:
             backfill) python scripts/generate_facts.py --backfill "${BACKFILL_COUNT:-20}" ${UNTIL_TOTAL:+--until-total "$UNTIL_TOTAL"} ;;
             recheck)  python scripts/recheck_facts.py ;;
             quiz)     python scripts/quiz_facts.py ${BACKFILL_COUNT:+--limit "$BACKFILL_COUNT"} ;;
+            images)   python scripts/image_facts.py ;;
             *) echo "::error::unknown mode $MODE"; exit 1 ;;
           esac
 
