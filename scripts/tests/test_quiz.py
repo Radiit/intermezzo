@@ -48,6 +48,11 @@ class ValidatorQuizTests(unittest.TestCase):
     def test_question_needs_question_mark(self):
         self.assertTrue(self.errors(question="How many hearts does an octopus have"))
 
+    def test_question_must_stand_on_its_own(self):
+        self.assertTrue(self.errors(question="How many hearts?"))         # no subject, too short
+        self.assertTrue(self.errors(question="Who described the effect first?"))  # 5 words
+        self.assertEqual(self.errors(question="Who first described the Dunning-Kruger effect?"), [])
+
     def test_fact_level_fields(self):
         data = make_data([make_fact("a", quiz=GOOD, quizChecked="2026-12-03")])
         self.assertEqual(v.validate(data), [])
@@ -62,12 +67,12 @@ class QuizCodeCheckTests(unittest.TestCase):
         self.assertFalse(g.quiz_code_check(wrong, FACT, QUOTE)[0])
 
     def test_numbers_must_match_exactly(self):
-        quiz = {"question": "How many times a year is it hit?", "choices": ["2", "23", "230"], "answer": 1}
+        quiz = {"question": "How many times a year is the Empire State Building hit by lightning?", "choices": ["2", "23", "230"], "answer": 1}
         self.assertTrue(g.quiz_code_check(quiz, "It is hit about 23 times a year.", "")[0])
         self.assertFalse(g.quiz_code_check({**quiz, "answer": 2}, "It is hit about 23 times a year.", "")[0])
 
     def test_numbers_with_commas(self):
-        quiz = {"question": "How deep does sunlight reach?", "choices": ["100 m", "1,000 m", "10 km"], "answer": 1}
+        quiz = {"question": "Below what depth does sunlight vanish in the ocean?", "choices": ["100 m", "1,000 m", "10 km"], "answer": 1}
         self.assertTrue(g.quiz_code_check(quiz, "Below 1000 m, sunlight vanishes.", "")[0])
 
     def test_invalid_shape_is_rejected_first(self):
@@ -80,9 +85,14 @@ class MakeQuizTests(unittest.TestCase):
         return mock.Mock(**{"chat.completions.create.side_effect": lambda **_k: reply(next(calls))})
 
     def test_passes_when_blind_check_agrees(self):
-        quiz, note = g.make_quiz(self.client(GOOD, {"answer": 2, "ambiguous": False}), FACT, QUOTE)
+        quiz, note = g.make_quiz(self.client(GOOD, {"answer": 2, "ambiguous": False, "standalone": True}), FACT, QUOTE)
         self.assertEqual(quiz, GOOD)
         self.assertEqual(note, "ok")
+
+    def test_rejected_when_not_standalone(self):
+        quiz, note = g.make_quiz(self.client(GOOD, {"answer": 2, "ambiguous": False, "standalone": False}), FACT, QUOTE)
+        self.assertIsNone(quiz)
+        self.assertIn("not clear on its own", note)
 
     def test_rejected_when_blind_check_disagrees(self):
         quiz, note = g.make_quiz(self.client(GOOD, {"answer": 1, "ambiguous": False}), FACT, QUOTE)

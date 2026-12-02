@@ -40,7 +40,7 @@ on:
         options: [weekly, backfill, recheck, quiz]
         default: weekly
       count:
-        description: 'Facts to add (backfill only, 1-50)'
+        description: 'Facts to add (backfill, 1-50) or to quiz (quiz mode)'
         type: number
         default: 20
 
@@ -97,7 +97,7 @@ jobs:
             weekly)   python scripts/generate_facts.py ;;
             backfill) python scripts/generate_facts.py --backfill "${BACKFILL_COUNT:-20}" ${UNTIL_TOTAL:+--until-total "$UNTIL_TOTAL"} ;;
             recheck)  python scripts/recheck_facts.py ;;
-            quiz)     python scripts/quiz_facts.py ;;
+            quiz)     python scripts/quiz_facts.py ${BACKFILL_COUNT:+--limit "$BACKFILL_COUNT"} ;;
             *) echo "::error::unknown mode $MODE"; exit 1 ;;
           esac
 
