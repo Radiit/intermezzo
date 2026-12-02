@@ -49,7 +49,7 @@ struct MezzoBadge: View {
         TimelineView(.animation(paused: started == nil)) { context in
             let index = frameIndex(at: context.date)
             ZStack {
-                DitherFill(color: color)
+                color.mix(with: .black, by: 0.3)
                 if let image = Self.image(index) {
                     Image(uiImage: image)
                         .resizable()
@@ -200,7 +200,7 @@ private struct CategoryChip: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
-            .background(DitherFill(color: fact.color).clipShape(Capsule()))
+            .background(fact.color.mix(with: .black, by: 0.3), in: Capsule())
     }
 }
 
@@ -379,17 +379,12 @@ struct TodayQuizStage: View {
         let isAnswer = index == quiz.answer
         let isYours = index == answer?.choice
         if isAnswer {
-            TileFace(fill: .clear, edge: fact.color.mix(with: .black, by: 0.55)) {
+            TileFace(fill: fact.color.mix(with: .black, by: 0.3), edge: fact.color.mix(with: .black, by: 0.6)) {
                 HStack(spacing: 8) {
                     Image(systemName: "checkmark").font(.headline.weight(.heavy))
                     tileText(choice, color: .white)
                 }
                 .foregroundStyle(.white)
-            }
-            .background(alignment: .top) {
-                DitherFill(color: fact.color)
-                    .clipShape(RoundedRectangle(cornerRadius: tileRadius, style: .continuous))
-                    .padding(.bottom, tileDepth)
             }
             .accessibilityLabel("\(choice), the answer")
         } else if isYours {
