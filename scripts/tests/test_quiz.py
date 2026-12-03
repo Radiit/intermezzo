@@ -162,14 +162,15 @@ class QuizModeTests(unittest.TestCase):
     def test_pick_order_and_limit(self):
         with open(self.path) as fh:
             facts = json.load(fh)["delivered"]
-        self.assertEqual([f["id"] for f in qf.pick_facts(facts, 5)], ["with-quote", "no-quote"])
+        self.assertEqual([f["id"] for f in qf.pick_facts(facts, 5, horizon_days=0)], ["with-quote", "no-quote"])
         self.assertEqual(len(qf.pick_facts(facts, 1)), 1)
 
     def test_failed_facts_are_retried_on_later_days_only(self):
         tried_today = make_fact("t", quizChecked="2026-12-03", quizAttempts=1)
         tried_before = make_fact("b", quizChecked="2026-12-02", quizAttempts=2)
         legacy = make_fact("l", quizChecked="2026-12-01")  # before quizAttempts existed: counts as 1
-        picked = [f["id"] for f in qf.pick_facts([tried_today, tried_before, legacy], 5, today="2026-12-03")]
+        picked = [f["id"] for f in qf.pick_facts([tried_today, tried_before, legacy], 5, today="2026-12-03",
+                                                  horizon_days=0)]
         self.assertEqual(picked, ["l", "b"])
 
     def test_run_adds_quiz_and_never_touches_fact_text(self):
@@ -196,3 +197,36 @@ class QuizModeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UpcomingPickTests(unittest.TestCase):
+    """quiz_facts.upcoming_ids must agree with DailyPick in the app."""
+
+    def test_labelled_day_wins_and_lowest_id_breaks_ties(self):
+        facts = [make_fact("b", delivered=["2026-12-05T07:00:00+08:00"]),
+                 make_fact("a", delivered=["2026-12-05T07:00:00+08:00"]),
+                 make_fact("u")]
+        soon = qf.upcoming_ids(facts, "2026-12-05", days=1)
+        self.assertEqual(soon, {"a": 0})
+
+    def test_future_labels_are_not_released_early(self):
+        facts = [make_fact("later", delivered=["2026-12-10T07:00:00+08:00"]), make_fact("u")]
+        soon = qf.upcoming_ids(facts, "2026-12-05", days=3)
+        self.assertEqual(soon, {"u": 0})
+
+    def test_cycle_matches_the_app_index(self):
+        # Pool sorted by (release day, id): undated first. 2026-12-05 is day 338 since
+        # the anchor; 338 % 3 == 2, so the third fact in that order is today's.
+        facts = [make_fact("u2"), make_fact("u1"), make_fact("old", delivered=["2026-03-23T07:00:00+08:00"])]
+        soon = qf.upcoming_ids(facts, "2026-12-05", days=1)
+        self.assertEqual(soon, {"old": 0})
+
+    def test_upcoming_facts_go_first_soonest_first(self):
+        facts = [make_fact("q", sourceQuote=QUOTE),
+                 make_fact("d7", delivered=["2026-12-12T07:00:00+08:00"]),
+                 make_fact("d2", delivered=["2026-12-07T07:00:00+08:00"]),
+                 make_fact("far", delivered=["2027-02-01T07:00:00+08:00"])]
+        # Pool on 12-05 is just "q" (and "far" is not released), so the cycle picks "q" every
+        # unlabelled day: q (day 0), d2 (day 2), d7 (day 7), then far (outside the horizon).
+        picked = [f["id"] for f in qf.pick_facts(facts, 10, today="2026-12-05")]
+        self.assertEqual(picked, ["q", "d2", "d7", "far"])

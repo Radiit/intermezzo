@@ -2,6 +2,6 @@ No account or sign-in. All features are available immediately.
 
 To review the widget: long-press the Home Screen > Edit > Add Widget > search "Intermezzo". Today's fact is shown in full; tap the arrow to read the next part of a long fact, the bookmark to save it, or a source to open it in Safari. Tapping the widget opens that fact in the app.
 
-Facts are drafted with AI assistance and reviewed by a person before release (disclosed in the app's About screen and on each fact). No user data is sent to any AI service.
+Facts are drafted with AI assistance and checked automatically against their cited sources before release; there is no human review step (disclosed in the app's About screen and on each fact). No user data is sent to any AI service.
 
 The custom URL scheme intermezzo://fact/<id> is used only by the widget to open a fact by its ID; it performs no other action.

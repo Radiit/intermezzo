@@ -88,7 +88,7 @@ struct FactDetailView: View {
     /// "Today" for today's fact (a past date on it reads as "this is old"),
     /// otherwise the day the fact was released. Undated facts show nothing.
     private var dateLabel: String? {
-        if DailyPick.fact(for: Day(.now), in: FactLoader.shared.facts)?.id == fact.id { return "Today" }
+        if DailyPick.pinnedFact(for: Day(.now), in: FactLoader.shared.facts)?.id == fact.id { return "Today" }
         return fact.releaseDay?.date()?.formatted(.dateTime.month(.wide).day().year())
     }
 

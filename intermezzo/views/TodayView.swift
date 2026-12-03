@@ -20,7 +20,7 @@ struct TodayView: View {
 
     private var todaysFact: Fact? {
         guard !facts.isEmpty else { return nil }
-        return DailyPick.fact(for: Day(.now), in: facts)
+        return DailyPick.pinnedFact(for: Day(.now), in: facts)
     }
 
     /// Answered today, or nothing to answer: the stage is done and the links may show.

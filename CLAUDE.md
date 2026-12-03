@@ -109,8 +109,9 @@ Views use `@State` or `@Environment` to react to changes. No `@Published` / Comb
 ### Today's Fact (DailyPick)
 - Facts are released under a **calendar-day label**: the date part of `deliveredAt[0]` ("2026-12-01T07:00:00+08:00" → 2026-12-01). Everyone gets it at their own local midnight.
 - `DailyPick.fact(for: Day, in: facts)`: the released fact labelled with that day (lowest id if several); else a stable cycle over the released pool sorted by (release day, id), indexed by days since the anchor 2026-01-01; else nil. **Never change `DailyPick.anchor`.**
-- Facts with `deliveredAt: []` (backfill) are visible at once but are never "the fact of" a day and never appear in Past facts.
-- The same function drives the Today hero, every widget family, and the notification plan (pass all facts, including future ones, to plan ahead).
+- Facts with `deliveredAt: []` (backfill) are visible at once but are never "the fact of" a day and never appear in Past facts. Past facts starts at `PastFacts.launchDay` (2026-11-30), so the March and June seed batches are not listed.
+- **Pins:** the fallback cycle's index depends on the pool size, and the backfill adds undated facts mid-day. So the app, widgets and notifications call `DailyPick.pinnedFact(for:in:)`, which stores the first fallback pick for each day in `DayPins` (App Group defaults, key `dailyPick.pins`, 14 days kept) and reuses it while that fact exists. A labelled fact always wins and is never pinned. `NotificationPlan.plan(..., pins:)` pins the days it schedules, so the reminder matches the widget. Use `DailyPick.fact(for:in:)` only for pure logic and tests.
+- `scripts/quiz_facts.py` mirrors this pick (`upcoming_ids`, same anchor) to write questions for the next 14 days' facts first.
 
 ### Source Verification Display
 - `Fact.sourceVerified`: `nil` = never checked (nothing shown), `true` = checked (✓ on the hero chip, "Checked against this page on <date>" on the detail page), `false` = could not be confirmed (⚠ badge + warning line)
@@ -204,7 +205,7 @@ computed values, (3) `blinkScale` is Y-axis-only squash — must preserve single
 instead of using `DSColors.Accent.primary`. This will drift from the app's design system over time.
 
 ### Tests
-- Swift: `intermezzoTests` (60 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
+- Swift: `intermezzoTests` (85 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
 - Python: `python -m unittest discover -s scripts/tests -t scripts` (44 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
 - `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.

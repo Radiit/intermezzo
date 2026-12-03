@@ -83,7 +83,7 @@ public nonisolated enum QuizLog {
     public static func answer(factID: String, choice: Int, facts: [Fact],
                               today: Day = Day(.now), at: Date = .now) -> QuizAnswer? {
         var state = core
-        let todays = DailyPick.fact(for: today, in: facts)
+        let todays = DailyPick.pinnedFact(for: today, in: facts, today: today)
         if let correct = evaluate(factID: factID, choice: choice, todaysFact: todays),
            state.record(day: today, factID: factID, choice: choice, correct: correct, at: at) {
             save(state)

@@ -86,7 +86,7 @@ private struct StepRow: View {
 /// A picture of the medium widget, built from today's fact, so people know
 /// what they are looking for in the widget gallery.
 private struct WidgetPreviewMock: View {
-    private var fact: Fact? { DailyPick.fact(for: Day(.now), in: FactLoader.shared.facts) }
+    private var fact: Fact? { DailyPick.pinnedFact(for: Day(.now), in: FactLoader.shared.facts) }
 
     var body: some View {
         ZStack(alignment: .topLeading) {

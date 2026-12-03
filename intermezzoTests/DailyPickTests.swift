@@ -158,3 +158,78 @@ struct DailyPickTests {
         #expect(ids == ["undated", "past", "today"])
     }
 }
+
+// MARK: - DayPins
+
+@Suite("DailyPick pins")
+struct DailyPickPinTests {
+    private let today = day("2026-12-05")
+    private var pool: [Fact] { (0..<50).map { fact(String(format: "f%03d", $0)) } }
+    private var backfill: [Fact] { (0..<20).map { fact(String(format: "g%03d", $0)) } }
+
+    @Test func undatedFactsArrivingMidDayChangeTheUnpinnedPick() {
+        // Guards the test below: without pins, the backfill really does swap today's fact.
+        let before = DailyPick.fact(for: today, in: pool)!.id
+        let after = DailyPick.fact(for: today, in: pool + backfill)!.id
+        #expect(before != after)
+    }
+
+    @Test func aPinnedDayKeepsItsFactWhenUndatedFactsArrive() {
+        var pins = DayPins()
+        let before = DailyPick.fact(for: today, in: pool, pins: &pins)!.id
+        #expect(pins.id(for: today) == before)
+        let after = DailyPick.fact(for: today, in: pool + backfill, pins: &pins)!.id
+        #expect(after == before)
+    }
+
+    @Test func theFirstPickMatchesTheUnpinnedRule() {
+        var pins = DayPins()
+        #expect(DailyPick.fact(for: today, in: pool, pins: &pins)?.id == DailyPick.fact(for: today, in: pool)?.id)
+    }
+
+    @Test func aLabelledFactWinsOverAPinAndIsNotPinned() {
+        var pins = DayPins(ids: [today.iso: "f001"])
+        let facts = pool + [fact("dated", release: "2026-12-05")]
+        #expect(DailyPick.fact(for: today, in: facts, pins: &pins)?.id == "dated")
+        #expect(pins.id(for: today) == "f001")
+    }
+
+    @Test func aPinnedFactThatWasRemovedIsPickedAgain() {
+        var pins = DayPins(ids: [today.iso: "removed"])
+        let pick = DailyPick.fact(for: today, in: pool, pins: &pins)!.id
+        #expect(pick == DailyPick.fact(for: today, in: pool)!.id)
+        #expect(pins.id(for: today) == pick)
+    }
+
+    @Test func eachDayHasItsOwnPin() {
+        var pins = DayPins()
+        let a = DailyPick.fact(for: today, in: pool, pins: &pins)!.id
+        let tomorrow = today.adding(days: 1)
+        let b = DailyPick.fact(for: tomorrow, in: pool, pins: &pins)!.id
+        #expect(a != b)
+        #expect(pins.id(for: today) == a && pins.id(for: tomorrow) == b)
+    }
+
+    @Test func emptyPoolPinsNothing() {
+        var pins = DayPins()
+        #expect(DailyPick.fact(for: today, in: [], pins: &pins) == nil)
+        #expect(pins.ids.isEmpty)
+    }
+
+    @Test func pruneDropsOldDaysAndKeepsFutureOnes() {
+        var pins = DayPins(ids: [
+            today.adding(days: -(DayPins.keepDays + 1)).iso: "old",
+            today.adding(days: -DayPins.keepDays).iso: "edge",
+            today.adding(days: 3).iso: "planned",
+            "garbage": "x",
+        ])
+        pins.prune(today: today)
+        #expect(Set(pins.ids.values) == ["edge", "planned"])
+    }
+
+    @Test func roundTripsThroughJSON() throws {
+        let pins = DayPins(ids: [today.iso: "f001"])
+        let data = try JSONEncoder().encode(pins)
+        #expect(try JSONDecoder().decode(DayPins.self, from: data) == pins)
+    }
+}

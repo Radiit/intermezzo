@@ -48,12 +48,29 @@ public nonisolated enum NotificationPlan {
         days: Int = 7,
         calendar: Calendar = .current
     ) -> [PlannedNotification] {
+        var pins = DayPins()
+        return plan(facts: facts, categoryNames: categoryNames, today: today, now: now,
+                    minutes: minutes, days: days, calendar: calendar, pins: &pins)
+    }
+
+    /// Same, using and updating `pins`: a day planned now keeps its fact when facts
+    /// arrive later, so the notification, the widget and the app agree on that day.
+    public static func plan(
+        facts: [Fact],
+        categoryNames: [String: String],
+        today: Day,
+        now: Date,
+        minutes: Int,
+        days: Int = 7,
+        calendar: Calendar = .current,
+        pins: inout DayPins
+    ) -> [PlannedNotification] {
         let hour = minutes / 60
         let minute = minutes % 60
         var result: [PlannedNotification] = []
         for offset in 0..<days {
             let day = today.adding(days: offset)
-            guard let fact = DailyPick.fact(for: day, in: facts) else { continue }
+            guard let fact = DailyPick.fact(for: day, in: facts, pins: &pins) else { continue }
             if offset == 0 {
                 let fire = calendar.date(from: DateComponents(
                     year: day.year, month: day.month, day: day.day, hour: hour, minute: minute))
@@ -128,13 +145,19 @@ enum DailyNotifications {
 
         let loader = FactLoader.shared
         let names = Dictionary(loader.categories.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+        let today = Day(.now)
+        var pins = DayPins.stored
+        let before = pins
         let items = NotificationPlan.plan(
             facts: loader.scheduledFacts,
             categoryNames: names,
-            today: Day(.now),
+            today: today,
             now: .now,
-            minutes: minutes
+            minutes: minutes,
+            pins: &pins
         )
+        pins.prune(today: today)
+        if pins != before { pins.store() }
         // Answer buttons: one category per question day (titles are that day's choices).
         let categories = items.compactMap { item -> UNNotificationCategory? in
             guard let id = item.categoryID else { return nil }

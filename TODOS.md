@@ -32,7 +32,7 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 - [ ] Put the real screen-recording link in `fastlane/metadata/review_information/notes.txt` (still `<PASTE RECORDING LINK HERE>`).
 - [ ] On a physical iPhone: widget and app show the same fact, Lock Screen widget, notification permission and tap, share to Photos, dark mode, Dynamic Type XXXL.
 - [ ] Check the first run of `app-tests.yml` on a macOS runner (written without one).
-- [ ] The build currently in review still has the old "reviewed by a person" text. The fixes are in this repo; ship them in the next version and update the store description then.
+- [ ] The build currently in review still has the old "reviewed by a person" text. The fixes are in this repo; ship them in the next version and update the store description then. (Review notes fixed in the pre-1.1 PR.)
 - [ ] Re-capture screenshots to show the trust layer (`marketing/raw/iphone/03-detail.png`).
 - [ ] Delete the unused `DEEPSEEK_API_KEY` repo secret.
 - [ ] Decide whether to keep or delete the local export zips and `ios 2/`, `ipad/` (now git-ignored, not deleted).
@@ -44,6 +44,8 @@ Source: CEO review + spec, 2026-11-28 (approach B "trust-first launch"). Full pl
 - [ ] Quiz backfill: running daily 03:00 UTC (25 facts/run, 2 tries each, up to 3 days per fact). First real run showed vague questions; fixed with a stricter prompt + standalone check (yield then 3/10, retries added). Watch the yield; target >= 80% of facts with a quiz.
 - [ ] Not verified yet: the widget answer buttons and the notification long-press answers on a real device (#3, #5). The app flow was checked in the simulator.
 - [ ] #6 Dogfood week: builder >= 5/7 days, 3 friends >= 4/7. If it fails, re-run office hours; do not add features.
+- [x] Pre-1.1 review fixes (2026-12-03, PR `fix/pre-1.1-review`): today's fact pinned per day so mid-day backfill cannot swap it (and void an answer); notifications use the same pins; quiz backfill starts with the next 14 days' facts; Past facts starts at launch day; review notes, description, release notes and name match the app.
+- [ ] Quiz coverage: 4 of 128 facts had a question on 2026-12-03. Check the next quiz runs reach the upcoming days first.
 - [ ] Small copy follow-up: the "Add the widget" card still says "See today's fact"; it could say "Answer today's question".
 
 ## Deferred

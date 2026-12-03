@@ -1,1 +1,6 @@
-First release.
+• A question of the day: answer a quick question about today's fact, right from the widget.
+• A Lock Screen widget for today's fact.
+• An optional daily reminder at the time you choose.
+• Share any fact as an image.
+• Browse past facts from the days you missed.
+• Today's fact now stays the same all day, on the widget, in the app and in your reminder.
