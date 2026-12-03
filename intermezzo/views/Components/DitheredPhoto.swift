@@ -47,6 +47,10 @@ struct DitheredPhoto: View {
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipped()
+            // Diagrams from Commons (SVG thumbnails) are mostly transparent with dark
+            // strokes; on the dark fill they vanished. Put every picture on paper first.
+            .background(Color.white)
+            .compositingGroup()
             .blur(radius: coarse ? 22 : 0, opaque: true)
             .ditherDuotone(dark: dark, light: light, dot: 2)
     }

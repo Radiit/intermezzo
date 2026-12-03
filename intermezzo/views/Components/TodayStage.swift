@@ -307,8 +307,8 @@ struct TodayQuizStage: View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
-                // Coarse dots until the reveal, so the picture can't give the answer away.
-                DitheredPhoto(fact: fact, coarse: !showReveal)
+                // Blurred until the reveal, so the picture can't give the answer away.
+                DitheredPhoto(fact: fact, coarse: !showReveal, height: 160)
                 if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
                     .padding(.top, DSSpacing.xs)
@@ -457,14 +457,15 @@ struct TodayFactStage: View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
-                DitheredPhoto(fact: fact)
+                DitheredPhoto(fact: fact, height: 150)
                 if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
                     .padding(.top, DSSpacing.xs)
             }
             let lead = Self.leadSentence(of: fact)
             Text(lead)
-                .font(.system(lead.count <= 120 ? .largeTitle : (lead.count <= 200 ? .title : .title2),
+                // Long first sentences step down sooner, so "The full story" stays on screen.
+                .font(.system(lead.count <= 80 ? .largeTitle : (lead.count <= 140 ? .title : .title2),
                               design: .serif, weight: .bold))
                 .foregroundStyle(DSColors.Text.primary)
                 .fixedSize(horizontal: false, vertical: true)
