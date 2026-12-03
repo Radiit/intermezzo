@@ -35,10 +35,23 @@ struct FactPhoto: View {
         .accessibilityHidden(true)
     }
 
+    /// Diagrams (Commons SVG files, rendered as PNG) are shown whole: cropping a
+    /// diagram to a wide strip keeps a meaningless middle patch. Photos fill.
+    private var isDiagram: Bool {
+        guard let image = fact.image else { return false }
+        return image.page.lowercased().hasSuffix(".svg") || image.url.lowercased().contains(".svg")
+    }
+
+    @ViewBuilder
     private func photo(_ image: Image) -> some View {
-        image
-            .resizable()
-            .scaledToFill()
+        let base = image.resizable()
+        Group {
+            if isDiagram {
+                base.scaledToFit().padding(DSSpacing.xs)
+            } else {
+                base.scaledToFill()
+            }
+        }
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipped()
