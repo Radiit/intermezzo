@@ -4,10 +4,14 @@ READ IT RIGHT FROM THE WIDGET
 Add the Intermezzo widget in small, medium or large. Today's fact is always shown in full: long facts continue on the next page with a tap, so nothing is cut off. Open a source in Safari or save the fact without opening the app.
 
 EVERY FACT HAS SOURCES
-Each fact links the articles and papers it comes from, so you can check it yourself. Facts are drafted with AI and checked automatically against their sources, and each fact shows the line from the source that backs it up. It can still be wrong, so every fact has a way to report a mistake.
+Each fact links the articles and papers it comes from, so you can check it yourself. Facts are drafted with AI and checked automatically against their sources, and many show the line from the source that backs them up. It can still be wrong, so every fact has a way to report a mistake.
 
 BROWSE AND SAVE
 • Today: the fact of the day, plus a few more to read
+• Question of the day: test yourself on today's fact, right from the widget
+• Past facts: catch up on the days you missed
+• Share any fact as an image
+• A daily reminder at the time you choose, and a Lock Screen widget
 • Explore: browse by category, from Space & Physics to Psychology
 • Saved: keep the facts you like, from the app or the widget
 • Search across every fact

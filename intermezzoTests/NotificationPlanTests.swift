@@ -80,6 +80,21 @@ struct NotificationPlanTests {
         #expect(items.first?.hour == 7)
         #expect(items.first?.minute == 30)
     }
+
+    @Test func plannedDaysArePinnedSoTheWidgetShowsTheSameFact() {
+        let pool = (0..<30).map { fact("f\($0)") }
+        let at = now("2026-12-01", hour: 6)
+        let today = Day(at, calendar: makassar)
+        var pins = DayPins()
+        let items = NotificationPlan.plan(facts: pool, categoryNames: names, today: today, now: at,
+                                          minutes: 8 * 60, days: 7, calendar: makassar, pins: &pins)
+        #expect(pins.ids.count == 7)
+        // Undated facts arrive later; each planned day still resolves to its notified fact.
+        let grown = pool + (0..<11).map { fact("g\($0)") }
+        for item in items {
+            #expect(DailyPick.fact(for: item.day, in: grown, pins: &pins)?.id == item.factID)
+        }
+    }
 }
 
 @Suite("Notification plan with a question")

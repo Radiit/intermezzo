@@ -120,11 +120,54 @@ public nonisolated enum DailyPick {
     public static func fact(for day: Day, in facts: [Fact]) -> Fact? {
         let pool = released(facts, today: day)
         guard !pool.isEmpty else { return nil }
+        return labelled(for: day, in: pool) ?? cycled(for: day, in: pool)
+    }
 
-        if let labelled = pool.filter({ releaseDay($0) == day }).min(by: { $0.id < $1.id }) {
-            return labelled
+    /// The fact for `day`, kept for the whole day once chosen.
+    ///
+    /// Same rules as `fact(for:in:)`, except the fallback cycle: its index depends on
+    /// the size of the pool, so facts that arrive during the day (the backfill adds
+    /// undated facts that are visible at once) would otherwise swap today's fact,
+    /// and an answer given earlier would stop counting. The first fallback pick for
+    /// a day is stored in `pins` and reused while that fact still exists.
+    ///
+    /// ```
+    ///   labelled with `day`? ──yes──> that fact (never pinned: already stable)
+    ///          │ no
+    ///   pinned for `day` and still released? ──yes──> the pinned fact
+    ///          │ no
+    ///   cycle over the pool ──> pin it ──> that fact
+    /// ```
+    public static func fact(for day: Day, in facts: [Fact], pins: inout DayPins) -> Fact? {
+        let pool = released(facts, today: day)
+        guard !pool.isEmpty else { return nil }
+        if let labelled = labelled(for: day, in: pool) { return labelled }
+        if let id = pins.id(for: day), let pinned = pool.first(where: { $0.id == id }) {
+            return pinned
         }
+        let pick = cycled(for: day, in: pool)
+        pins.pin(pick.id, for: day)
+        return pick
+    }
 
+    /// The fact for `day`, using and updating the pins shared through the App Group,
+    /// so the app, every widget and the notifications agree for the whole day.
+    public static func pinnedFact(for day: Day, in facts: [Fact], today: Day = Day(.now)) -> Fact? {
+        var pins = DayPins.stored
+        let before = pins
+        let result = fact(for: day, in: facts, pins: &pins)
+        pins.prune(today: today)
+        if pins != before { pins.store() }
+        return result
+    }
+
+    /// The released fact labelled with `day` (lowest id if several).
+    private static func labelled(for day: Day, in pool: [Fact]) -> Fact? {
+        pool.filter { releaseDay($0) == day }.min(by: { $0.id < $1.id })
+    }
+
+    /// Stable cycle over a non-empty pool, sorted by (release day, id).
+    private static func cycled(for day: Day, in pool: [Fact]) -> Fact {
         let ordered = pool.sorted {
             let a = releaseDay($0) ?? .distantPast
             let b = releaseDay($1) ?? .distantPast
@@ -133,6 +176,49 @@ public nonisolated enum DailyPick {
         let n = ordered.count
         let index = ((day.days(since: anchor) % n) + n) % n
         return ordered[index]
+    }
+}
+
+/// Which fact was picked by the fallback cycle on each day, keyed by `Day.iso`.
+/// Pure value type, so the rules are unit-tested without UserDefaults.
+public nonisolated struct DayPins: Codable, Equatable, Sendable {
+    /// Days kept before today. Pins ahead of today (planned notifications) are kept too.
+    public static let keepDays = 14
+
+    public private(set) var ids: [String: String] = [:]
+
+    public init(ids: [String: String] = [:]) {
+        self.ids = ids
+    }
+
+    public func id(for day: Day) -> String? { ids[day.iso] }
+
+    public mutating func pin(_ factID: String, for day: Day) {
+        ids[day.iso] = factID
+    }
+
+    /// Drops pins more than `keepDays` before `today`.
+    public mutating func prune(today: Day) {
+        ids = ids.filter { key, _ in
+            guard let day = Day(isoPrefix: key) else { return false }
+            return today.days(since: day) <= Self.keepDays
+        }
+    }
+
+    // MARK: Persistence (App Group)
+
+    private static let key = "dailyPick.pins"
+
+    public static var stored: DayPins {
+        guard let data = WidgetState.defaults.data(forKey: key),
+              let pins = try? JSONDecoder().decode(DayPins.self, from: data) else { return DayPins() }
+        return pins
+    }
+
+    public func store() {
+        if let data = try? JSONEncoder().encode(self) {
+            WidgetState.defaults.set(data, forKey: Self.key)
+        }
     }
 }
 

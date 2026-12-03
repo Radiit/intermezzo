@@ -93,7 +93,7 @@ struct Provider: TimelineProvider {
         }
 
         // One fact per day: same pick for every widget size, changes at midnight.
-        let fact = DailyPick.fact(for: today, in: facts) ?? facts[0]
+        let fact = DailyPick.pinnedFact(for: today, in: facts, today: today) ?? facts[0]
         let log = QuizLog.core
         let answer = log.answer(for: today).flatMap { $0.factID == fact.id ? $0 : nil }
         let entries = [FactEntry(

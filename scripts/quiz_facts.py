@@ -3,7 +3,8 @@
 Intermezzo — Quiz backfill ("guess first")
 ==========================================
 Adds a checked 3-option question to existing facts that don't have one yet.
-Facts with a verified source quote go first. Every attempt sets `quizChecked`
+Facts the app will show in the next UPCOMING_DAYS days go first, soonest first
+(see `upcoming_ids`), then facts with a verified source quote. Every attempt sets `quizChecked`
 (today) and increments `quizAttempts`; a fact is tried on up to 3 different days,
 then stays in statement mode. Fact text, sources and quotes are never changed.
 
@@ -16,7 +17,8 @@ Environment variables: FACTS_PROVIDER / FACTS_API_KEY / FACTS_BASE_URL / FACTS_M
 import argparse
 import os
 import time
-from typing import List, Optional, Tuple
+from datetime import date, timedelta
+from typing import Dict, List, Optional, Tuple
 
 import openai
 from openai import OpenAI
@@ -24,17 +26,58 @@ from openai import OpenAI
 import generate_facts as g
 
 DEFAULT_LIMIT = 25  # up to 4 calls per fact (2 tries x write + check); the Worker cap is 120/day
+UPCOMING_DAYS = 14  # how far ahead to look for the facts the app will show next
+
+# Must match DailyPick.anchor in intermezzoWidget/DailyPick.swift.
+CYCLE_ANCHOR = date(2026, 1, 1)
 
 
-def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None) -> List[dict]:
+def _release_day(fact: dict) -> Optional[date]:
+    days = []
+    for stamp in fact.get("deliveredAt") or []:
+        try:
+            days.append(date.fromisoformat(str(stamp)[:10]))
+        except ValueError:
+            pass
+    return min(days) if days else None
+
+
+def upcoming_ids(facts: List[dict], today: str, days: int = UPCOMING_DAYS) -> Dict[str, int]:
+    """Fact id -> first day offset (0 = today) on which the app shows it, for the
+    next `days` days. Mirrors DailyPick.fact(for:in:): the released fact labelled
+    with the day (lowest id), else a cycle over the released pool sorted by
+    (release day, id), indexed by days since CYCLE_ANCHOR. It is a forecast: the
+    app pins each day's pick, and facts added later can shift unpinned days."""
+    start = date.fromisoformat(today)
+    first: Dict[str, int] = {}
+    for offset in range(days):
+        day = start + timedelta(days=offset)
+        pool = [f for f in facts if (_release_day(f) or date.min) <= day]
+        if not pool:
+            continue
+        labelled = sorted(f["id"] for f in pool if _release_day(f) == day)
+        if labelled:
+            pick = labelled[0]
+        else:
+            ordered = sorted(pool, key=lambda f: (_release_day(f) or date.min, f["id"]))
+            pick = ordered[(day - CYCLE_ANCHOR).days % len(ordered)]["id"]
+        first.setdefault(pick, offset)
+    return first
+
+
+def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None,
+               horizon_days: int = UPCOMING_DAYS) -> List[dict]:
     """Facts without a quiz that have attempts left and were not tried today.
-    Verified ones (with a quote) first, then the fewest attempts, in file order."""
+    Facts shown in the next `horizon_days` days first (soonest first), then
+    verified ones (with a quote), then the fewest attempts, in file order."""
     today = today or g.today_utc()
+    soon = upcoming_ids(facts, today, horizon_days) if horizon_days > 0 else {}
     due = [f for f in facts
            if not f.get("quiz")
            and int(f.get("quizAttempts", 1 if f.get("quizChecked") else 0)) < g.MAX_QUIZ_ATTEMPTS
            and f.get("quizChecked") != today]
-    due.sort(key=lambda f: (0 if f.get("sourceQuote") else 1, int(f.get("quizAttempts", 0))))
+    due.sort(key=lambda f: (soon.get(f["id"], horizon_days),
+                            0 if f.get("sourceQuote") else 1, int(f.get("quizAttempts", 0))))
     return due[:limit]
 
 
