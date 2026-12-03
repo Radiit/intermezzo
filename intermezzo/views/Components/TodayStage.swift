@@ -307,7 +307,11 @@ struct TodayQuizStage: View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
+                // Coarse dots until the reveal, so the picture can't give the answer away.
+                DitheredPhoto(fact: fact, coarse: !showReveal)
+                if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
+                    .padding(.top, DSSpacing.xs)
             }
 
             Text(quiz.question)
@@ -453,7 +457,10 @@ struct TodayFactStage: View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
+                DitheredPhoto(fact: fact)
+                if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
+                    .padding(.top, DSSpacing.xs)
             }
             let lead = Self.leadSentence(of: fact)
             Text(lead)

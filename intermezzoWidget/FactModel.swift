@@ -62,6 +62,28 @@ public nonisolated struct Quiz: Codable, Hashable, Sendable {
     public var correctChoice: String { choices[answer] }
 }
 
+/// Photo of the day: a freely licensed Wikimedia file (see scripts/images.py).
+/// The app always shows it dithered, so the credit says so.
+public nonisolated struct FactImage: Codable, Hashable, Sendable {
+    public let url: String
+    public let credit: String
+    public let license: String
+    public let licenseUrl: String?
+    public let page: String
+
+    /// Only https Wikimedia files are loaded; anything else is ignored.
+    public var imageURL: URL? {
+        guard let url = URL(string: url), url.scheme == "https",
+              let host = url.host, host == "wikimedia.org" || host.hasSuffix(".wikimedia.org") else { return nil }
+        return url
+    }
+
+    public var pageURL: URL? { URL(string: page) }
+
+    /// "Photo: Jane Doe · CC BY-SA 4.0 · dithered"
+    public var creditLine: String { "Photo: \(credit) · \(license) · dithered" }
+}
+
 public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     public let id: String
     public let categoryId: String
@@ -81,10 +103,12 @@ public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {
     public var checkedAt: String? = nil
     /// The day's question. nil = statement mode (no quiz yet, or it failed its check).
     public var quiz: Quiz? = nil
+    /// Photo of the day, or nil (the app shows Mezzo instead).
+    public var image: FactImage? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, categoryId, topic, fact, deliveredAt, count, sources, sourceVerified
-        case sourceQuote, checkedAt, quiz
+        case sourceQuote, checkedAt, quiz, image
     }
 
     /// The quiz only when it passes every rule; anything else falls back to statement mode.

@@ -96,18 +96,32 @@ struct FactDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.section) {
                 // Category dither header carries the color; the nav title names it.
-                DitherMesh(color: fact.color, scrim: false)
-                    .frame(height: 96)
-                    .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
+                Group {
+                    if fact.image?.imageURL != nil {
+                        DitheredPhoto(fact: fact, height: 210)
+                    } else {
+                        DitherMesh(color: fact.color, scrim: false)
+                            .frame(height: 96)
+                            .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
+                    }
+                }
                     .overlay(alignment: .bottomLeading) {
                         if let label = dateLabel {
                             Text(label)
                                 .font(DSType.meta)
-                                .foregroundStyle(.white.opacity(0.9))
-                                .padding(DSSpacing.md)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, DSSpacing.sm)
+                                .padding(.vertical, 5)
+                                .background(.black.opacity(0.55), in: Capsule())
+                                .padding(DSSpacing.sm)
                         }
                     }
                     .accessibilityHidden(true)
+
+                if let image = fact.image {
+                    PhotoCredit(image: image)
+                        .padding(.top, -DSSpacing.md)
+                }
 
                 if let quiz = fact.validQuiz, let answer = QuizState.shared.answer(for: fact) {
                     Label {

@@ -4,7 +4,7 @@ title: Privacy Policy
 
 # Privacy Policy
 
-_Last updated: 27 November 2026_
+_Last updated: 3 December 2026_
 
 Intermezzo shows one short, sourced fact a day in the app and in a Home Screen widget. This policy explains what happens with your data. In short: **we don't collect any.**
 
@@ -19,6 +19,7 @@ Nothing. Intermezzo has no accounts, no sign-in, no analytics, no advertising, a
 ## Network requests the app makes
 
 - **New facts.** The app and widget download the public fact list (`facts.json`) from GitHub (`raw.githubusercontent.com`). This is a plain file download. It contains no information about you, but like any web request, GitHub's servers see your IP address. See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Photos.** Facts can show a freely licensed photo from Wikimedia Commons (`*.wikimedia.org`). The app loads it directly from Wikimedia, so Wikimedia's servers see a standard request from your device, including your IP address. No information about you is sent. See the [Wikimedia Foundation Privacy Policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy). Each photo is credited in the app with its author and licence.
 - **Source icons.** When you open a fact's sources, the app loads each source website's small icon (favicon) from that website. That website sees a standard request from your device.
 - **Opening a source** opens the website in Safari. What happens there is governed by that website's own privacy policy.
 
