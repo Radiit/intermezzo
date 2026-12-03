@@ -26,12 +26,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [newest, ios18]
+        include:
+          - os: newest
+            runner: macos-latest
+          # The macOS 15 image still has iOS 18 simulators; Xcode 26 builds for them.
+          - os: ios18
+            runner: macos-15
     name: test (${{ matrix.os }})
-    runs-on: macos-latest
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - name: Use Xcode 26 (the iOS 26 SDK is needed even when targeting iOS 18)
+        if: matrix.os == 'ios18'
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
 
       - name: Pick an iPhone simulator
         id: sim
