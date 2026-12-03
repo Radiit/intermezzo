@@ -5,7 +5,8 @@ Finds a freely licensed photo for a fact: the lead image of the Wikipedia page
 the fact cites, looked up on Wikimedia Commons with its licence and author.
 
 Only images whose licence allows reuse *with modification* are kept (the app
-renders photos as a dither), so: public domain, CC0, CC BY, CC BY-SA.
+crops photos to fit and blurs them until the answer), so: public domain, CC0,
+CC BY, CC BY-SA.
 Rejected: non-free files, NC (non-commercial) and ND (no derivatives) licences.
 
 Stored on the fact as:

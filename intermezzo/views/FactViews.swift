@@ -98,7 +98,7 @@ struct FactDetailView: View {
                 // Category dither header carries the color; the nav title names it.
                 Group {
                     if fact.image?.imageURL != nil {
-                        DitheredPhoto(fact: fact, height: 210)
+                        FactPhoto(fact: fact, height: 210)
                     } else {
                         DitherMesh(color: fact.color, scrim: false)
                             .frame(height: 96)

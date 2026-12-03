@@ -1,27 +1,22 @@
 import SwiftUI
 
-/// The photo of the day, always shown as a 1-bit duotone dither in the
-/// category colour ("dither is for pictures"). `coarse` blurs it into a soft
-/// dithered haze so the picture can't give the answer away; clearing the blur
-/// "develops" it. Without a photo, Mezzo stands in.
-struct DitheredPhoto: View {
+/// The photo of the day, shown clean (no dither: dithering turned fine detail,
+/// like the dots of the Ulam spiral, into noise). `coarse` blurs it until the
+/// answer, so the picture can't give it away; clearing the blur is the reveal.
+/// Without a photo, Mezzo stands in.
+struct FactPhoto: View {
     let fact: Fact
     var coarse = false
     var height: CGFloat = 190
 
-    private var dark: Color { fact.color.mix(with: .black, by: 0.62) }
-    private var light: Color { fact.color.mix(with: .white, by: 0.78) }
-
     var body: some View {
         ZStack {
-            dark
+            fact.color.mix(with: .black, by: 0.3)
             if let url = fact.image?.imageURL {
                 AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.4))) { phase in
                     switch phase {
                     case .success(let image):
-                        // "Develop" = a focus pull: the photo is blurred before it is dithered,
-                        // so it reads as a soft haze until the reveal animates the blur away.
-                        dithered(image)
+                        photo(image)
                             .animation(.easeInOut(duration: 1.1), value: coarse)
                             .transition(.opacity)
                     case .failure:
@@ -40,7 +35,7 @@ struct DitheredPhoto: View {
         .accessibilityHidden(true)
     }
 
-    private func dithered(_ image: Image) -> some View {
+    private func photo(_ image: Image) -> some View {
         image
             .resizable()
             .scaledToFill()
@@ -48,11 +43,10 @@ struct DitheredPhoto: View {
             .frame(height: height)
             .clipped()
             // Diagrams from Commons (SVG thumbnails) are mostly transparent with dark
-            // strokes; on the dark fill they vanished. Put every picture on paper first.
+            // strokes; they need paper behind them to be visible in dark mode.
             .background(Color.white)
             .compositingGroup()
             .blur(radius: coarse ? 22 : 0, opaque: true)
-            .ditherDuotone(dark: dark, light: light, dot: 2)
     }
 
     private var mezzo: some View {
@@ -60,7 +54,7 @@ struct DitheredPhoto: View {
     }
 }
 
-/// "Photo: Jane Doe · CC BY-SA 4.0 · dithered", linking to the file page.
+/// "Photo: Jane Doe · CC BY-SA 4.0", linking to the file page.
 struct PhotoCredit: View {
     let image: FactImage
 

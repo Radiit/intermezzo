@@ -63,7 +63,6 @@ public nonisolated struct Quiz: Codable, Hashable, Sendable {
 }
 
 /// Photo of the day: a freely licensed Wikimedia file (see scripts/images.py).
-/// The app always shows it dithered, so the credit says so.
 public nonisolated struct FactImage: Codable, Hashable, Sendable {
     public let url: String
     public let credit: String
@@ -80,8 +79,8 @@ public nonisolated struct FactImage: Codable, Hashable, Sendable {
 
     public var pageURL: URL? { URL(string: page) }
 
-    /// "Photo: Jane Doe · CC BY-SA 4.0 · dithered"
-    public var creditLine: String { "Photo: \(credit) · \(license) · dithered" }
+    /// "Photo: Jane Doe · CC BY-SA 4.0"
+    public var creditLine: String { "Photo: \(credit) · \(license)" }
 }
 
 public nonisolated struct Fact: Codable, Identifiable, Hashable, Sendable {

@@ -87,8 +87,8 @@ struct FactImageTests {
         #expect(image("https://wikimedia.org.evil.com/Crab.jpg").imageURL == nil)
     }
 
-    @Test func creditSaysItIsDithered() {
-        #expect(image("https://upload.wikimedia.org/a.jpg").creditLine == "Photo: NASA, ESA · CC BY 4.0 · dithered")
+    @Test func creditNamesAuthorAndLicence() {
+        #expect(image("https://upload.wikimedia.org/a.jpg").creditLine == "Photo: NASA, ESA · CC BY 4.0")
     }
 
     @Test func decodesWithAndWithoutImage() throws {

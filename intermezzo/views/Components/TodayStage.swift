@@ -308,7 +308,7 @@ struct TodayQuizStage: View {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
                 // Blurred until the reveal, so the picture can't give the answer away.
-                DitheredPhoto(fact: fact, coarse: !showReveal, height: 160)
+                FactPhoto(fact: fact, coarse: !showReveal, height: 160)
                 if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
                     .padding(.top, DSSpacing.xs)
@@ -457,7 +457,7 @@ struct TodayFactStage: View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
-                DitheredPhoto(fact: fact, height: 150)
+                FactPhoto(fact: fact, height: 150)
                 if let image = fact.image { PhotoCredit(image: image) }
                 CategoryChip(fact: fact)
                     .padding(.top, DSSpacing.xs)
