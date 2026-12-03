@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 17,
+  "version": 20,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -108,7 +108,8 @@
         ],
         "answer": 1
       },
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "neutron-star-density",
@@ -147,7 +148,15 @@
         ],
         "answer": 2
       },
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Moving_heart_of_the_Crab_Nebula.jpg/960px-Moving_heart_of_the_Crab_Nebula.jpg",
+        "credit": "NASA, ESA",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Moving_heart_of_the_Crab_Nebula.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "mpemba-effect",
@@ -175,7 +184,8 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "ocean-bioluminescence",
@@ -205,7 +215,15 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent.",
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Photinus_pyralis_Firefly_glowing.jpg",
+        "credit": "art farmer from evansville indiana, usa",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Photinus_pyralis_Firefly_glowing.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "voynich-manuscript",
@@ -233,7 +251,14 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Voynich_Manuscript_%2832%29.jpg/960px-Voynich_Manuscript_%2832%29.jpg",
+        "credit": "Unknown author Unknown author",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Voynich_Manuscript_(32).jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "ancient-brewery-abydos",
@@ -261,7 +286,15 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/AbydosFacade.jpg",
+        "credit": "Roland Unger",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:AbydosFacade.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "quantum-tunneling-everyday",
@@ -300,7 +333,8 @@
         ],
         "answer": 1
       },
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "honey-fungus-oregon",
@@ -328,7 +362,15 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Armillaria_mellea%2C_Honey_Fungus%2C_UK_1.jpg/960px-Armillaria_mellea%2C_Honey_Fungus%2C_UK_1.jpg",
+        "credit": "Stu's Images",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Armillaria_mellea,_Honey_Fungus,_UK_1.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "computer-bug-moth",
@@ -356,7 +398,8 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "blue-whale-lowest-note",
@@ -384,7 +427,8 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "oklo-natural-reactor",
@@ -412,7 +456,8 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "baader-meinhof-frequency-illusion",
@@ -442,7 +487,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias.",
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "brain-led-power",
@@ -470,7 +516,8 @@
       ],
       "count": 1,
       "sourceVerified": false,
-      "checkedAt": "2026-12-01"
+      "checkedAt": "2026-12-01",
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "lightning-same-place",
@@ -496,7 +543,15 @@
       "deliveredAt": [
         "2026-03-23T12:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/960px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+        "credit": "Maxime Raynal from France",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "tardigrade-cryptobiosis",
@@ -522,7 +577,15 @@
       "deliveredAt": [
         "2026-03-23T12:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Tardigrade_anhydrobiosis_cycle.svg/960px-Tardigrade_anhydrobiosis_cycle.svg.png",
+        "credit": "Chiswick Chap",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tardigrade_anhydrobiosis_cycle.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "wigner-rotation-relativity",
@@ -548,7 +611,14 @@
       "deliveredAt": [
         "2026-03-23T13:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/GPB_circling_earth.jpg/960px-GPB_circling_earth.jpg",
+        "credit": "NASA",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:GPB_circling_earth.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "enigma-human-factor",
@@ -574,7 +644,8 @@
       "deliveredAt": [
         "2026-03-23T15:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "tardigrade-space-vacuum",
@@ -600,7 +671,15 @@
       "deliveredAt": [
         "2026-03-23T15:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2.png/960px-SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2.png",
+        "credit": "Schokraie E, Warnken U, Hotz-Wagenblatt A, Grohme MA, Hengherr S, et al. (2012)",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "onion-tear-gas",
@@ -626,7 +705,15 @@
       "deliveredAt": [
         "2026-03-23T16:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/960px-Mixed_onions.jpg",
+        "credit": "Colin",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "red-sprites-tles",
@@ -652,7 +739,14 @@
       "deliveredAt": [
         "2026-03-23T17:15:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Sprite_over_Southeast_Asia_from_ISS.jpg/960px-Sprite_over_Southeast_Asia_from_ISS.jpg",
+        "credit": "Matthew Dominick",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sprite_over_Southeast_Asia_from_ISS.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "optical-illusion-filling",
@@ -678,7 +772,8 @@
       "deliveredAt": [
         "2026-03-23T18:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "four-color-theorem",
@@ -704,7 +799,8 @@
       "deliveredAt": [
         "2026-03-23T19:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "bird-magnetic-vision",
@@ -730,7 +826,8 @@
       "deliveredAt": [
         "2026-03-23T20:15:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "placebo-brain-chemistry",
@@ -756,7 +853,8 @@
       "deliveredAt": [
         "2026-03-23T21:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "pantheon-concrete-engineering",
@@ -782,7 +880,15 @@
       "deliveredAt": [
         "2026-03-23T21:45:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/960px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+        "credit": "NikonZ7II",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "sleep-memory-consolidation",
@@ -808,7 +914,8 @@
       "deliveredAt": [
         "2026-03-23T22:30:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "ny-animal-consciousness-declaration",
@@ -834,7 +941,8 @@
       "deliveredAt": [
         "2026-03-24T05:18:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "graphene-aerogel-lightest",
@@ -860,7 +968,14 @@
       "deliveredAt": [
         "2026-03-24T06:19:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Aerogel_hand.jpg",
+        "credit": "Courtesy NASA/JPL-Caltech",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Aerogel_hand.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "adult-neuroplasticity-training",
@@ -886,7 +1001,8 @@
       "deliveredAt": [
         "2026-03-24T07:21:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "supercooled-water-limit",
@@ -912,7 +1028,8 @@
       "deliveredAt": [
         "2026-03-24T08:51:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "astatine-rarest-element",
@@ -938,7 +1055,15 @@
       "deliveredAt": [
         "2026-03-24T09:36:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Glow_from_a_sample_of_astatine_%28cropped%29.jpg/960px-Glow_from_a_sample_of_astatine_%28cropped%29.jpg",
+        "credit": "NuclearAlex",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Glow_from_a_sample_of_astatine_(cropped).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "universal-cancer-vaccine-mrna",
@@ -964,7 +1089,8 @@
       "deliveredAt": [
         "2026-03-24T11:06:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "first-tid-solid-tumor",
@@ -990,7 +1116,8 @@
       "deliveredAt": [
         "2026-03-24T01:01:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "blood-test-cancer-early",
@@ -1016,7 +1143,8 @@
       "deliveredAt": [
         "2026-03-24T04:17:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "perovskite-solar-breakthrough",
@@ -1042,7 +1170,14 @@
       "deliveredAt": [
         "2026-03-24T08:06:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Perovskite_solar_cell.jpg/960px-Perovskite_solar_cell.jpg",
+        "credit": "Dennis Schroeder / National Renewable Energy Laboratory",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Perovskite_solar_cell.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "bacteriophage-ai-designed",
@@ -1068,7 +1203,8 @@
       "deliveredAt": [
         "2026-03-24T10:21:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "rubber-hand-illusion",
@@ -1087,7 +1223,8 @@
       "deliveredAt": [
         "2026-06-23T18:04:35.870862+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "deepest-ocean-point-mariana-trench",
@@ -1106,7 +1243,15 @@
       "deliveredAt": [
         "2026-06-23T18:04:38.517385+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Marianatrenchmap.png",
+        "credit": "wallace",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Marianatrenchmap.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "blindsight-vision-without-awareness",
@@ -1125,7 +1270,8 @@
       "deliveredAt": [
         "2026-06-23T18:04:41.158361+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "axolotl-regeneration-genome",
@@ -1144,7 +1290,15 @@
       "deliveredAt": [
         "2026-06-23T18:04:43.783468+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Axolotl_ganz.jpg/960px-Axolotl_ganz.jpg",
+        "credit": "LoKiLeCh",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "cancer-killed-by-cold",
@@ -1163,7 +1317,8 @@
       "deliveredAt": [
         "2026-06-23T18:04:46.804479+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "lycurgus-cup-nanotechnology",
@@ -1182,7 +1337,15 @@
       "deliveredAt": [
         "2026-06-23T18:04:49.003554+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Front_of_4th_century_CE_Roman_Lycurgus_Cup%2C_British_Museum_%281958%2C1202.1%29.jpg/960px-Front_of_4th_century_CE_Roman_Lycurgus_Cup%2C_British_Museum_%281958%2C1202.1%29.jpg",
+        "credit": "Chappsnet",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Front_of_4th_century_CE_Roman_Lycurgus_Cup,_British_Museum_(1958,1202.1).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "jupiter-core-dilution",
@@ -1208,7 +1371,14 @@
       "deliveredAt": [
         "2026-06-23T18:04:52.415344+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/960px-Jupiter_OPAL_2024.png",
+        "credit": "NASA/STSCI (S.T.A.R.S)",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "first-virus-computer-repair",
@@ -1227,7 +1397,14 @@
       "deliveredAt": [
         "2026-06-23T18:04:55.254039+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Elk_Cloner_poem.png",
+        "credit": "Richard Skrenta",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Elk_Cloner_poem.png"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "borwein-integral-pattern-break",
@@ -1246,7 +1423,8 @@
       "deliveredAt": [
         "2026-06-23T18:04:58.337879+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "nitinol-shape-memory-alloy",
@@ -1265,7 +1443,15 @@
       "deliveredAt": [
         "2026-06-23T18:05:01.709412+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Nitinol_draht.jpg/960px-Nitinol_draht.jpg",
+        "credit": "Petermaerki",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Nitinol_draht.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "capacitor-dram-invention",
@@ -1293,7 +1479,15 @@
       "sourceQuote": "In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Robert_Dennard.jpg/960px-Robert_Dennard.jpg",
+        "credit": "Fred Holland",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Robert_Dennard.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "kolmogorov-complexity",
@@ -1314,7 +1508,14 @@
       "sourceQuote": "The Kolmogorov complexity of an object, such as a piece of text, is the length of a shortest computer program (in a predetermined programming language) that produces the object as output.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mandelpart2_red.png/960px-Mandelpart2_red.png",
+        "credit": "Reguiieee at English Wikipedia",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Mandelpart2_red.png"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dunning-kruger-effect",
@@ -1342,7 +1543,15 @@
       "sourceQuote": "The Dunning–Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive assessments of their ability.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Dunning%E2%80%93Kruger_Effect2.svg/960px-Dunning%E2%80%93Kruger_Effect2.svg.png",
+        "credit": "https://commons.wikimedia.org/w/index.php?title=User:Diego_Moya",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dunning%E2%80%93Kruger_Effect2.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "antikythera-mechanism",
@@ -1370,7 +1579,15 @@
       "sourceQuote": "It could be used to predict astronomical positions and eclipses decades in advance.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Antikythera_Fragment_A_%28Front%29.webp/960px-Antikythera_Fragment_A_%28Front%29.webp",
+        "credit": "Logg Tandy",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "placebo-effect-pain-reduction",
@@ -1398,7 +1615,14 @@
       "sourceQuote": "A 2001 meta-analysis of the placebo effect looked at trials in 40 different medical conditions, and concluded the only one where it had been shown to have a significant effect was for pain.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02"
+      "quizChecked": "2026-12-02",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Cebocap.jpg",
+        "credit": "NIH, objects donated by Elaine and Arthur Shapiro",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Cebocap.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "vantablack-darkness-material",
@@ -1418,7 +1642,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The original Vantablack coating was grown from a chemical vapour deposition process (CVD) and is claimed to be the \"world's darkest material\", absorbing up to 99.965% of visible light measured perpendicular to the material.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Vantablack_02.JPG/960px-Vantablack_02.JPG",
+        "credit": "Surrey NanoSystems",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Vantablack_02.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "apollo-guidance-computer",
@@ -1438,7 +1670,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The AGC was the first computer based on silicon integrated circuits (ICs).",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Agc_view.jpg/960px-Agc_view.jpg",
+        "credit": "The original uploader was Grabert at German Wikipedia .",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Agc_view.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "monty-hall-problem",
@@ -1458,7 +1697,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "By the standard assumptions, the switching strategy has a 2/3 probability of winning the car, while the strategy of keeping the initial choice has only a 1/3 probability.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "von-restorff-effect",
@@ -1478,7 +1718,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The von Restorff effect, also known as the isolation effect, predicts that when multiple homogeneous stimuli are presented, the stimulus that differs from the rest is more likely to be remembered.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "mirror-touch-synesthesia",
@@ -1498,7 +1739,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "first-neural-network-computer",
@@ -1525,7 +1767,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Stochastic Neural Analog Reinforcement Calculator ( SNARC ) is a neural network machine designed by Marvin Minsky .",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Honeywell_C-1_Autopilot_Control_Panel.jpg/960px-Honeywell_C-1_Autopilot_Control_Panel.jpg",
+        "credit": "Sanjay Acharya",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Honeywell_C-1_Autopilot_Control_Panel.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "brinicles-icicle-tubes",
@@ -1552,7 +1802,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A brinicle (brine icicle, also known as an ice stalactite) is a downward-growing hollow tube of ice enclosing a plume of descending brine that is formed beneath developing sea ice.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Brinicle_formation.png/960px-Brinicle_formation.png",
+        "credit": "Nix Sunyata",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Brinicle_formation.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "stendhal-syndrome",
@@ -1572,7 +1830,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "I was in a sort of ecstasy, from the idea of being in Florence, close to the great men whose tombs I had seen.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Stendhal.jpg/960px-Stendhal.jpg",
+        "credit": "Olof Johan Södermark",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Stendhal.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "faecal-microbiota-transplantation",
@@ -1599,7 +1864,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Fecal microbiota transplant is approximately 85–90% effective in people with CDI for whom antibiotics have not worked or in whom the disease recurs following antibiotics.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/E_coli_at_10000x%2C_original.jpg/960px-E_coli_at_10000x%2C_original.jpg",
+        "credit": "Photo by Eric Erbe, digital colorization by Christopher Pooley, both of USDA,…",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dendrimer-self-assembly",
@@ -1626,7 +1898,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Dendrimers have very strong potential for these applications because their structure can lead to multivalent systems.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Graphs.jpg/960px-Graphs.jpg",
+        "credit": "Olukin at English Wikipedia",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Graphs.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "great-blue-hole-formation",
@@ -1646,7 +1925,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "It was formed during several phases of the Quaternary glaciation when sea levels were much lower.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Great_Blue_Hole.jpg",
+        "credit": "U.S. Geological Survey (USGS)",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "banach-tarski-paradox",
@@ -1666,7 +1952,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "A three-dimensional Euclidean ball is equidecomposable with two copies of itself.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "bionic-eye-argus-ii",
@@ -1693,7 +1980,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The Argus II is specifically designed to treat people with retinitis pigmentosa.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Visual_Processing_Through_Bionic_Eye.svg/960px-Visual_Processing_Through_Bionic_Eye.svg.png",
+        "credit": "Edesjardins19",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Visual_Processing_Through_Bionic_Eye.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dennis-ritchie-c-programming-language",
@@ -1720,7 +2015,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Ritchie created the C programming language and was one of the developers of the Unix operating system.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Dennis_Ritchie_2011.jpg",
+        "credit": "Denise Panyik-Dale",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -1740,7 +2043,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Hilbert imagines a hypothetical hotel with rooms numbered 1, 2, 3, and so on with no upper limit.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "fast-radio-bursts-extragalactic",
@@ -1767,7 +2071,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Astronomers estimate the average FRB releases as much energy in a millisecond as the Sun puts out in three days.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Frb_1.png/960px-Frb_1.png",
+        "credit": "Psr1909",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Frb_1.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -1794,7 +2106,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "This accounts for the short-term memory loss commonly experienced when people walk through doorways,",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Noun_Brain_Nithinan_2452319.svg/960px-Noun_Brain_Nithinan_2452319.svg.png",
+        "credit": "Nithinan Tatah, TH",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Noun_Brain_Nithinan_2452319.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "mid-ocean-ridge-hydrothermal-vents",
@@ -1821,7 +2141,14 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Relative to the majority of the deep sea, the areas around hydrothermal vents are biologically more productive, often hosting complex communities fueled by the chemicals dissolved in the vent fluids.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Blacksmoker_in_Atlantic_Ocean.jpg/960px-Blacksmoker_in_Atlantic_Ocean.jpg",
+        "credit": "P. Rona / OAR/National Undersea Research Program (NURP); NOAA",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "liquid-metal-gallium-alloys",
@@ -1848,7 +2175,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Gallium does not occur as a free element in nature, but rather as gallium(III) compounds in trace amounts in zinc ores (such as sphalerite) and in bauxite. The melting point of gallium, 29.7646 °C (85.5763 °F; 302.9146 K), is used as a temperature reference point.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png/960px-Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
+        "credit": "Arònel123",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "mary-seacole-jamaican-nurse",
@@ -1868,7 +2203,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "She was famous for her nursing work during the Crimean War and for publishing the first autobiography written by a woman of African descent in Britain.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "vint-cerf-internet-protocol",
@@ -1895,7 +2231,15 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "Cerf worked as assistant professor at Stanford University from 1972 to 1976 where he conducted research on packet network interconnection protocols and co-designed the DoD TCP/IP protocol suite with Kahn.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Dr_Vint_Cerf_ForMemRS_%28cropped%29.jpg",
+        "credit": "Duncan.Hull",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "collatz-conjecture",
@@ -1915,7 +2259,8 @@
       "checkedAt": "2026-11-28",
       "sourceQuote": "The conjecture is that these sequences always reach 1, no matter which positive integer is chosen to start the sequence.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "hoag-object-ring-galaxy",
@@ -1935,7 +2280,14 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "A nearly perfect ring of young hot blue stars circles the older yellow nucleus of this ring galaxy c. 600 million light-years away in the constellation Serpens.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hoag%27s_object.jpg/960px-Hoag%27s_object.jpg",
+        "credit": "NASA and The Hubble Heritage Team (STScI/AURA); Acknowledgment: Ray A. Lucas …",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Hoag%27s_object.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "capgras-delusion",
@@ -1962,7 +2314,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "The Capgras delusion is classified as a delusional misidentification syndrome, a class of beliefs that involves the misidentification of people, places, or objects.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "zombie-ants-fungus",
@@ -1989,7 +2342,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Infected hosts leave their canopy nests and foraging trails for the forest floor, an area with a temperature and humidity suitable for fungal growth; they then use their mandibles to attach themselves to a major vein on the underside of a leaf, where the host remains after its eventual death.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Ophiocordyceps_unilateralis.png/960px-Ophiocordyceps_unilateralis.png",
+        "credit": "David P. Hughes, Maj-Britt Pontoppidan",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Ophiocordyceps_unilateralis.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "pompeii-plaster-casts",
@@ -2009,7 +2370,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Organic remains, including wooden objects and human bodies, were interred in the ash; their decay allowed archaeologists to create moulds of figures in their final moments of life.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg/960px-Aerial_image_of_Pompeii_and_Mount_Vesuvius_%28view_from_the_southeast%29.jpg",
+        "credit": "Carsten Steger",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "shannon-information-theory",
@@ -2036,7 +2405,14 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "His 1948 paper \"A Mathematical Theory of Communication\" laid the foundations for the field of information theory,",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg/960px-C.E._Shannon._Tekniska_museet_43069_%282x3_crop%29.jpg",
+        "credit": "Unknown photographer, Bell Telephone Laboratories",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "embodied-cognition-motor-control",
@@ -2063,7 +2439,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Many features of cognition are embodied in that they are deeply dependent upon characteristics of the physical body of an agent, such that the agent's beyond-the-brain body plays a significant causal role, or a physically constitutive role, in that agent's cognitive processing.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/201803_Human_Male.png/960px-201803_Human_Male.png",
+        "credit": "DataBase Center for Life Science (DBCLS)",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:201803_Human_Male.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "blindsight-visual-awareness",
@@ -2090,7 +2474,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Blindsight is the ability of people who are cortically blind to respond to visual stimuli that they do not consciously see due to lesions in the primary visual cortex",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "optogenetic-therapy-for-blindness",
@@ -2117,7 +2502,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "In a medical application of optogenetic technology, vision was partially restored in a blind patient with retinitis pigmentosa.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/2026-Nobel-Prize-Channelrhodopsin-Hegasy_Illustration.png/960px-2026-Nobel-Prize-Channelrhodopsin-Hegasy_Illustration.png",
+        "credit": "Guido4",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2026-Nobel-Prize-Channelrhodopsin-Hegasy_Illustration.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "deep-blue-chess-victory",
@@ -2137,7 +2530,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "In 1997, it underwent an upgrade, and in a six-game rematch it defeated Kasparov by winning two games and drawing three.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Deep_Blue.jpg",
+        "credit": "James the photographer",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "poincare-conjecture-proof",
@@ -2157,7 +2558,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Every three-dimensional topological manifold which is closed, connected, and has trivial fundamental group is homeomorphic to the three-dimensional sphere.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dolphin-sleep-unihemispheric",
@@ -2184,7 +2586,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Unihemispheric slow-wave sleep (USWS) is sleep where one half of the brain rests while the other half remains alert.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Half_Sleeping_Bird.jpg/960px-Half_Sleeping_Bird.jpg",
+        "credit": "Hussain Kaouri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Half_Sleeping_Bird.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "baryon-asymmetry-problem",
@@ -2211,7 +2621,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "the observed imbalance in baryonic matter and antibaryonic matter in the observable universe",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/ElectronPositronAnnihilation.svg/960px-ElectronPositronAnnihilation.svg.png",
+        "credit": "Dirk Hünniger, Joel Holdsworth",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:ElectronPositronAnnihilation.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "neurogenesis-in-adulthood",
@@ -2238,7 +2656,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Neurogenesis can be a complex process in some mammals. In rodents for example, neurons in the central nervous system arise from three types of neural stem and progenitor cells: neuroepithelial cells, radial glial cells and basal progenitors, which go through three main divisions: symmetric…",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "malaria-parasite-cure-from-wormwood",
@@ -2265,7 +2684,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "It was discovered in 1972 by Tu Youyou, who shared the 2015 Nobel Prize in Physiology or Medicine for her discovery.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "turing-test-criteria",
@@ -2285,7 +2705,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "The Turing test was designed by Alan Turing to assess a machine's ability to exhibit intelligent behaviour equivalent to that of a human by imitating interactive dialogue.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Turing_test_diagram.png",
+        "credit": "Juan Alberto Sánchez Margallo",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Turing_test_diagram.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "sea-slug-kleptoplasty",
@@ -2312,7 +2740,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Some Elysia chlorotica slugs have even been known to be able to use photosynthesis for up to a year after only a few feedings.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Elysia-chlorotica-body.jpg/960px-Elysia-chlorotica-body.jpg",
+        "credit": "Karen N. Pelletreau et al.",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Elysia-chlorotica-body.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "metamaterial-negative-refraction",
@@ -2339,7 +2775,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Those that exhibit a negative index of refraction for particular wavelengths have been the focus of a substantial amount of research.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "gravitational-lensing-by-galaxy-clusters",
@@ -2366,7 +2803,14 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Galaxy clusters can produce separations of several arcminutes.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/A_Horseshoe_Einstein_Ring_from_Hubble.JPG/960px-A_Horseshoe_Einstein_Ring_from_Hubble.JPG",
+        "credit": "Lensshoe_hubble.jpg : ESA/Hubble & NASA derivative work: Bulwersator ( talk )",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:A_Horseshoe_Einstein_Ring_from_Hubble.JPG"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dendritic-spine-dynamics",
@@ -2393,7 +2837,8 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Spine plasticity is implicated in motivation, learning, and memory.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "zeolite-molecular-sieve",
@@ -2420,7 +2865,15 @@
       "checkedAt": "2026-11-29",
       "sourceQuote": "Zeolites are widely used as catalysts and sorbents",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/FAU_and_LTA.png/960px-FAU_and_LTA.png",
+        "credit": "Nao1958",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:FAU_and_LTA.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "arnold-chiari-computer-graphics",
@@ -2449,7 +2902,8 @@
       "deliveredAt": [
         "2026-12-01T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "turritopsis-dohrnii-immortality",
@@ -2471,13 +2925,14 @@
       "deliveredAt": [
         "2026-12-02T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "ulam-spiral-patterns",
       "categoryId": "mathematics-logic",
       "topic": "Mathematics/NumberTheory",
-      "fact": "The Ulam spiral, a mathematical curiosity discovered by Stanislaw Ulam in 1963, reveals intriguing patterns when prime numbers are marked on a grid of integers arranged in a spiral pattern. This spiral displays a surprising tendency for prime numbers to cluster along certain diagonals, a phenomenon not fully understood to this day. The Ulam spiral has been extensively studied, yet its properties and the reasons behind the observed patterns remain a subject of ongoing research and fascination in number theory. The discovery of the Ulam spiral has also led to the identification of other spiral patterns in mathematics, such as the Sackur-Tetrode equation in thermodynamics.",
+      "fact": "The Ulam spiral, a mathematical curiosity discovered by Stanislaw Ulam in 1963, reveals intriguing patterns when prime numbers are marked on a grid of integers arranged in a spiral pattern. This spiral displays a surprising tendency for prime numbers to cluster along certain diagonals, a phenomenon not fully understood to this day. The Ulam spiral has been extensively studied, yet its properties and the reasons behind the observed patterns remain a subject of ongoing research and fascination in number theory.",
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Ulam_spiral",
@@ -2493,7 +2948,15 @@
       "deliveredAt": [
         "2026-12-03T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Ulam_spiral_10x.svg/960px-Ulam_spiral_10x.svg.png",
+        "credit": "Morn",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ulam_spiral_10x.svg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "superfluid-helium-creep",
@@ -2522,7 +2985,8 @@
       "deliveredAt": [
         "2026-12-04T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "lycoris-radiation-resistant",
@@ -2542,7 +3006,14 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Deinococcus radiodurans is capable of withstanding an acute dose of 5,000 grays (Gy), or 500,000 rad, of ionizing radiation with almost no loss of viability, and an acute dose of 12,000 grays with 10% survivability.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Deinococcus_radiodurans.jpg",
+        "credit": "Credit: TEM of D. radiodurans acquired in the laboratory of Michael Daly, Uni…",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Deinococcus_radiodurans.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "default-mode-network-mind-wandering",
@@ -2569,7 +3040,14 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Other times that the DMN is active include when the individual is thinking about others, thinking about themselves, remembering the past, and planning for the future.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Default_mode_network-WRNMMC.jpg",
+        "credit": "John Graner, Neuroimaging Department, National Intrepid Center of Excellence,…",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Default_mode_network-WRNMMC.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "pigeonhole-principle",
@@ -2589,7 +3067,15 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "In mathematics, the pigeonhole principle states that if n items are put into m containers, with n > m, then at least one container must contain more than one item.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/TooManyPigeons.jpg/960px-TooManyPigeons.jpg",
+        "credit": "Pigeons-in-holes.jpg by en:User:BenFrantzDale ; this image by en:User:McKay",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "petra-nabataean-water-management",
@@ -2616,7 +3102,15 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "The Nabataeans developed an extensive water-management system at Petra, using channels, cisterns and reservoirs to collect and distribute water in the arid environment.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/960px-Al_Deir_Petra.JPG",
+        "credit": "Azurfrog",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "gene-editing-for-sickle-cell-disease",
@@ -2643,7 +3137,15 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "In November 2023, the United Kingdom's Medicines and Healthcare products Regulatory Agency (MHRA) became the first in the world to approve the use of the first drug based on CRISPR gene editing, Casgevy, to treat sickle-cell anemia and beta thalassemia.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png/960px-Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png",
+        "credit": "Deposition authors: Nishimasu, H., Ishitani, R., Nureki, O.; Visualization au…",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "synesthesia-mirror-touch",
@@ -2670,7 +3172,8 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "mantis-shrimp-polarized-vision",
@@ -2697,7 +3200,14 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Mantis shrimp are thought to have the most complex eyes in the animal kingdom and the most complex front-end for any visual system ever discovered.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/OdontodactylusScyllarus2.jpg/960px-OdontodactylusScyllarus2.jpg",
+        "credit": "Roy L. Caldwell, Department of Integrative Biology, University of California,…",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus2.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "cosmic-microwave-background-blackbody",
@@ -2724,7 +3234,15 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "The CMB has a thermal black body spectrum at a temperature of 2.725 48 ± 0.000 57 K.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Cosmic_Microwave_Background_%28CMB%29.jpeg/960px-Cosmic_Microwave_Background_%28CMB%29.jpeg",
+        "credit": "ESA and the Planck Collaboration",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Background_(CMB).jpeg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "lisp-programming-language",
@@ -2744,7 +3262,8 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "John McCarthy began developing Lisp in 1958 while he was at the Massachusetts Institute of Technology (MIT).",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "surreal-numbers-recursive-construction",
@@ -2764,7 +3283,15 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Research on the Go endgame by John Horton Conway led to the original definition and construction of surreal numbers.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Surreal_number_tree.svg/960px-Surreal_number_tree.svg.png",
+        "credit": "Lukáš Lánský If you want to help me create some nicer or more accurate versio…",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Surreal_number_tree.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dolphin-signature-whistles",
@@ -2784,7 +3311,14 @@
       "checkedAt": "2026-11-30",
       "sourceQuote": "Each dolphin has a distinct signature whistle that other members of its social group use to individually identify the whistler.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tursiops_truncatus_01.jpg/960px-Tursiops_truncatus_01.jpg",
+        "credit": "NASA",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "targeted-alpha-particle-therapy",
@@ -2804,7 +3338,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "Targeted alpha-particle therapy (or TAT ) is an in-development method of targeted radionuclide therapy of various cancers",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "fractals-mandelbrot-set",
@@ -2824,7 +3359,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "Images of the Mandelbrot set exhibit an infinitely complicated boundary that reveals progressively ever-finer recursive detail at increasing magnifications;",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mandel_zoom_00_mandelbrot_set.jpg/960px-Mandel_zoom_00_mandelbrot_set.jpg",
+        "credit": "Created by Wolfgang Beyer with the program Ultra Fractal 3 .",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mandel_zoom_00_mandelbrot_set.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "google-page-rank-algorithm",
@@ -2851,7 +3394,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "PageRank is a way of measuring the importance of website pages. According to Google: PageRank works by counting the number and quality of links to a page to determine a rough estimate of how important the website is.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "sea-pen-bioluminescence",
@@ -2878,7 +3422,14 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "When touched, some sea pens emit a bright greenish light; this is known as bioluminescence.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Haeckel_Pennatulida.jpg/960px-Haeckel_Pennatulida.jpg",
+        "credit": "Ernst Haeckel",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Pennatulida.jpg"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "pioneer-anomaly-solution",
@@ -2905,7 +3456,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "By 2012, several papers by different groups, all reanalyzing the thermal radiation pressure forces inherent in the spacecraft, showed that a careful accounting of this explains the entire anomaly; thus the cause is mundane and does not point to any new phenomenon or need to update the laws of…",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "superconducting-mgboron-diboride",
@@ -2932,7 +3484,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "The compound becomes superconducting at 39 K (−234 °C), which has attracted attention.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/MgB2powder.jpg",
+        "credit": "Materialscientist",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:MgB2powder.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "goodstein-theorem",
@@ -2952,7 +3512,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "In mathematical logic, Goodstein's theorem is a statement about the natural numbers, proved by Reuben Goodstein in 1944, which states that every Goodstein sequence (as defined below) eventually terminates at 0.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "ibm-deep-blue-chess-ai",
@@ -2979,7 +3540,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "In 1997, it underwent an upgrade, and in a six-game rematch it defeated Kasparov by winning two games and drawing three.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Deep_Blue.jpg",
+        "credit": "James the photographer",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "buckyball-structure-discovery",
@@ -3006,7 +3575,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "Kroto, Curl, and Smalley were awarded the 1996 Nobel Prize in Chemistry for their roles in the discovery of buckminsterfullerene and the related class of molecules, the fullerenes.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/C60-Fulleren-kristallin.JPG",
+        "credit": "Fotograf: Jochen Gschnaller",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:C60-Fulleren-kristallin.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "knot-theory-jones-polynomial",
@@ -3026,7 +3603,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "In the mathematical field of knot theory, the Jones polynomial is a knot polynomial discovered by Vaughan Jones in 1984.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "duck-billed-platypus-venom",
@@ -3053,7 +3631,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "The spurs of the male inject venom, which is powerful enough to inflict pain in humans.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/960px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg",
+        "credit": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "change-blindness-phenomenon",
@@ -3080,7 +3666,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "Change blindness is a perceptual phenomenon that occurs when a change in a visual stimulus is introduced and the observer does not notice it.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Globe_and_high_court_%28Spot_the_difference%29.jpg/960px-Globe_and_high_court_%28Spot_the_difference%29.jpg",
+        "credit": "Globe_and_high_court.jpg : created by jjron Globe_and_high_court_fix.jpg : cr…",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Globe_and_high_court_(Spot_the_difference).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "fastest-known-pulsar",
@@ -3107,7 +3701,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "PSR J1748−2446ad is the fastest-spinning pulsar known, at 716.35 Hz (times per second),",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Location_of_PSR_J1748-2446ad.png/960px-Location_of_PSR_J1748-2446ad.png",
+        "credit": "Zellfaze",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Location_of_PSR_J1748-2446ad.png",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -3134,7 +3736,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "Individuals homozygous for this mutation (Δ32/Δ32) lack functional CCR5 on cell surfaces and exhibit strong resistance to HIV-1 infection,",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/CCR5%2Bmembrane1.png/960px-CCR5%2Bmembrane1.png",
+        "credit": "Thomas Splettstoesser ( www.scistyle.com )",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:CCR5%2Bmembrane1.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "zeigarnik-effect",
@@ -3154,7 +3764,8 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "In psychology, the Zeigarnik effect (named after Lithuanian-Soviet psychologist Bluma Zeigarnik) postulates that people remember unfinished or interrupted tasks better than completed tasks.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "charles-babbage-difference-engine",
@@ -3181,7 +3792,15 @@
       "checkedAt": "2026-12-01",
       "sourceQuote": "The London Science Museum's difference engine, the first one built from Babbage's design.",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Babbage_Difference_Engine.jpg/960px-Babbage_Difference_Engine.jpg",
+        "credit": "User:geni",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02"
     },
     {
       "id": "dendrochronology-tree-ring-dating",
@@ -3207,6 +3826,105 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "Another fully anchored chronology that extends back 8,500 years exists for the bristlecone pine in the Southwest US (White Mountains of California).",
+      "deliveredAt": [],
+      "count": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tree.ring.arp.jpg/960px-Tree.ring.arp.jpg",
+        "credit": "Arpingstone",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Tree.ring.arp.jpg"
+      },
+      "imageChecked": "2026-12-02"
+    },
+    {
+      "id": "p Pareidolia-phenomenon",
+      "categoryId": "psychology-perception",
+      "topic": "CognitiveBiases/Perception",
+      "fact": "Humans see patterns: faces in objects, like the moon or toast, due to pareidolia.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pareidolia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Common examples include perceived images of animals, faces, or objects in cloud formations; seeing faces in inanimate objects; or lunar pareidolia like the Man in the Moon or the Moon rabbit.",
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg/960px-Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg",
+        "credit": "Merlingenial",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Felsengesicht_von_Dwejra_(Gozo,_Malta).jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "enigma-machine-cryptography",
+      "categoryId": "technology-computing",
+      "topic": "ComputerScience/Cryptography",
+      "fact": "The Enigma machine, invented by German engineer Arthur Scherbius, used a complex system of rotors and substitution tables to encrypt messages, and its decryption played a crucial role in Allied victory in WWII.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Many commentators say the flow of Ultra communications intelligence from the decrypting of Enigma, Lorenz, and other ciphers shortened the war substantially and may even have altered its outcome.",
+      "quiz": {
+        "question": "How did Enigma decryption affect WWII outcome?",
+        "choices": [
+          "Lengthened",
+          "Shortened",
+          "No effect"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg/960px-Enigma_%28crittografia%29_-_Museo_scienza_e_tecnologia_Milano.jpg",
+        "credit": "Alessandro Nassiri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "chaitin-omega-number",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/InformationTheory",
+      "fact": "Chaitin's Omega number is a mathematical constant that represents the probability of a random program halting, and its digits are unknowable.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Chaitin%27s_constant",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-02",
+      "sourceQuote": "Each halting probability is a normal and transcendental real number that is not computable, which means that there is no algorithm to compute its digits.",
+      "quizChecked": "2026-12-02",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-02",
       "deliveredAt": [],
       "count": 1
     }
