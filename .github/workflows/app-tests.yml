@@ -22,6 +22,12 @@ on:
 
 jobs:
   test:
+    # newest: the newest iPhone runtime. ios18: the oldest iOS the app supports.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [newest, ios18]
+    name: test (${{ matrix.os }})
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -30,14 +36,19 @@ jobs:
       - name: Pick an iPhone simulator
         id: sim
         run: |
-          ID=$(xcrun simctl list devices available -j | python3 -c "
-          import json, sys
+          ID=$(xcrun simctl list devices available -j | WANT="${{ matrix.os }}" python3 -c "
+          import json, os, sys
+          want = os.environ['WANT']
           for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              if want == 'ios18' and 'iOS-18' not in runtime:
+                  continue
               for d in devices:
                   if d['name'].startswith('iPhone') and d['isAvailable']:
                       print(d['udid']); sys.exit()
+          sys.exit('No iPhone simulator for ' + want)
           ")
           echo "id=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
 
       - name: Test
         run: |
