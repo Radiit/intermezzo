@@ -102,8 +102,9 @@ final class CollectedFacts {
         guard let mode = UserDefaults.standard.string(forKey: "debugCollection") else { return }
         WidgetState.defaults.removeObject(forKey: "collection.v1")
         FactCollection.update {
-            $0.migrate(hadPriorUse: mode == "all", released: FactLoader.shared.facts, keep: [],
-                       launchDay: PastFacts.launchDay)
+            $0.migrate(hadPriorUse: mode != "new", released: FactLoader.shared.facts.filter {
+                mode != "missed" || $0.id != "turritopsis-dohrnii-immortality"
+            }, keep: [], launchDay: PastFacts.launchDay)
         }
         reload()
     }

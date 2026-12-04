@@ -132,6 +132,28 @@ struct RootTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        #if DEBUG
+        .task {
+            // Screenshots: -debugTab explore|saved|search, -debugOpenFact <id>, -debugShareCard <id>.
+            let d = UserDefaults.standard
+            switch d.string(forKey: "debugTab") {
+            case "explore": selection = .explore
+            case "saved": selection = .saved
+            case "search": selection = .search
+            default: break
+            }
+            if let id = d.string(forKey: "debugOpenFact"),
+               let fact = FactLoader.shared.facts.first(where: { $0.id == id }) {
+                todayPath = [fact]
+            }
+            if let id = d.string(forKey: "debugShareCard"),
+               let fact = FactLoader.shared.facts.first(where: { $0.id == id }),
+               let data = ShareCard.pngData(for: fact),
+               let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+                try? data.write(to: dir.appendingPathComponent("sharecard.png"))
+            }
+        }
+        #endif
         // After the third save: the system rating sheet, a moment after the save settles.
         .onChange(of: bookmarkManager.reviewRequestToken) {
             Task {

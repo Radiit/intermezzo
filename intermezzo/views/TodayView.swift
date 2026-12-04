@@ -149,6 +149,11 @@ struct TodayView: View {
                 Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
+            #if DEBUG
+            .navigationDestination(isPresented: .constant(UserDefaults.standard.bool(forKey: "debugPast"))) {
+                PastFactsView()
+            }
+            #endif
         }
     }
 

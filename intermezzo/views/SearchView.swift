@@ -66,6 +66,9 @@ struct SearchView: View {
             .navigationDestination(for: FactList.self) { FactListView(list: $0) }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
         }
+        #if DEBUG
+        .task { if let q = UserDefaults.standard.string(forKey: "debugSearch") { query = q } }
+        #endif
     }
 }
 

@@ -19,8 +19,10 @@ struct ExploreView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 160), spacing: DSSpacing.sm)]
 
+    @State private var path = NavigationPath()
+
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: DSSpacing.lg) {
                     NavigationLink(value: FactList.all) {
@@ -71,6 +73,9 @@ struct ExploreView: View {
             .navigationDestination(for: FactList.self) { FactListView(list: $0) }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
         }
+        #if DEBUG
+        .task { if UserDefaults.standard.bool(forKey: "debugExploreAll") { path.append(FactList.all) } }
+        #endif
     }
 }
 
