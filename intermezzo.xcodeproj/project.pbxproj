@@ -507,7 +507,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzo-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzos;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -541,7 +541,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzo-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzos;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -574,7 +574,7 @@
 				DEVELOPMENT_TEAM = RFMZH4RJ7G;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzoWidget/intermezzoWidget-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzos;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -605,7 +605,7 @@
 				DEVELOPMENT_TEAM = RFMZH4RJ7G;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "intermezzoWidget/intermezzoWidget-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = Intermezzo;
+				INFOPLIST_KEY_CFBundleDisplayName = Intermezzos;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

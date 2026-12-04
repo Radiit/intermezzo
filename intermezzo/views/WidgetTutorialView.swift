@@ -93,7 +93,7 @@ private struct WidgetPreviewMock: View {
             DitherMesh(color: fact?.color ?? DSColors.Accent.primary)
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(fact?.categoryName ?? "Intermezzo")
+                Text(fact?.categoryName ?? "Intermezzos")
                     .font(.caption2.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(1.2)
@@ -125,7 +125,7 @@ private struct WidgetPreviewMock: View {
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Preview of the Intermezzo widget showing today's fact")
+        .accessibilityLabel("Preview of the Intermezzos widget showing today's fact")
     }
 }
 

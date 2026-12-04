@@ -29,8 +29,8 @@ public nonisolated enum WidgetTutorial {
              detail: "Press an empty spot on your Home Screen until the icons start to wiggle."),
         Step(id: 2, symbol: "plus.circle", title: "Tap Edit, then Add Widget",
              detail: "Edit is in the top-left corner. The + button there does the same."),
-        Step(id: 3, symbol: "magnifyingglass", title: "Search for Intermezzo",
-             detail: "Type the name in the search field, then tap Intermezzo."),
+        Step(id: 3, symbol: "magnifyingglass", title: "Search for Intermezzos",
+             detail: "Type the name in the search field, then tap Intermezzos."),
         Step(id: 4, symbol: "rectangle.3.group", title: "Pick a size and tap Add Widget",
              detail: "Swipe to compare small, medium and large. Larger sizes show more of the fact. Tap Done."),
     ]
@@ -41,7 +41,7 @@ public nonisolated enum WidgetTutorial {
         Step(id: 2, symbol: "slider.horizontal.3", title: "Tap Customize, then Lock Screen",
              detail: "Choose the Lock Screen, not the Home Screen."),
         Step(id: 3, symbol: "plus.rectangle.on.rectangle", title: "Tap the area under the clock",
-             detail: "Find Intermezzo in the list and pick the wide or the one-line widget."),
+             detail: "Find Intermezzos in the list and pick the wide or the one-line widget."),
     ]
 
     public static let widgetTips: [Step] = [

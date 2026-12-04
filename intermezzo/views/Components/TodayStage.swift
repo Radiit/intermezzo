@@ -18,6 +18,13 @@ enum Edition {
         let date = day.date()?.formatted(.dateTime.weekday(.wide).day().month(.wide)) ?? day.iso
         return "No. \(number(for: day)) · \(date)"
     }
+
+    /// Whether `day`'s fact comes with a question. Reads the shared pins but never
+    /// stores them, so asking about tomorrow changes nothing.
+    static func hasQuestion(on day: Day, in facts: [Fact], pins: DayPins = .stored) -> Bool {
+        var copy = pins
+        return DailyPick.fact(for: day, in: facts, pins: &copy)?.validQuiz != nil
+    }
 }
 
 // MARK: - Mezzo
@@ -84,12 +91,12 @@ struct Masthead: View {
     var body: some View {
         HStack(spacing: 8) {
             MezzoBadge(color: DSColors.Accent.primary, size: 26)
-            Text("Intermezzo")
+            Text("Intermezzos")
                 .font(.system(.title3, design: .serif, weight: .bold))
                 .foregroundStyle(DSColors.Text.primary)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Intermezzo")
+        .accessibilityLabel("Intermezzos")
         .accessibilityAddTraits(.isHeader)
     }
 }
@@ -204,18 +211,20 @@ private struct CategoryChip: View {
     }
 }
 
-/// Played · Right · next question countdown.
+/// Played · Right · countdown to tomorrow. Shown only after a question, and the
+/// countdown says "Next question" only when tomorrow really has one.
 private struct RitualStats: View {
     let played: Int
     let right: Int
     let today: Day
+    var nextHasQuestion = true
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             stat("\(played)", "Played")
             stat("\(right)", "Right")
             TimelineView(.periodic(from: .now, by: 1)) { context in
-                stat(countdown(from: context.date), "Next question")
+                stat(countdown(from: context.date), nextHasQuestion ? "Next question" : "Next fact")
             }
         }
         .padding(.vertical, DSSpacing.md)
@@ -245,6 +254,38 @@ private struct RitualStats: View {
     }
 }
 
+/// One quiet line under a day without a question: no scores, no ticking clock.
+/// It mentions tomorrow's question only when there is one.
+private struct TomorrowLine: View {
+    let nextHasQuestion: Bool
+
+    var body: some View {
+        Group {
+            if nextHasQuestion {
+                TimelineView(.periodic(from: .now, by: 60)) { context in
+                    Label("Tomorrow's question opens in \(Self.untilMidnight(from: context.date))",
+                          systemImage: "sparkles")
+                }
+            } else {
+                Label("A new fact arrives tomorrow.", systemImage: "moon.stars")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(DSColors.Text.secondary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, DSSpacing.md)
+        .overlay(alignment: .top) { Divider() }
+    }
+
+    /// "5 h 12 min", or "12 min" in the last hour.
+    static func untilMidnight(from now: Date) -> String {
+        let midnight = Calendar.current.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0),
+                                                 matchingPolicy: .nextTime) ?? now
+        let minutes = max(1, Int(midnight.timeIntervalSince(now) / 60))
+        return minutes >= 60 ? "\(minutes / 60) h \(minutes % 60) min" : "\(minutes) min"
+    }
+}
+
 private struct SourceCheckLine: View {
     let fact: Fact
     var body: some View {
@@ -265,6 +306,8 @@ private struct StoryButtons: View {
     let fact: Fact
     let shareText: String
     var title = "The full story"
+    /// The share card itself, rendered once, so the share sheet shows what goes out.
+    @State private var preview: Image?
 
     var body: some View {
         HStack(spacing: DSSpacing.sm) {
@@ -274,15 +317,60 @@ private struct StoryButtons: View {
             .buttonStyle(TactileButtonStyle(fill: DSColors.inverseFill, edge: DSColors.Text.tertiary, height: 54))
             .accessibilityHint("Opens the full fact and its sources")
 
-            ShareLink(item: shareText) {
+            // The image card, as on the fact page, with the short text alongside.
+            ShareLink(item: FactShareImage(fact: fact),
+                      message: Text(shareText),
+                      preview: SharePreview(fact.categoryName, image: preview ?? Image(systemName: "photo"))) {
                 Image(systemName: "square.and.arrow.up")
                     .font(.headline.weight(.bold))
                     .foregroundStyle(DSColors.Text.primary)
             }
             .buttonStyle(TactileButtonStyle(fill: DSColors.Surface.secondary, edge: DSColors.borderStrong, height: 54))
             .frame(width: 64)
-            .accessibilityLabel("Share")
+            .accessibilityLabel("Share as image")
         }
+        .task(id: fact.id) {
+            if let image = ShareCard.image(for: fact) { preview = Image(uiImage: image) }
+        }
+    }
+}
+
+// MARK: - Quiz card
+
+private let cardRadius: CGFloat = 28
+
+/// The question on a rounded card. While it waits for an answer, two cards in the
+/// category colour peek out underneath, like the next ones in a deck.
+private struct QuizCard<Content: View>: View {
+    let accent: Color
+    var peeking = false
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(DSSpacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(DSColors.Surface.primary,
+                        in: RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: cardRadius, style: .continuous)
+                .strokeBorder(DSColors.border, lineWidth: 1))
+            .shadow(color: DSColors.shadow, radius: 18, x: 0, y: 8)
+            .background(alignment: .bottom) {
+                ZStack(alignment: .bottom) {
+                    deckCard(inset: 28, drop: 16, tint: 0.78)
+                    deckCard(inset: 14, drop: 8, tint: 0.6)
+                }
+                .opacity(peeking ? 1 : 0)
+            }
+            .padding(.bottom, peeking ? 16 : 0)
+    }
+
+    private func deckCard(inset: CGFloat, drop: CGFloat, tint: Double) -> some View {
+        RoundedRectangle(cornerRadius: cardRadius, style: .continuous)
+            .fill(accent.mix(with: DSColors.Surface.primary, by: tint))
+            .padding(.horizontal, inset)
+            .offset(y: drop)
+            .accessibilityHidden(true)
     }
 }
 
@@ -299,6 +387,9 @@ struct TodayQuizStage: View {
     @State private var flipped = false
     @State private var showReveal = false
     @State private var mezzoToken = 0
+    /// False until the card has slid in; the choices follow one by one.
+    @State private var dealt = false
+    var nextHasQuestion = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var today: Day { Day(.now) }
@@ -314,35 +405,25 @@ struct TodayQuizStage: View {
                     .padding(.top, DSSpacing.xs)
             }
 
-            Text(quiz.question)
-                .font(.system(.largeTitle, design: .serif, weight: .bold))
-                .tracking(-0.4)
-                .foregroundStyle(DSColors.Text.primary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-
-            VStack(spacing: DSSpacing.xs) {
-                ForEach(Array(quiz.choices.enumerated()), id: \.offset) { index, choice in
-                    FlipTile(angle: flipped ? 180 : 0) {
-                        Button {
-                            choose(index)
-                        } label: {
-                            tileText(choice, color: DSColors.Text.primary)
-                        }
-                        .buttonStyle(TactileButtonStyle(fill: DSColors.Surface.primary, edge: DSColors.borderStrong))
-                        .disabled(answer != nil)
-                        .accessibilityLabel("Answer: \(choice)")
-                    } back: {
-                        revealedTile(choice, index: index)
-                    }
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.45).delay(Double(index) * 0.14),
-                               value: flipped)
+            QuizCard(accent: fact.color, peeking: answer == nil) {
+                VStack(alignment: .leading, spacing: DSSpacing.lg) {
+                    Text(quiz.question)
+                        .font(.system(.title, design: .serif, weight: .bold))
+                        .tracking(-0.4)
+                        .foregroundStyle(DSColors.Text.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    choices
                 }
             }
+            .offset(y: dealt ? 0 : 28)
+            .opacity(dealt ? 1 : 0)
+            .animation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.15), value: dealt)
+            .animation(DSMotion.standard, value: answer == nil)
 
             if showReveal, let answer {
                 reveal(answer)
-                    .transition(.opacity.combined(with: .offset(y: 8)))
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .onAppear {
@@ -352,12 +433,41 @@ struct TodayQuizStage: View {
             withTransaction(quiet) {
                 flipped = answer != nil
                 showReveal = answer != nil
+                if answer != nil || reduceMotion { dealt = true }
             }
+            if !dealt { dealt = true }
         }
         .onChange(of: answer) { _, new in
             // An answer that arrives from elsewhere while the screen is open.
             guard new != nil, !flipped else { return }
             runReveal()
+        }
+    }
+
+    private var choices: some View {
+        VStack(spacing: DSSpacing.xs) {
+            ForEach(Array(quiz.choices.enumerated()), id: \.offset) { index, choice in
+                FlipTile(angle: flipped ? 180 : 0) {
+                    Button {
+                        choose(index)
+                    } label: {
+                        tileText(choice, color: DSColors.Text.primary)
+                    }
+                    .buttonStyle(TactileButtonStyle(fill: DSColors.Background.primary, edge: DSColors.borderStrong))
+                    .disabled(answer != nil)
+                    .accessibilityLabel("Answer: \(choice)")
+                } back: {
+                    revealedTile(choice, index: index)
+                }
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.45).delay(Double(index) * 0.14),
+                           value: flipped)
+                // Dealt in from the right, one after another, once the card is up.
+                .offset(x: dealt ? 0 : 48)
+                .opacity(dealt ? 1 : 0)
+                .animation(reduceMotion ? nil : .spring(duration: 0.45, bounce: 0.2)
+                               .delay(0.18 + Double(index) * 0.07),
+                           value: dealt)
+            }
         }
     }
 
@@ -405,6 +515,13 @@ struct TodayQuizStage: View {
     }
 
     private func reveal(_ answer: QuizAnswer) -> some View {
+        VStack(alignment: .leading, spacing: DSSpacing.lg) {
+            QuizCard(accent: fact.color) { revealCard(answer) }
+            RitualStats(played: played, right: right, today: today, nextHasQuestion: nextHasQuestion)
+        }
+    }
+
+    private func revealCard(_ answer: QuizAnswer) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.md) {
             HStack(spacing: DSSpacing.sm) {
                 MezzoBadge(color: fact.color, size: 44, playToken: mezzoToken)
@@ -421,15 +538,12 @@ struct TodayQuizStage: View {
             SourceCheckLine(fact: fact)
 
             StoryButtons(fact: fact, shareText: shareText(answer))
-
-            RitualStats(played: played, right: right, today: today)
-                .padding(.top, DSSpacing.sm)
         }
     }
 
     private func shareText(_ answer: QuizAnswer) -> String {
         let mark = answer.correct ? "✅" : "💡"
-        return "Intermezzo No. \(Edition.number(for: today)) \(mark)\n\(quiz.question)\nOne question a day, with its source."
+        return "Intermezzos No. \(Edition.number(for: today)) \(mark)\n\(quiz.question)\nOne question a day, with its source."
     }
 }
 
@@ -437,8 +551,7 @@ struct TodayQuizStage: View {
 
 struct TodayFactStage: View {
     let fact: Fact
-    let played: Int
-    let right: Int
+    var nextHasQuestion = false
 
     /// The short hook when there is one, otherwise the first full sentence.
     static func leadSentence(of fact: Fact) -> String {
@@ -474,9 +587,10 @@ struct TodayFactStage: View {
             SourceCheckLine(fact: fact)
 
             StoryButtons(fact: fact,
-                         shareText: "Intermezzo No. \(Edition.number(for: today))\n\(lead)")
+                         shareText: "Intermezzos No. \(Edition.number(for: today))\n\(lead)")
 
-            RitualStats(played: played, right: right, today: today)
+            // No question today, so no scores and no clock.
+            TomorrowLine(nextHasQuestion: nextHasQuestion)
                 .padding(.top, DSSpacing.sm)
         }
     }

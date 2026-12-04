@@ -86,3 +86,20 @@ struct QuizLogTests {
         #expect(QuizLog.evaluate(factID: "x", choice: 0, todaysFact: nil) == nil)
     }
 }
+
+@MainActor
+@Suite("Tomorrow's question")
+struct TomorrowQuestionTests {
+    @Test func seesTheQuestionOnItsReleaseDay() {
+        let facts = [fact("a", release: "2026-12-04", quiz: nil), fact("b", release: "2026-12-05")]
+        #expect(Edition.hasQuestion(on: day("2026-12-05"), in: facts, pins: DayPins()))
+        #expect(!Edition.hasQuestion(on: day("2026-12-04"), in: facts, pins: DayPins()))
+    }
+
+    @Test func followsThePinnedFact() {
+        let facts = [fact("a", quiz: nil), fact("b")]   // undated: the cycle and the pins decide
+        let d = day("2026-12-05")
+        #expect(!Edition.hasQuestion(on: d, in: facts, pins: DayPins(ids: [d.iso: "a"])))
+        #expect(Edition.hasQuestion(on: d, in: facts, pins: DayPins(ids: [d.iso: "b"])))
+    }
+}

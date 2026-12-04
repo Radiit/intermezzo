@@ -13,7 +13,7 @@ import WidgetKit
 /// fact per day; there is deliberately no way to switch to another fact.
 struct ShowPageIntent: AppIntent {
     static var title: LocalizedStringResource { "Continue Reading" }
-    static var description: IntentDescription { "Shows the next part of today's Intermezzo fact." }
+    static var description: IntentDescription { "Shows the next part of today's Intermezzos fact." }
     static var isDiscoverable: Bool { false }
 
     @Parameter(title: "Fact ID") var factID: String
@@ -34,7 +34,7 @@ struct ShowPageIntent: AppIntent {
 /// Save or unsave a fact. Shared with the app's Saved tab through the App Group.
 struct ToggleBookmarkIntent: AppIntent {
     static var title: LocalizedStringResource { "Bookmark Fact" }
-    static var description: IntentDescription { "Saves or removes an Intermezzo fact from Saved." }
+    static var description: IntentDescription { "Saves or removes an Intermezzos fact from Saved." }
     static var isDiscoverable: Bool { false }
 
     @Parameter(title: "Fact ID") var factID: String
@@ -52,7 +52,7 @@ struct ToggleBookmarkIntent: AppIntent {
 /// be answered, and only once; a tap on a stale widget after midnight is ignored.
 struct AnswerQuizIntent: AppIntent {
     static var title: LocalizedStringResource { "Answer Today's Question" }
-    static var description: IntentDescription { "Answers today's Intermezzo question." }
+    static var description: IntentDescription { "Answers today's Intermezzos question." }
     static var isDiscoverable: Bool { false }
 
     @Parameter(title: "Fact ID") var factID: String

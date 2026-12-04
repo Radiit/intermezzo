@@ -205,9 +205,9 @@ computed values, (3) `blinkScale` is Y-axis-only squash — must preserve single
 instead of using `DSColors.Accent.primary`. This will drift from the app's design system over time.
 
 ### Tests
-- Swift: `intermezzoTests` (85 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
+- Swift: `intermezzoTests` (88 tests): `Day`, `DailyPick`, fact decoding, `NotificationPlan`, `PastFacts`, `ReviewPrompt`, `ReportMistake`, `WidgetTutorial`, share-card rendering. Pure logic lives in `nonisolated` types so it tests without UI. Set `TEST_RUNNER_SHARECARD_OUT=<dir>` to dump the rendered share-card PNGs for inspection.
 - Python: `python -m unittest discover -s scripts/tests -t scripts` (44 tests, stdlib + openai). Runs in `facts.yml` and `facts-validate.yml`.
-- `.github/workflows/app-tests.yml` runs the Swift tests on macOS. It has not been run on a real runner yet.
+- `.github/workflows/app-tests.yml` runs the Swift tests on macOS twice: on the newest iPhone simulator and on an iOS 18 one (the macOS 15 image, with Xcode 26 selected).
 - Not covered: widget timeline (needs a device), UI layout, notification delivery.
 
 ### ⚠️ Singleton-Heavy Architecture

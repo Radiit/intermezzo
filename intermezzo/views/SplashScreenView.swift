@@ -46,7 +46,7 @@ struct SplashScreenView: View {
                 .accessibilityHidden(true)
 
                 // Wordmark lands with the mascot's "Oh!" (frames 25–33).
-                Text("Intermezzo")
+                Text("Intermezzos")
                     .font(DSType.display)
                     .tracking(DSType.displayTracking)
                     .foregroundStyle(.white)
