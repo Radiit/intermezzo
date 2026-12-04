@@ -1,0 +1,114 @@
+name: UI Screenshots
+
+# Builds the app for an iPhone simulator and captures screenshots of Today and a
+# fact page in light and dark mode. Runs only on pushes to the ui-screenshots branch.
+
+on:
+  push:
+    branches: [ui-screenshots]
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode (the app targets iOS 26)
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          best = None
+          for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              for d in devices:
+                  if d['isAvailable'] and d['name'].startswith('iPhone') and 'Pro' in d['name'] and 'Max' not in d['name']:
+                      print(d['udid']); sys.exit()
+                  if best is None and d['isAvailable'] and d['name'].startswith('iPhone'):
+                      best = d['udid']
+          print(best)
+          ")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project intermezzo.xcodeproj \
+            -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -30; tail -30 build.log; exit 1; }
+          tail -5 build.log
+
+      - name: Capture
+        env:
+          SIM: ${{ steps.sim.outputs.id }}
+        run: |
+          set -x
+          mkdir -p shots
+          APP=$(find build/Build/Products -maxdepth 2 -name "intermezzo.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          sleep 20
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install "$SIM" "$APP"
+          SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
+          CONTAINER=""
+          shoot() { # name, wait, args...
+            local NAME=$1 WAIT=$2; shift 2
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$WAIT"
+            xcrun simctl io "$SIM" screenshot "shots/$NAME.png"
+          }
+          for MODE in light dark; do
+            xcrun simctl ui "$SIM" appearance "$MODE"
+            T="$MODE"
+            # Splash: grab several frames straight after launch.
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo $SKIP
+            for i in 1 2 3 4 5 6; do xcrun simctl io "$SIM" screenshot "shots/a-splash-$T-$i.png"; done
+            sleep 6
+            shoot "b-fact-nophoto-$T" 10 $SKIP -debugTodayFact ocean-bioluminescence -debugOpenFact octopus-hearts
+            shoot "c-explore-$T" 10 $SKIP -debugTab explore
+            shoot "d-all-facts-$T" 10 $SKIP -debugTab explore -debugExploreAll YES
+            shoot "e-search-$T" 10 $SKIP -debugTab search
+            shoot "f-widget-guide-$T" 12 -widgetTutorial.autoShown NO -widgetTutorial.dismissed NO -debugTodayFact ocean-bioluminescence
+            shoot "g-today-$T" 10 $SKIP -debugTodayFact neutron-star-density -debugShareCard neutron-star-density
+            CONTAINER=$(xcrun simctl get_app_container "$SIM" it-is.intermezzo data)
+            cp "$CONTAINER/Documents/sharecard.png" "shots/h-sharecard-$T.png" || true
+          done
+          # Home Screen, to see the new icon.
+          xcrun simctl terminate "$SIM" it-is.intermezzo || true
+          xcrun simctl launch "$SIM" com.apple.springboard || true
+          sleep 3
+          xcrun simctl io "$SIM" screenshot "shots/i-home-$T.png" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-screenshots
+          path: shots/
+
+      # Also commit the pictures to a branch of their own, so they can be read with git.
+      - name: Publish to the ui-screenshots-output branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screenshots-out
+          git rm -rq --cached .
+          git add -f shots/*.png
+          git commit -qm "UI screenshots for ${GITHUB_SHA}"
+          git push -f origin HEAD:refs/heads/ui-screenshots-output
