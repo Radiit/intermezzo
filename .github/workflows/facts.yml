@@ -8,12 +8,15 @@ name: Generate Weekly Facts
 #
 # Modes (workflow_dispatch input `mode`; schedules pick one automatically):
 #   weekly   7 new facts, released one per day         (Mondays 00:00 UTC)
-#   backfill daily 01:00 UTC: up to 20 facts, visible at once, until the pool has
+#   backfill daily 06:00 UTC: up to 20 facts, visible at once, until the pool has
 #            150 facts (then it does nothing). Also manual with `count`.
 #   backfill `count` new facts, visible at once        (manual, to fill the pool)
 #   recheck  re-verify sources of facts not checked in 90 days (1st of month, 02:00 UTC)
-#   quiz     add a checked 3-option question to facts without one (daily 03:00 UTC)
+#   quiz     add a checked 3-option question to facts without one (daily 00:30 UTC)
 #   images   add a freely licensed photo from the cited Wikipedia page (daily 03:30 UTC, no AI)
+#
+# Quiz runs first each day (00:30 UTC, just after the Worker's daily call cap resets),
+# backfill later (06:00 UTC), so new facts never use up the calls questions need.
 #
 # One-time repo setting required:
 #   Settings → Actions → General → Workflow permissions →
@@ -30,9 +33,9 @@ name: Generate Weekly Facts
 on:
   schedule:
     - cron: '0 0 * * 1'   # weekly batch
-    - cron: '0 1 * * *'   # daily backfill until the pool has 150 facts (see --until-total)
+    - cron: '30 0 * * *'  # daily quiz backfill, first after the call cap resets (does nothing once every fact was tried)
+    - cron: '0 6 * * *'   # daily backfill until the pool has 150 facts (see --until-total)
     - cron: '0 2 1 * *'   # monthly source re-check
-    - cron: '0 3 * * *'   # daily quiz backfill (does nothing once every fact was tried)
     - cron: '30 3 * * *'  # daily photo backfill (does nothing once every fact was checked)
   workflow_dispatch:
     inputs:
@@ -60,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 2 1 * *' && 'recheck' || (github.event.schedule == '0 1 * * *' && 'backfill' || (github.event.schedule == '0 3 * * *' && 'quiz' || (github.event.schedule == '30 3 * * *' && 'images' || 'weekly')))) }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '0 2 1 * *' && 'recheck' || (github.event.schedule == '0 6 * * *' && 'backfill' || (github.event.schedule == '30 0 * * *' && 'quiz' || (github.event.schedule == '30 3 * * *' && 'images' || 'weekly')))) }}
 
     steps:
       - name: Checkout main
