@@ -12,7 +12,7 @@ hero card on the home screen. Includes a WidgetKit extension for Home Screen wid
 - **Target:** iOS 26.2+ (`IPHONEOS_DEPLOYMENT_TARGET`)
 - **Language:** Swift, language mode 5 (`SWIFT_VERSION = 5.0`) with approachable concurrency and `MainActor` default isolation in the app target. Shared model types are marked `nonisolated`.
 - **Framework:** SwiftUI (no UIKit except `UIApplication`/`UIImpactFeedbackGenerator` helpers)
-- **Persistence:** UserDefaults / App Group defaults (bookmarks, reminder settings, review counters)
+- **Persistence:** UserDefaults / App Group defaults (bookmarks, collection, reminder settings, review counters); the collection is mirrored to iCloud key-value storage
 - **Data:** `facts.json`, bundled and refreshed from GitHub raw (see Content Pipeline). No accounts, no analytics.
 
 ## Architecture
@@ -22,6 +22,7 @@ intermezzo/                    # Main app target (module `intermezzo`)
 ├── intermezzoApp.swift        # @main, RootTabView (Today · Explore · Saved · Search), notification + review wiring
 ├── models/
 │   ├── BookmarkManager.swift  # Bookmarks (App Group, @Observable), counts saves for the review prompt
+│   ├── CollectedFacts.swift   # App view of FactCollection (@Observable), one-time migration, iCloud KVS sync, search split
 │   ├── DailyNotifications.swift # NotificationPlan (pure) + scheduling + tap handling (local only)
 │   ├── PastFacts.swift        # Archive grouping by month (pure)
 │   ├── ReportMistake.swift    # mailto link: radityaaydin@gmail.com, subject "false intermezzo"
@@ -46,6 +47,7 @@ intermezzoWidget/              # Widget extension target. EVERYTHING here is als
 │                              # (except files listed as exceptions in project.pbxproj).
 ├── FactModel.swift            # ⚠️ CENTRAL MODEL — Fact (+ sourceQuote, checkedAt), FactStore, FactLoader, Color(hex:)
 ├── DailyPick.swift            # Day (calendar day, no time zone) + DailyPick.fact(for:in:), shared by app/widget/notifications
+├── FactCollection.swift       # Collected fact ids (App Group). Explore/Search/Past show only these. Widget answers and saves collect too
 ├── WidgetState.swift          # Bookmarks, reading position, deep links, FactPager
 ├── facts.json                 # ⚠️ Symlink to ../intermezzo/viewmodels/facts.json
 ├── intermezzoWidget.swift     # Timeline provider + widgets: small/medium/large + Lock Screen (rectangular, inline)
