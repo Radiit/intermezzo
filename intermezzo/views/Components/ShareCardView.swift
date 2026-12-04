@@ -67,7 +67,7 @@ struct ShareCardView: View {
                             .lineLimit(1)
                     }
                     Spacer(minLength: 12)
-                    Text("Intermezzo")
+                    Text("Intermezzos")
                         .font(.system(size: 15, weight: .bold, design: .serif))
                         .foregroundStyle(.white)
                 }

@@ -54,7 +54,7 @@ struct AboutView: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: DSSpacing.xs) {
-                        Text("Intermezzo")
+                        Text("Intermezzos")
                             .font(DSType.display)
                             .tracking(DSType.displayTracking)
                         Text("One sourced fact a day, on your Home Screen.")
@@ -101,7 +101,7 @@ struct AboutView: View {
                     Text("Reminder")
                 } footer: {
                     Text(reminderDenied
-                         ? "Notifications are off for Intermezzo. Turn them on in Settings."
+                         ? "Notifications are off for Intermezzos. Turn them on in Settings."
                          : "A notification with the day's fact. It is scheduled on this device; nothing is sent anywhere.")
                 }
 
@@ -113,7 +113,7 @@ struct AboutView: View {
                         Label("Support & Feedback", systemImage: "questionmark.bubble")
                     }
                 } footer: {
-                    Text("Intermezzo has no accounts and collects no data. Bookmarks stay on this device.")
+                    Text("Intermezzos has no accounts and collects no data. Bookmarks stay on this device.")
                 }
 
                 Section {

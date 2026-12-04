@@ -20,7 +20,17 @@ struct TodayView: View {
 
     private var todaysFact: Fact? {
         guard !facts.isEmpty else { return nil }
+        #if DEBUG
+        // Screenshots and previews: launch with `-debugTodayFact <fact id>` to show that fact.
+        if let id = UserDefaults.standard.string(forKey: "debugTodayFact"),
+           let fact = facts.first(where: { $0.id == id }) { return fact }
+        #endif
         return DailyPick.pinnedFact(for: Day(.now), in: facts)
+    }
+
+    /// Whether tomorrow's fact has a question, so Today never promises one that isn't coming.
+    private var tomorrowHasQuestion: Bool {
+        Edition.hasQuestion(on: Day(.now).adding(days: 1), in: facts)
     }
 
     /// Answered today, or nothing to answer: the stage is done and the links may show.
@@ -33,12 +43,12 @@ struct TodayView: View {
     private var stage: some View {
         if let today = todaysFact, let quiz = today.validQuiz {
             TodayQuizStage(fact: today, quiz: quiz, answer: quizState.answer(for: today),
-                           played: quizState.answeredDays, right: quizState.rightCount) { choice in
-                quizState.choose(choice, for: today)
-            }
+                           played: quizState.answeredDays, right: quizState.rightCount,
+                           onAnswer: { choice in quizState.choose(choice, for: today) },
+                           nextHasQuestion: tomorrowHasQuestion)
             .id(today.id)
         } else if let today = todaysFact {
-            TodayFactStage(fact: today, played: quizState.answeredDays, right: quizState.rightCount)
+            TodayFactStage(fact: today, nextHasQuestion: tomorrowHasQuestion)
         } else {
             ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
                                    description: Text("Pull down to check for new facts."))
@@ -103,7 +113,7 @@ struct TodayView: View {
                     Button {
                         showingAbout = true
                     } label: {
-                        Label("About Intermezzo", systemImage: "info.circle")
+                        Label("About Intermezzos", systemImage: "info.circle")
                     }
                 }
             }

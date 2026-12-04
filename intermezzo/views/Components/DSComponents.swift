@@ -93,7 +93,7 @@ extension Fact {
     var shareText: String {
         var text = fact
         if let url = sources?.first?.url, !url.isEmpty { text += "\n\nSource: \(url)" }
-        return text + "\n\n— Intermezzo"
+        return text + "\n\n— Intermezzos"
     }
 }
 
