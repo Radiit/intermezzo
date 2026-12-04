@@ -2,8 +2,7 @@ import SwiftUI
 import UIKit
 
 /// Splash: Blender-rendered mascot animation (scripts/blender/splash_mascot.py)
-/// played as an RGBA frame sequence and dithered at runtime, over the same
-/// dithered mesh as the hero card. Blender's motion blur becomes dot trails.
+/// played as an RGBA frame sequence over the brand-violet category mesh.
 ///
 /// Timing: 30 fps, clocked from the first *rendered* tick, not from onAppear.
 /// The first frame waits on Metal shader compilation; a clock started at onAppear
@@ -33,12 +32,11 @@ struct SplashScreenView: View {
             let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
 
             ZStack {
-                DitherMesh(color: DSColors.Brand.violet, scrim: false)
+                CategoryMesh(color: DSColors.Brand.violet, scrim: false)
 
                 TimelineView(.periodic(from: .now, by: 1 / Self.fps)) { context in
                     SplashFrame(index: frameIndex(at: context.date))
                         .frame(width: side, height: side)
-                        .ditherAlpha()
                         .onChange(of: context.date) { _, date in tick(date) }
                 }
                 .frame(width: side, height: side)

@@ -18,16 +18,16 @@ extension Category {
     var tint: Color { Color(hex: color) }
 }
 
-// MARK: - Dither tile
+// MARK: - Category swatch
 
-/// Small square of category dither. Used as the leading image in list rows and
+/// Small square of category color. Used as the leading image in list rows and
 /// as category tiles — color identifies the category without a text label.
-struct DitherTile: View {
+struct CategorySwatch: View {
     let color: Color
     var size: CGFloat = 44
 
     var body: some View {
-        DitherFill(color: color)
+        CategoryFill(color: color)
             .frame(width: size, height: size)
             .clipShape(RoundedRectangle(cornerRadius: DSRadius.xs, style: .continuous))
             .accessibilityHidden(true)
@@ -36,7 +36,7 @@ struct DitherTile: View {
 
 // MARK: - Fact row (lists)
 
-/// Standard list row: dither tile + 3-line serif preview + category caption.
+/// Standard list row: category swatch + 3-line serif preview + category caption.
 /// Used inside `List` so rows get native swipe actions, context menus and selection.
 struct FactRow: View {
     let fact: Fact
@@ -48,7 +48,7 @@ struct FactRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: DSSpacing.sm) {
-            DitherTile(color: fact.color)
+            CategorySwatch(color: fact.color)
             VStack(alignment: .leading, spacing: DSSpacing.xxs) {
                 Text(fact.fact)
                     .font(DSType.cardFact)
@@ -95,12 +95,12 @@ struct FactDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.section) {
-                // Category dither header carries the color; the nav title names it.
+                // Category gradient header carries the color; the nav title names it.
                 Group {
                     if fact.image?.imageURL != nil {
                         FactPhoto(fact: fact, height: 210)
                     } else {
-                        DitherMesh(color: fact.color, scrim: false)
+                        CategoryMesh(color: fact.color, scrim: false)
                             .frame(height: 96)
                             .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
                     }

@@ -1,16 +1,9 @@
 """
-Widget assets: dither masks + brand glyph, as *template* images.
+Widget asset: the brand glyph, as a *template* image.
 
     python3 scripts/icon/make_widget_assets.py intermezzoWidget/Assets.xcassets
 
-Why template PNGs instead of the app's Metal dither shader: WidgetKit renders
-widgets as archived snapshots, so custom `colorEffect` shaders aren't reliable
-there. A 1-bit alpha mask tinted with `.foregroundStyle(categoryColor)` gives the
-same ordered-dither look, per category, with no shader.
-
-Outputs (each in its own .imageset, rendering intent = template):
-- widget_dither_small / _medium / _large : Bayer 8x8 dot field, dense at the
-  top-right, dissolving toward the bottom-left (text starts top-left).
+Output (its own .imageset, rendering intent = template):
 - widget_glyph : the mascot's glasses, pupils cut out.
 """
 
@@ -21,15 +14,6 @@ import sys
 import zlib
 
 import numpy as np
-
-BAYER8 = np.array([
-    [0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
-    [12, 44, 4, 36, 14, 46, 6, 38], [60, 28, 52, 20, 62, 30, 54, 22],
-    [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],
-    [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21],
-]) / 64 + 1 / 128
-
-DOT = 6  # px at @3x  -> 2 pt dots
 
 
 def write_rgba(path, alpha):
@@ -60,20 +44,6 @@ def imageset(root, name, png_writer):
         }, f, indent=2)
 
 
-def dither_mask(w_pt, h_pt):
-    w, h = w_pt * 3, h_pt * 3
-    ys, xs = np.mgrid[0:h, 0:w].astype(np.float64)
-    # Sample the gradient at each dot's center so every dot is a crisp square.
-    cx = (xs // DOT) * DOT + DOT / 2
-    cy = (ys // DOT) * DOT + DOT / 2
-    # Light source just off the top-right corner; ~70% of the shorter side of reach.
-    reach = max(w, h) * 0.95
-    d = np.hypot(cx - w * 1.02, cy + h * 0.05) / reach
-    v = np.clip(1 - d, 0, 1) ** 1.35 * 0.9
-    t = BAYER8[(ys // DOT).astype(int) % 8, (xs // DOT).astype(int) % 8]
-    return (v > t).astype(np.float64)
-
-
 def glyph():
     ss = 4
     w, h = 150 * ss, 60 * ss
@@ -97,10 +67,6 @@ def glyph():
 
 
 def main(root):
-    sizes = {"small": (170, 170), "medium": (364, 170), "large": (364, 382)}
-    for name, (w, h) in sizes.items():
-        imageset(root, f"widget_dither_{name}", lambda p, w=w, h=h: write_rgba(p, dither_mask(w, h)))
-        print("wrote", name)
     imageset(root, "widget_glyph", lambda p: write_rgba(p, glyph()))
     print("wrote glyph")
 

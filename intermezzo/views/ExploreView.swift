@@ -74,7 +74,7 @@ private struct CategoryTile: View {
         .foregroundStyle(.white)
         .padding(DSSpacing.md)
         .frame(maxWidth: .infinity, minHeight: 112, alignment: .bottomLeading)
-        .background(DitherMesh(color: category.tint))
+        .background(CategoryMesh(color: category.tint))
         .clipShape(RoundedRectangle(cornerRadius: DSRadius.md, style: .continuous))
         .accessibilityElement(children: .combine)
     }

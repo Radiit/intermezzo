@@ -39,7 +39,7 @@ intermezzo/                    # Main app target (module `intermezzo`)
 │       ├── Card.swift, CardHeroComponent.swift, CardSourcesComponent.swift, DSComponents.swift
 │       ├── TrustComponents.swift # SourceQuoteBlock, CheckStatusLine, HonestyFooter
 │       └── ShareCardView.swift   # 360x450pt card rendered at 3x = 1080x1350 (ImageRenderer)
-├── Theme/                     # DSColors, DSTokens (spacing/type/dither), Dither.metal
+├── Theme/                     # DSColors, DSTokens (spacing/type/category gradients), Grain.metal
 └── viewmodels/facts.json      # Content, versioned, 10 categories
 
 intermezzoWidget/              # Widget extension target. EVERYTHING here is also compiled into the app

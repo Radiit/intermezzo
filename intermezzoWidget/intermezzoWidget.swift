@@ -123,10 +123,10 @@ struct Provider: TimelineProvider {
 // that syncs with the app's Saved tab (App Group, see WidgetState).
 // One fact per day by design: no next/previous.
 //
-// Visual language matches the app: category color carried by an ordered-dither
-// dot field (template mask, see scripts/icon/make_widget_assets.py), fact set in
-// serif, no labels. White text stays ≥ 4.5:1 on both tones for every category hue:
-// base = color + 45–60% black, dots = color + 20% black (lightest hue #B8830F → 4.9:1).
+// Visual language matches the app: category color carried by a smooth gradient,
+// fact set in serif, no labels. White text stays ≥ 4.5:1 on every tone for every
+// category hue: base = color + 45–60% black, glow = color + 20% black
+// (lightest hue #B8830F → 4.9:1).
 struct intermezzoWidgetEntryView : View {
     var entry: Provider.Entry
     @Environment(\.widgetFamily) var family
@@ -148,11 +148,11 @@ struct intermezzoWidgetEntryView : View {
             }
         }
         .containerBackground(for: .widget) {
-            // The Lock Screen renders in the system's own style: no dither, no tint.
+            // The Lock Screen renders in the system's own style: no gradient, no tint.
             if family == .accessoryRectangular || family == .accessoryInline {
                 Color.clear
             } else {
-                WidgetBackdrop(color: entry.fact.color, family: family)
+                WidgetBackdrop(color: entry.fact.color)
             }
         }
         // Accessibility sizes would leave a few words per page; cap at xxxLarge.
@@ -235,19 +235,11 @@ private struct LockScreenView: View {
     }
 }
 
-/// Category-tinted base + dithered dot field. In accented/tinted Home Screen
-/// modes the system drops the container background, so nothing here carries meaning.
+/// Category-tinted base with a soft glow at the top-right (text starts top-left).
+/// In accented/tinted Home Screen modes the system drops the container background,
+/// so nothing here carries meaning.
 private struct WidgetBackdrop: View {
     let color: Color
-    let family: WidgetFamily
-
-    private var maskName: String {
-        switch family {
-        case .systemMedium: "widget_dither_medium"
-        case .systemLarge: "widget_dither_large"
-        default: "widget_dither_small"
-        }
-    }
 
     var body: some View {
         ZStack {
@@ -256,12 +248,12 @@ private struct WidgetBackdrop: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
-            Image(maskName)
-                .renderingMode(.template)
-                .resizable()
-                .interpolation(.none) // keep dots square when scaled to the device's widget size
-                .scaledToFill()
-                .foregroundStyle(color.mix(with: .black, by: 0.2))
+            EllipticalGradient(
+                colors: [color.mix(with: .black, by: 0.2), color.mix(with: .black, by: 0.2).opacity(0)],
+                center: .topTrailing,
+                startRadiusFraction: 0,
+                endRadiusFraction: 1.1
+            )
         }
     }
 }

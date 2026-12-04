@@ -1,9 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The image people share: the fact on its category dither, with its source and
-/// the app name. Laid out at 360x450 pt and rendered at 3x = 1080x1350 px, so the
-/// dither dots keep the same proportion as in the app.
+/// The image people share: the fact on its category gradient, with its source and
+/// the app name. Laid out at 360x450 pt and rendered at 3x = 1080x1350 px.
 struct ShareCardView: View {
     static let size = CGSize(width: 360, height: 450)
     static let renderScale: CGFloat = 3
@@ -33,7 +32,7 @@ struct ShareCardView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            DitherMesh(color: fact.color)
+            CategoryMesh(color: fact.color)
 
             VStack(alignment: .leading, spacing: 14) {
                 Text(categoryName)

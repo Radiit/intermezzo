@@ -8,8 +8,7 @@ Render (headless):
     blender -b --factory-startup --python scripts/blender/splash_mascot.py -- <output_dir>
 
 Output: RGBA PNG sequence splash_0001.png … with transparent background.
-The app dithers these frames at runtime (Theme/Dither.metal), so Blender's
-motion blur turns into dot trails.
+The app plays these frames as is over the brand-violet gradient.
 """
 
 import bpy
