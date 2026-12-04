@@ -4,7 +4,7 @@ import UIKit
 // Today is a daily ritual, in the spirit of a newspaper's games page: one
 // question, tactile tiles, a reveal worth waiting for, and a reason to come
 // back tomorrow. Intermezzo's own identity carries it: Mezzo (the glasses
-// mascot from the splash), the category dither, and New York serif.
+// mascot from the splash), the category color, and New York serif.
 
 // MARK: - Edition
 
@@ -29,7 +29,7 @@ enum Edition {
 
 // MARK: - Mezzo
 
-/// The mascot on a dithered badge. When `playToken` changes it plays the end of
+/// The mascot on a category-colored badge. When `playToken` changes it plays the end of
 /// the splash animation once (the eyes look around), then rests on the final pose.
 struct MezzoBadge: View {
     let color: Color
@@ -196,7 +196,7 @@ private struct EditionLine: View {
     }
 }
 
-/// The category as a small dithered chip, Connections-style.
+/// The category as a small colored chip, Connections-style.
 private struct CategoryChip: View {
     let fact: Fact
     var body: some View {

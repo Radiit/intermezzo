@@ -7,9 +7,8 @@ Design:
 - Mascot from intermezzo/intermezzos-app-icon-source.svg, without the temple arms
   (they ran to the icon edge and vanish at 60 pt), scaled to ~63% width and
   optically centered.
-- Background: two-tone ordered (Bayer 4x4) dither on large 32 px cells, the app's
-  texture language. Large cells keep it a deliberate pattern at small sizes
-  instead of moiré.
+- Background: smooth diagonal gradient with a soft glow from the top-left,
+  the same colors as the source SVG and the app's category gradients.
 - Rasterized from signed distance functions with 4x supersampling.
 """
 
@@ -23,8 +22,6 @@ import numpy as np
 N = 1024
 SS = 4                     # supersampling factor
 K = 0.9                    # mascot scale vs. the 1024 SVG (glasses ≈ 63% of width)
-CELL = 32                  # dither cell size in px
-BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
 
 
 def hex_rgb(h):
@@ -91,17 +88,16 @@ def mascot_layers():
 
 
 # ------------------------------------------------------------------ background
-def dither_background(dark, lit, falloff=1.25):
+def gradient_background(top, mid, bottom, glow, glow_alpha):
+    """Diagonal gradient (top-left -> bottom-right) plus a radial glow at the top-left."""
     ys, xs = np.mgrid[0:N, 0:N].astype(np.float64)
-    # Light enters from the top-left; value 1 there, 0 toward the bottom-right.
-    d = np.hypot(xs - N * 0.08, ys - N * 0.0) / (N * 1.25)
-    v = np.clip(1 - d, 0, 1) ** falloff
-    cy, cx = (ys // CELL).astype(int) % 4, (xs // CELL).astype(int) % 4
-    # Threshold per cell (sampled at cell centers so each cell is one flat square).
-    vc = v[(ys // CELL * CELL + CELL // 2).astype(int).clip(0, N - 1),
-           (xs // CELL * CELL + CELL // 2).astype(int).clip(0, N - 1)]
-    on = vc > BAYER4[cy, cx]
-    return np.where(on[..., None], lit, dark)
+    t = ((xs + ys) / (2 * (N - 1)))[..., None]
+    lower = mid * (t / 0.55) + top * (1 - t / 0.55)
+    upper = bottom * ((t - 0.55) / 0.45) + mid * (1 - (t - 0.55) / 0.45)
+    img = np.where(t < 0.55, lower, upper)
+    r = np.hypot(xs - N * 0.30, ys - N * 0.25) / (N * 0.65 * np.sqrt(2))
+    a = (np.clip(1 - r, 0, 1) * glow_alpha)[..., None]
+    return img * (1 - a) + glow * a
 
 
 def compose(bg, white, pupil, white_rgb, pupil_rgb):
@@ -133,15 +129,18 @@ def main(out_dir):
     W = hex_rgb("FFFFFF")
 
     variants = {
-        # Light: brand violet, lit corner dissolves into deep violet.
+        # Light: brand violet, lit top-left corner into deep violet (as the source SVG).
         "intermezzos-app-icon-1024.png": (
-            dither_background(hex_rgb("3A2E8C"), hex_rgb("6D5BD0")), W, hex_rgb("3F2C9E")),
-        # Dark: near-black field, violet only in the dither, so it sits with dark-mode icons.
+            gradient_background(hex_rgb("6D5BD0"), hex_rgb("5B3FC4"), hex_rgb("3F2C9E"),
+                                hex_rgb("9B8AF0"), 0.5), W, hex_rgb("3F2C9E")),
+        # Dark: near-black field with a violet glow, so it sits with dark-mode icons.
         "intermezzos-app-icon-1024 1.png": (
-            dither_background(hex_rgb("110E22"), hex_rgb("2D2563")), W, hex_rgb("4A3AB0")),
+            gradient_background(hex_rgb("2D2563"), hex_rgb("1A1540"), hex_rgb("110E22"),
+                                hex_rgb("4A3AB0"), 0.35), W, hex_rgb("4A3AB0")),
         # Tinted: grayscale; iOS maps luminance to the user's tint.
         "intermezzos-app-icon-1024 2.png": (
-            dither_background(hex_rgb("000000"), hex_rgb("2A2A2A")), W, hex_rgb("1A1A1A")),
+            gradient_background(hex_rgb("2A2A2A"), hex_rgb("161616"), hex_rgb("000000"),
+                                hex_rgb("3A3A3A"), 0.3), W, hex_rgb("1A1A1A")),
     }
     for name, (bg, w_rgb, p_rgb) in variants.items():
         write_png(os.path.join(out_dir, name), compose(bg, white, pupil, w_rgb, p_rgb))

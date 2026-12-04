@@ -19,7 +19,7 @@ struct SearchView: View {
                                 Label {
                                     Text(category.name)
                                 } icon: {
-                                    DitherTile(color: category.tint, size: 28)
+                                    CategorySwatch(color: category.tint, size: 28)
                                 }
                             }
                         }

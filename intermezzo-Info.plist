@@ -5,7 +5,7 @@
 	<!-- HTTPS (URLSession) only: exempt from export documentation. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- Launch screen matches the splash's dithered violet, so there is no white flash
+	<!-- Launch screen matches the splash's violet, so there is no white flash
 	     between tapping the icon and the first SwiftUI frame. Merged with the generated Info.plist. -->
 	<key>UILaunchScreen</key>
 	<dict>

@@ -66,7 +66,7 @@ extension View {
     func dsCard(radius: CGFloat = DSRadius.md) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         return self
-            .clipShape(shape) // full-bleed children (dither band) follow the card corners
+            .clipShape(shape) // full-bleed children follow the card corners
             .background(DSColors.Surface.primary, in: shape)
             .overlay(shape.strokeBorder(DSColors.border, lineWidth: 1))
             .shadow(color: DSColors.shadow, radius: 16, x: 0, y: 6)
@@ -180,38 +180,14 @@ struct DSBackground: View {
     }
 }
 
-// MARK: - Dither
+// MARK: - Category gradient
 //
-// Ordered Bayer dithering (Theme/Dither.metal) is the app's texture language:
-// it replaces the category label as the carrier of category color.
-// Dots are sized in points; 1.5pt reads as texture at arm's length without
-// competing with text.
+// Category color is carried by smooth gradients built from the category hue.
 
-enum DSDither {
-    static let dot: CGFloat = 1.5
-}
-
-extension View {
-    /// Posterize + dither (gradients → fine dot texture).
-    func ditherQuantize(levels: Float = 5, dot: CGFloat = DSDither.dot) -> some View {
-        colorEffect(ShaderLibrary.ditherQuantize(.float(levels), .float(dot)))
-    }
-
-    /// 1-bit alpha dither (fades → dissolving dot field).
-    func ditherAlpha(dot: CGFloat = DSDither.dot) -> some View {
-        colorEffect(ShaderLibrary.ditherAlpha(.float(dot)))
-    }
-
-    /// 1-bit duotone dither for photography.
-    func ditherDuotone(dark: Color, light: Color, dot: CGFloat = DSDither.dot) -> some View {
-        colorEffect(ShaderLibrary.ditherDuotone(.color(dark), .color(light), .float(dot)))
-    }
-}
-
-/// Dithered mesh gradient built from one color, pushed toward black so white
-/// text on it stays ≥ 4.5:1 even for light hues (e.g. #B8830F).
-/// Used by the hero card and the splash screen.
-struct DitherMesh: View {
+/// Mesh gradient built from one color, pushed toward black so white text on it
+/// stays ≥ 4.5:1 even for light hues (e.g. #B8830F).
+/// Used by Explore tiles, the fact header, the share card and the splash screen.
+struct CategoryMesh: View {
     let color: Color
     var scrim: Bool = true
 
@@ -233,7 +209,6 @@ struct DitherMesh: View {
                     deeper, deeper, deep
                 ]
             )
-            .ditherQuantize(levels: 6)
             if scrim {
                 LinearGradient(colors: [.clear, .black.opacity(0.35)], startPoint: .center, endPoint: .bottom)
             }
@@ -241,9 +216,9 @@ struct DitherMesh: View {
     }
 }
 
-/// Solid dithered fill in a category color (selected chips, small surfaces).
+/// Solid category fill for small surfaces (list and search swatches).
 /// Darkened toward black so white text on it stays ≥ 4.5:1 for every category hue.
-struct DitherFill: View {
+struct CategoryFill: View {
     let color: Color
 
     var body: some View {
@@ -252,30 +227,5 @@ struct DitherFill: View {
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )
-        .ditherQuantize(levels: 6)
-    }
-}
-
-/// Category-colored band that dissolves downward. Sits full-bleed at the top
-/// of a card where the category label used to be.
-struct DitherBand: View {
-    let color: Color
-    var height: CGFloat = 28
-
-    var body: some View {
-        // Reaches zero before the bottom edge so the sparsest Bayer row
-        // dissolves instead of reading as a ruled dotted line.
-        LinearGradient(
-            stops: [
-                .init(color: color, location: 0),
-                .init(color: color.opacity(0.5), location: 0.4),
-                .init(color: color.opacity(0), location: 0.85)
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-        .ditherAlpha()
-        .frame(height: height)
-        .accessibilityHidden(true)
     }
 }

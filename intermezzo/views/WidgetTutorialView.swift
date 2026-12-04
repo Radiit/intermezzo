@@ -90,7 +90,7 @@ private struct WidgetPreviewMock: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            DitherMesh(color: fact?.color ?? DSColors.Accent.primary)
+            CategoryMesh(color: fact?.color ?? DSColors.Accent.primary)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(fact?.categoryName ?? "Intermezzos")

@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The photo of the day, shown clean (no dither: dithering turned fine detail,
-/// like the dots of the Ulam spiral, into noise). `coarse` blurs it until the
+/// The photo of the day, shown as is. `coarse` blurs it until the
 /// answer, so the picture can't give it away; clearing the blur is the reveal.
 /// Without a photo, Mezzo stands in.
 struct FactPhoto: View {
