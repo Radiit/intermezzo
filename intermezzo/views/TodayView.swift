@@ -10,6 +10,7 @@ struct TodayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
     @State private var quizState = QuizState.shared
+    @State private var collection = CollectedFacts.shared
     @State private var showingWidgetTutorial = false
     /// nil until WidgetKit answers; the card stays hidden while we do not know.
     @State private var installedWidgets: Int?
@@ -43,12 +44,13 @@ struct TodayView: View {
     private var stage: some View {
         if let today = todaysFact, let quiz = today.validQuiz {
             TodayQuizStage(fact: today, quiz: quiz, answer: quizState.answer(for: today),
+                           collected: collection.count,
                            played: quizState.answeredDays, right: quizState.rightCount,
                            onAnswer: { choice in quizState.choose(choice, for: today) },
                            nextHasQuestion: tomorrowHasQuestion)
             .id(today.id)
         } else if let today = todaysFact {
-            TodayFactStage(fact: today, nextHasQuestion: tomorrowHasQuestion)
+            TodayFactStage(fact: today, collected: collection.count, nextHasQuestion: tomorrowHasQuestion)
         } else {
             ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
                                    description: Text("Pull down to check for new facts."))
@@ -135,10 +137,15 @@ struct TodayView: View {
                     showingWidgetTutorial = true
                 }
             }
+            // Seeing today's fact collects it (also after midnight, when it changes).
+            .onChange(of: todaysFact?.id, initial: true) { _, id in
+                if let id { collection.collect(id) }
+            }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 // Answers may have come from the widget or a notification meanwhile.
                 quizState.reload()
+                if let id = todaysFact?.id { collection.collect(id) }
                 Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }

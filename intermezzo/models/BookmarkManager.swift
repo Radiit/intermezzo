@@ -50,6 +50,7 @@ public final class BookmarkManager {
             savedIds.remove(fact.id)
         } else {
             savedIds.insert(fact.id)
+            CollectedFacts.shared.collect(fact.id)
             noteSave()
         }
         saveBookmarks()

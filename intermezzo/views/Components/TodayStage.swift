@@ -211,9 +211,10 @@ private struct CategoryChip: View {
     }
 }
 
-/// Played · Right · countdown to tomorrow. Shown only after a question, and the
-/// countdown says "Next question" only when tomorrow really has one.
+/// Collected · Right (of played) · countdown to tomorrow. Shown only after a question,
+/// and the countdown says "Next question" only when tomorrow really has one.
 private struct RitualStats: View {
+    let collected: Int
     let played: Int
     let right: Int
     let today: Day
@@ -221,8 +222,8 @@ private struct RitualStats: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            stat("\(played)", "Played")
-            stat("\(right)", "Right")
+            stat("\(collected)", "Collected")
+            stat("\(right)/\(played)", "Right")
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 stat(countdown(from: context.date), nextHasQuestion ? "Next question" : "Next fact")
             }
@@ -257,10 +258,15 @@ private struct RitualStats: View {
 /// One quiet line under a day without a question: no scores, no ticking clock.
 /// It mentions tomorrow's question only when there is one.
 private struct TomorrowLine: View {
+    var collected = 0
     let nextHasQuestion: Bool
 
     var body: some View {
-        Group {
+        VStack(alignment: .leading, spacing: DSSpacing.xs) {
+            if collected > 0 {
+                Label(collected == 1 ? "1 fact in your collection" : "\(collected) facts in your collection",
+                      systemImage: "square.stack")
+            }
             if nextHasQuestion {
                 TimelineView(.periodic(from: .now, by: 60)) { context in
                     Label("Tomorrow's question opens in \(Self.untilMidnight(from: context.date))",
@@ -380,6 +386,8 @@ struct TodayQuizStage: View {
     let fact: Fact
     let quiz: Quiz
     let answer: QuizAnswer?
+    /// Facts in the collection, shown with the scores.
+    var collected = 0
     let played: Int
     let right: Int
     var onAnswer: (Int) -> Void
@@ -517,7 +525,8 @@ struct TodayQuizStage: View {
     private func reveal(_ answer: QuizAnswer) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             QuizCard(accent: fact.color) { revealCard(answer) }
-            RitualStats(played: played, right: right, today: today, nextHasQuestion: nextHasQuestion)
+            RitualStats(collected: collected, played: played, right: right, today: today,
+                        nextHasQuestion: nextHasQuestion)
         }
     }
 
@@ -551,6 +560,8 @@ struct TodayQuizStage: View {
 
 struct TodayFactStage: View {
     let fact: Fact
+    /// Facts in the collection, shown in the quiet line at the bottom.
+    var collected = 0
     var nextHasQuestion = false
 
     /// The short hook when there is one, otherwise the first full sentence.
@@ -590,7 +601,7 @@ struct TodayFactStage: View {
                          shareText: "Intermezzos No. \(Edition.number(for: today))\n\(lead)")
 
             // No question today, so no scores and no clock.
-            TomorrowLine(nextHasQuestion: nextHasQuestion)
+            TomorrowLine(collected: collected, nextHasQuestion: nextHasQuestion)
                 .padding(.top, DSSpacing.sm)
         }
     }

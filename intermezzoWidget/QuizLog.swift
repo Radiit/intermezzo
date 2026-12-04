@@ -87,6 +87,8 @@ public nonisolated enum QuizLog {
         if let correct = evaluate(factID: factID, choice: choice, todaysFact: todays),
            state.record(day: today, factID: factID, choice: choice, correct: correct, at: at) {
             save(state)
+            // Answering today's question collects today's fact.
+            FactCollection.collect(factID: factID, today: today)
             WidgetState.reloadWidgets()
         }
         return state.answer(for: today)

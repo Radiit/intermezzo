@@ -19,6 +19,12 @@ struct intermezzoApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+        // Collections: move this phone over once, then pull in the iCloud copy.
+        CollectedFacts.shared.migrateIfNeeded()
+        #if DEBUG
+        CollectedFacts.shared.applyDebugLaunchArgument()
+        #endif
+        CollectedFacts.shared.sync()
     }
 
     var body: some Scene {
@@ -37,6 +43,8 @@ struct intermezzoApp: App {
                 // Opened from a widget tap: the widget is installed and in use.
                 WidgetTutorial.markUsed()
                 guard let fact = FactLoader.shared.facts.first(where: { $0.id == id }) else { return }
+                // A widget tap counts as meeting today's fact.
+                CollectedFacts.shared.collectIfToday(fact)
                 // Coming from the widget: skip the splash, go straight to the fact.
                 dismissSplash()
                 linkedFact = fact
@@ -45,9 +53,11 @@ struct intermezzoApp: App {
                 // Tapping a daily notification opens that fact.
                 NotificationDelegate.shared.handler = { id in
                     guard let fact = FactLoader.shared.facts.first(where: { $0.id == id }) else { return }
+                    CollectedFacts.shared.collectIfToday(fact)
                     dismissSplash()
                     linkedFact = fact
                 }
+                CollectedFacts.shared.collectToday()
                 Task { await DailyNotifications.reschedule() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
@@ -63,7 +73,9 @@ struct intermezzoApp: App {
                 // Returning to foreground: check at most every 6 hours.
                 guard newPhase == .active else { return }
                 bookmarkManager.reload() // bookmarks toggled from the widget
+                CollectedFacts.shared.sync() // collected from the widget or another phone
                 FactLoader.shared.refreshReleasedFacts()
+                CollectedFacts.shared.collectToday()
                 Task {
                     await DailyNotifications.reschedule()
                     await FactLoader.shared.refreshIfStale()

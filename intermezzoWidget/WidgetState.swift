@@ -47,6 +47,8 @@ public nonisolated enum WidgetState {
         } else {
             set.insert(factID)
             nowSaved = true
+            // Saving collects (the widget only offers today's fact).
+            FactCollection.collect(factID: factID)
         }
         bookmarks = set
         return nowSaved
