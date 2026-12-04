@@ -15,9 +15,12 @@ private let launch = day("2026-11-30")
 struct CollectionRuleTests {
     @Test func collectingAddsOnceAndSetsTheFirstDay() {
         var core = FactCollection.Core()
-        #expect(core.collect("a", on: day("2026-12-05")))
-        #expect(!core.collect("a", on: day("2026-12-06")))
-        #expect(core.collect("b", on: day("2026-12-06")))
+        let first = core.collect("a", on: day("2026-12-05"))
+        let again = core.collect("a", on: day("2026-12-06"))
+        let second = core.collect("b", on: day("2026-12-06"))
+        #expect(first)
+        #expect(!again)
+        #expect(second)
         #expect(core.ids == ["a", "b"])
         #expect(core.first == day("2026-12-05"))
     }
