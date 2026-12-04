@@ -1,0 +1,567 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project intermezzo.xcodeproj -scheme intermezzo -destination id=8670E6AF-5319-4748-8377-A0562972F623 -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8670E6AF-5319-4748-8377-A0562972F623, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8670E6AF-5319-4748-8377-A0562972F623, OS:26.5, name:iPhone 17 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'intermezzoTests' in project 'intermezzo'
+        ➜ Explicit dependency on target 'intermezzo' in project 'intermezzo'
+    Target 'intermezzo' in project 'intermezzo'
+        ➜ Explicit dependency on target 'intermezzoWidgetExtension' in project 'intermezzo'
+    Target 'intermezzoWidgetExtension' in project 'intermezzo' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/intermezzo/intermezzo/intermezzo/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: b6361694d8f2454e2c2002b28594d4c4
+Build description path: /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/XCBuildData/b6361694d8f2454e2c2002b28594d4c4.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/intermezzo/intermezzo/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/intermezzo/intermezzo/intermezzo.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/intermezzo/intermezzo/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyStaticMetadataFileList (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyMetadataFileList (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-project-headers.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-own-target-headers.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-generated-files.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-target-headers.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-non-framework-target-headers.hmap (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/empty-intermezzoTests.plist (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/empty-intermezzoTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_const_extract_protocols.json (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftConstValuesFileList (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.LinkFileList (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-OutputFileMap.json (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    write-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-OutputFileMap.json
+
+MkDir /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /bin/mkdir -p /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest
+
+MkDir /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /bin/mkdir -p /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoWidgetExtension.appex/Info.plist /Users/runner/work/intermezzo/intermezzo/intermezzoWidget/intermezzoWidget-Info.plist (in target 'intermezzoWidgetExtension' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-infoPlistUtility /Users/runner/work/intermezzo/intermezzo/intermezzoWidget/intermezzoWidget-Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoWidgetExtension.build/assetcatalog_generated_info.plist -o /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoWidgetExtension.appex/Info.plist
+
+SwiftDriver intermezzoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name intermezzoTests -Onone @/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/intermezzo/intermezzo/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/intermezzo/intermezzo/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-generated-files.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-project-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-Swift.h -working-directory /Users/runner/work/intermezzo/intermezzo -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoWidgetExtension.appex /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoWidgetExtension.appex (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoWidgetExtension.appex /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Info.plist /Users/runner/work/intermezzo/intermezzo/intermezzo-Info.plist (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-infoPlistUtility /Users/runner/work/intermezzo/intermezzo/intermezzo-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzo.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoWidgetExtension.appex -o /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/intermezzo.debug.dylib --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/SystemExtensions --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.DCFrEi/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzo.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+ValidateEmbeddedBinary /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoWidgetExtension.appex (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoWidgetExtension.appex -info-plist-path /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Info.plist
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Info.plist /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/empty-intermezzoTests.plist (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-infoPlistUtility /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/empty-intermezzoTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Info.plist
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/Testing-NW1OFQW59UU3.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_Foundation-7O6MWP4AX0Z3.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_CoreGraphics-1U5B88UKCXZGU.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/_Testing_UIKit-2P9943Y62PW22.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ intermezzoTests (in target 'intermezzoTests' from project 'intermezzo')
+
+EmitSwiftModule normal arm64 (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 Compiling\ ShareCardTests.swift,\ WidgetTutorialTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/ShareCardTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/WidgetTutorialTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/ShareCardTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/WidgetTutorialTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 Compiling\ CollectionTests.swift,\ DailyPickTests.swift,\ FactModelTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/CollectionTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/DailyPickTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/FactModelTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/CollectionTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/DailyPickTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/FactModelTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 Compiling\ NotificationPlanTests.swift,\ PastFactsTests.swift,\ QuizTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/NotificationPlanTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/PastFactsTests.swift /Users/runner/work/intermezzo/intermezzo/intermezzoTests/QuizTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/NotificationPlanTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/PastFactsTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftCompile normal arm64 /Users/runner/work/intermezzo/intermezzo/intermezzoTests/QuizTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for intermezzoTests (in target 'intermezzoTests' from project 'intermezzo')
+
+SwiftDriver\ Compilation\ Requirements intermezzoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name intermezzoTests -Onone @/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/intermezzo/intermezzo/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/intermezzo/intermezzo/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-generated-files.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-project-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-Swift.h -working-directory /Users/runner/work/intermezzo/intermezzo -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ShareCardTests.swift, WidgetTutorialTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources/intermezzoTests-Swift.h /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-Swift.h (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-Swift.h -o /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources/intermezzoTests-Swift.h
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftdoc (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftdoc /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.abi.json (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.abi.json /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftsourceinfo (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftsourceinfo /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzoTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling NotificationPlanTests.swift, PastFactsTests.swift, QuizTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CollectionTests.swift, DailyPickTests.swift, FactModelTests.swift (in target 'intermezzoTests' from project 'intermezzo')
+
+SwiftDriver\ Compilation intermezzoTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name intermezzoTests -Onone @/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/intermezzo/intermezzo/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/intermezzo/intermezzo/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/intermezzo/intermezzo/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-generated-files.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-own-target-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests-project-headers.hmap -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-Swift.h -working-directory /Users/runner/work/intermezzo/intermezzo -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/intermezzoTests normal (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/intermezzo -Xlinker -object_path_lto -Xlinker /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.swiftmodule @/Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -framework Foundation /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/intermezzo.debug.dylib -o /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/intermezzoTests
+
+ExtractAppIntentsMetadata (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.DCFrEi/Metal.xctoolchain --module-name intermezzoTests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier it-is.intermezzo.tests --output /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/intermezzoTests --dependency-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests_dependency_info.dat --stringsdata-file /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftFileList --metadata-file-list /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/Objects-normal/arm64/intermezzoTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-04 05:47:02.008 appintentsmetadataprocessor[3031:12632] Starting appintentsmetadataprocessor export
+2026-12-04 05:47:02.025 appintentsmetadataprocessor[3031:12632] Extracted no relevant App Intents symbols, skipping writing output
+
+CopySwiftLibs /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/intermezzoTests --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Frameworks --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/PlugIns --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/SystemExtensions --scan-folder /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Extensions --scan-folder /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.DCFrEi/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Info.plist --temp-dir-path /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/ssu --bundle-id it-is.intermezzo.tests --product-path /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest --extracted-metadata-path /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/intermezzo/intermezzo/build/Build/Intermediates.noindex/intermezzo.build/Debug-iphonesimulator/intermezzoTests.build/intermezzoTests.DependencyMetadataFileList --source-file /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest/Info.plist --archive-ssu-assets
+2026-12-04 05:47:02.051 appintentsnltrainingprocessor[3038:12646] Parsing options for appintentsnltrainingprocessor
+2026-12-04 05:47:02.051 appintentsnltrainingprocessor[3038:12646] Starting AppIntents SSU YAML Generation
+2026-12-04 05:47:02.052 appintentsnltrainingprocessor[3038:12646] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-RegisterExecutionPolicyException /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest
+
+Touch /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest (in target 'intermezzoTests' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    /usr/bin/touch -c /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app/PlugIns/intermezzoTests.xctest
+
+Validate /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app (in target 'intermezzo' from project 'intermezzo')
+    cd /Users/runner/work/intermezzo/intermezzo
+    builtin-validationUtility /Users/runner/work/intermezzo/intermezzo/build/Build/Products/Debug-iphonesimulator/intermezzo.app -shallow-bundle -infoplist-subpath Info.plist
+
+2026-12-04 05:51:50.039124+0000 intermezzo[6086:23188] [Connection] Unable to find entitlement for KVS store
+2026-12-04 05:51:50.040002+0000 intermezzo[6086:23188] [Connection] BUG IN CLIENT OF KVS: Trying to initialize NSUbiquitousKeyValueStore without a store identifier. Please specify your store identifier in the 'com.apple.developer.ubiquity-kvstore-identifier' entitlement.
+2026-12-04 05:51:50.055009+0000 intermezzo[6086:23188] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-04 05:51:51.786732+0000 intermezzo[6086:26996] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-04 05:51:52.218798+0000 intermezzo[6086:26996] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-04 05:51:52.822690+0000 intermezzo[6086:26985] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-04 05:51:53.291212+0000 intermezzo[6086:26995] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+FactLoader: remote version 21 is not newer than 21
+Test Suite 'All tests' started at 2026-12-04 05:51:57.029.
+Test Suite 'All tests' passed at 2026-12-04 05:51:57.034.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64-apple-ios13.0-simulator
+◇ Suite "Collection rules" started.
+◇ Suite "DailyPick" started.
+◇ Suite "Past facts" started.
+◇ Suite "Quiz log" started.
+◇ Suite "Share card" started.
+◇ Suite "Review prompt" started.
+◇ Suite "Collection views" started.
+◇ Suite "DailyPick pins" started.
+◇ Suite "Quiz rules" started.
+◇ Suite "Notification plan with a question" started.
+◇ Suite "Notification plan" started.
+◇ Suite "Widget tutorial" started.
+◇ Suite "Report a mistake" started.
+◇ Suite "Widget tutorial first run" started.
+◇ Suite "Widget tutorial disappears once the widget is used" started.
+◇ Suite "Fact model" started.
+◇ Suite "Photo of the day" started.
+◇ Suite "Tomorrow's question" started.
+◇ Suite "Day" started.
+◇ Test survivesEncoding() started.
+◇ Test aFreshInstallStartsEmpty() started.
+◇ Test firstDayOnlyMovesEarlier() started.
+◇ Test migrationKeepsWhatTheWidgetAlreadyCollected() started.
+◇ Test collectingAddsOnceAndSetsTheFirstDay() started.
+◇ Test peopleWhoHadTheAppKeepEveryReleasedFact() started.
+◇ Test priorUseSignals() started.
+◇ Test migrationRunsOnlyOnce() started.
+◇ Test mergingNeverLosesAFact() started.
+◇ Test fallbackCyclesThroughAnUndatedPoolWithoutRepeats() started.
+◇ Test theFactLabelledWithTodayWins() started.
+◇ Test releasedKeepsUndatedAndPastFactsOnly() started.
+◇ Test twoFactsOnTheSameDayPickTheLowestID() started.
+◇ Test aFutureFactIsNeverPicked() started.
+◇ Test aDatedFactJoinsTheFallbackPoolAfterItsDay() started.
+◇ Test addingTomorrowsFactDoesNotChangeToday() started.
+◇ Test fallbackDoesNotResetOnNewYear() started.
+◇ Test samePickInEveryTimeZoneForTheSameLocalDate() started.
+◇ Test oldAnswersArePruned() started.
+◇ Test firstAnswerOfTheDayWins() started.
+◇ Test emptyInputGivesNil() started.
+◇ Test roundTripsThroughJSON() started.
+◇ Test eachDayIsSeparateAndCounted() started.
+◇ Test onlyTodaysFactCanBeAnswered() started.
+XCTestOut◇ Test sectionsAreNewestMonthFirstAndFactsNewestFirst() started.
+putBarrier◇ Test emptyInputGivesNoSections() started.
+◇ Test monthsAcrossYearsStaySeparate() started.
+◇ Test startsAtLaunchDayByDefault() started.
+◇ Test undatedFactsNeverAppear() started.
+◇ Test todayAndFutureAreExcluded() started.
+◇ Test aFactWithoutAHookRenders() started.
+◇ Test waitsForTheThirdSave() started.
+◇ Test rendersA1080By1350PNG() started.
+◇ Test theLongestFactInTheDataStillRenders() started.
+◇ Test promptsOncePerVersion() started.
+◇ Test withoutACollectionNothingIsLocked() started.
+◇ Test categoryProgressCountsCollectedOfTotal() started.
+◇ Test searchShowsOnlyCollectedAndCountsTheRest() started.
+◇ Test pastFactsMarkMissedDaysAsLocked() started.
+◇ Test pastFactsStartOnTheFirstCollectedDay() started.
+◇ Test undatedFactsArrivingMidDayChangeTheUnpinnedPick() started.
+◇ Test fallbackBeforeTheAnchorStillWorks() started.
+◇ Test pruneDropsOldDaysAndKeepsFutureOnes() started.
+◇ Test eachDayHasItsOwnPin() started.
+◇ Test aPinnedFactThatWasRemovedIsPickedAgain() started.
+◇ Test aPinnedDayKeepsItsFactWhenUndatedFactsArrive() started.
+◇ Test emptyPoolPinsNothing() started.
+◇ Test theFirstPickMatchesTheUnpinnedRule() started.
+◇ Test roundTripsThroughJSON() started.
+◇ Test aFactWithoutQuizHasNoAnswerButtons() started.
+◇ Test aQuestionDayAsksInsteadOfTelling() started.
+◇ Test aLabelledFactWinsOverAPinAndIsNotPinned() started.
+◇ Test eachQuestionDayGetsItsOwnCategory() started.
+◇ Test aGoodQuizIsValid() started.
+◇ Test invalidQuizFallsBackToStatementMode() started.
+◇ Test badQuizzesAreRejected() started.
+◇ Test decodesWithAndWithoutQuiz() started.
+◇ Test titleIsTheCategoryAndBodyIsTheHook() started.
+◇ Test usesTheFactLabelledForEachDay() started.
+◇ Test aRemovedFactIsNeverReferenced() started.
+◇ Test noFactsMeansNoNotifications() started.
+◇ Test schedulesSevenDaysWithUniqueIDs() started.
+◇ Test carriesTheChosenTime() started.
+◇ Test longTextWithoutAHookIsCutAt120Characters() started.
+◇ Test plannedDaysArePinnedSoTheWidgetShowsTheSameFact() started.
+◇ Test skipsTodayWhenItsTimeHasPassed() started.
+◇ Test cardShowsWhenNoWidgetIsInstalledAndNotDismissed() started.
+◇ Test theHomeScreenGuideNamesTheAppToSearchFor() started.
+◇ Test cardDoesNotNagWhenWidgetKitCannotAnswer() started.
+◇ Test cardStaysHiddenAfterTheCardIsDismissed() started.
+◇ Test stepsAreNumberedFromOneWithoutGaps() started.
+◇ Test everyStepHasCopyAndAnIcon() started.
+◇ Test theCardPromisesFourStepsAndTheGuideHasFour() started.
+◇ Test usesTheAgreedAddressAndSubject() started.
+◇ Test cardHidesOnceAWidgetIsInstalled() started.
+◇ Test opensOnTheFirstLaunchWithoutAWidget() started.
+◇ Test neverOpensTwice() started.
+◇ Test staysClosedWhenTheWidgetIsAlreadyInstalled() started.
+◇ Test waitsWhileWidgetKitHasNotAnswered() started.
+◇ Test respectsAnEarlierDismissal() started.
+◇ Test shortTextIsOnePage() started.
+◇ Test newerSchemaIsRejectedNotThrown() started.
+◇ Test currentSchemaDecodes() started.
+◇ Test oldFactsWithoutEvidenceStillDecode() started.
+◇ Test evidenceFieldsDecode() started.
+◇ Test pagerNeverDropsWords() started.
+◇ Test decodesWithAndWithoutImage() started.
+◇ Test onlyHttpsWikimediaFilesLoad() started.
+◇ Test creditNamesAuthorAndLicence() started.
+◇ Test noWidgetOrAnUnknownAnswerDoesNot() started.
+◇ Test anInstalledWidgetCountsAsUsed() started.
+◇ Test seesTheQuestionOnItsReleaseDay() started.
+◇ Test markingUsedHidesTheCardAndTheFirstRunGuideForever() started.
+◇ Test followsThePinnedFact() started.
+◇ Test bodyCarriesTheFactIDAndTextIntact() started.
+◇ Test rejectsGarbage() started.
+◇ Test countsDaysAcrossLeapYearsAndYearEnds() started.
+◇ Test buildsADateBackInTheCalendar() started.
+◇ Test comparesChronologically() started.
+◇ Test parsesTheDatePartOfAnISOString() started.
+◇ Test addsDaysAndRoundTrips() started.
+◇ Test sameLocalDateGivesSameDayInEveryTimeZone() started.
+✔ Test survivesEncoding() passed after 0.648 seconds.
+✔ Test aFreshInstallStartsEmpty() passed after 0.649 seconds.
+✔ Test firstDayOnlyMovesEarlier() passed after 0.650 seconds.
+✔ Test migrationKeepsWhatTheWidgetAlreadyCollected() passed after 0.650 seconds.
+✔ Test peopleWhoHadTheAppKeepEveryReleasedFact() passed after 0.650 seconds.
+✔ Test collectingAddsOnceAndSetsTheFirstDay() passed after 0.650 seconds.
+✔ Test migrationRunsOnlyOnce() passed after 0.650 seconds.
+✔ Test priorUseSignals() passed after 0.650 seconds.
+✔ Test mergingNeverLosesAFact() passed after 0.735 seconds.
+✔ Test theFactLabelledWithTodayWins() passed after 0.735 seconds.
+✔ Test aFutureFactIsNeverPicked() passed after 0.330 seconds.
+✔ Test aDatedFactJoinsTheFallbackPoolAfterItsDay() passed after 0.330 seconds.
+✔ Test twoFactsOnTheSameDayPickTheLowestID() passed after 0.330 seconds.
+✔ Test releasedKeepsUndatedAndPastFactsOnly() passed after 0.330 seconds.
+✔ Test addingTomorrowsFactDoesNotChangeToday() passed after 0.330 seconds.
+✔ Test fallbackDoesNotResetOnNewYear() passed after 0.330 seconds.
+✔ Test firstAnswerOfTheDayWins() passed after 0.330 seconds.
+✔ Test oldAnswersArePruned() passed after 0.330 seconds.
+✔ Test roundTripsThroughJSON() passed after 0.330 seconds.
+✔ Test eachDayIsSeparateAndCounted() passed after 0.330 seconds.
+✔ Test emptyInputGivesNil() passed after 0.330 seconds.
+✔ Test onlyTodaysFactCanBeAnswered() passed after 0.332 seconds.
+✔ Test sectionsAreNewestMonthFirstAndFactsNewestFirst() passed after 0.346 seconds.
+✔ Test samePickInEveryTimeZoneForTheSameLocalDate() passed after 0.346 seconds.
+✔ Test monthsAcrossYearsStaySeparate() passed after 0.237 seconds.
+✔ Test undatedFactsNeverAppear() passed after 0.237 seconds.
+✔ Test todayAndFutureAreExcluded() passed after 0.237 seconds.
+✔ Test emptyInputGivesNoSections() passed after 0.237 seconds.
+✔ Test startsAtLaunchDayByDefault() passed after 0.237 seconds.
+✔ Test categoryProgressCountsCollectedOfTotal() passed after 0.237 seconds.
+✔ Test promptsOncePerVersion() passed after 0.237 seconds.
+✔ Test withoutACollectionNothingIsLocked() passed after 0.237 seconds.
+✔ Test pastFactsMarkMissedDaysAsLocked() passed after 0.237 seconds.
+✔ Test pastFactsStartOnTheFirstCollectedDay() passed after 0.168 seconds.
+✔ Test waitsForTheThirdSave() passed after 0.240 seconds.
+✔ Test fallbackBeforeTheAnchorStillWorks() passed after 0.168 seconds.
+✔ Test pruneDropsOldDaysAndKeepsFutureOnes() passed after 0.168 seconds.
+✔ Test undatedFactsArrivingMidDayChangeTheUnpinnedPick() passed after 0.168 seconds.
+✔ Test aPinnedDayKeepsItsFactWhenUndatedFactsArrive() passed after 0.168 seconds.
+✔ Test aPinnedFactThatWasRemovedIsPickedAgain() passed after 0.168 seconds.
+✔ Test emptyPoolPinsNothing() passed after 0.168 seconds.
+✔ Test eachDayHasItsOwnPin() passed after 0.168 seconds.
+✔ Test theFirstPickMatchesTheUnpinnedRule() passed after 0.168 seconds.
+✔ Test roundTripsThroughJSON() passed after 0.205 seconds.
+✔ Test aQuestionDayAsksInsteadOfTelling() passed after 0.205 seconds.
+✔ Test aGoodQuizIsValid() passed after 0.205 seconds.
+✔ Test aFactWithoutQuizHasNoAnswerButtons() passed after 0.205 seconds.
+✔ Test badQuizzesAreRejected() passed after 0.201 seconds.
+✔ Test aLabelledFactWinsOverAPinAndIsNotPinned() passed after 0.205 seconds.
+✔ Test invalidQuizFallsBackToStatementMode() passed after 0.201 seconds.
+✔ Test usesTheFactLabelledForEachDay() passed after 0.201 seconds.
+✔ Test titleIsTheCategoryAndBodyIsTheHook() passed after 0.201 seconds.
+✔ Test aRemovedFactIsNeverReferenced() passed after 0.201 seconds.
+✔ Test eachQuestionDayGetsItsOwnCategory() passed after 0.205 seconds.
+✔ Test noFactsMeansNoNotifications() passed after 0.201 seconds.
+✔ Test carriesTheChosenTime() passed after 0.473 seconds.
+✔ Test decodesWithAndWithoutQuiz() passed after 0.474 seconds.
+✔ Test schedulesSevenDaysWithUniqueIDs() passed after 0.473 seconds.
+✔ Test plannedDaysArePinnedSoTheWidgetShowsTheSameFact() passed after 0.473 seconds.
+✔ Test longTextWithoutAHookIsCutAt120Characters() passed after 0.473 seconds.
+✔ Test cardShowsWhenNoWidgetIsInstalledAndNotDismissed() passed after 0.473 seconds.
+✔ Test cardStaysHiddenAfterTheCardIsDismissed() passed after 0.473 seconds.
+✔ Test cardDoesNotNagWhenWidgetKitCannotAnswer() passed after 0.473 seconds.
+✔ Test stepsAreNumberedFromOneWithoutGaps() passed after 0.464 seconds.
+✔ Test everyStepHasCopyAndAnIcon() passed after 0.464 seconds.
+✔ Test theHomeScreenGuideNamesTheAppToSearchFor() passed after 0.473 seconds.
+✔ Test theCardPromisesFourStepsAndTheGuideHasFour() passed after 0.472 seconds.
+✔ Test cardHidesOnceAWidgetIsInstalled() passed after 0.472 seconds.
+✔ Test usesTheAgreedAddressAndSubject() passed after 0.472 seconds.
+✔ Test opensOnTheFirstLaunchWithoutAWidget() passed after 0.472 seconds.
+✔ Test neverOpensTwice() passed after 0.472 seconds.
+✔ Test staysClosedWhenTheWidgetIsAlreadyInstalled() passed after 0.472 seconds.
+✔ Test waitsWhileWidgetKitHasNotAnswered() passed after 0.472 seconds.
+✔ Test respectsAnEarlierDismissal() passed after 0.472 seconds.
+✔ Test shortTextIsOnePage() passed after 0.472 seconds.
+✔ Test newerSchemaIsRejectedNotThrown() passed after 0.472 seconds.
+✔ Test skipsTodayWhenItsTimeHasPassed() passed after 0.482 seconds.
+✔ Test currentSchemaDecodes() passed after 0.463 seconds.
+✔ Test evidenceFieldsDecode() passed after 0.466 seconds.
+✔ Test oldFactsWithoutEvidenceStillDecode() passed after 0.466 seconds.
+✔ Test onlyHttpsWikimediaFilesLoad() passed after 0.466 seconds.
+✔ Test decodesWithAndWithoutImage() passed after 0.466 seconds.
+✔ Test creditNamesAuthorAndLicence() passed after 0.466 seconds.
+✔ Test noWidgetOrAnUnknownAnswerDoesNot() passed after 0.466 seconds.
+✔ Test anInstalledWidgetCountsAsUsed() passed after 0.466 seconds.
+✔ Test pagerNeverDropsWords() passed after 0.466 seconds.
+✔ Test bodyCarriesTheFactIDAndTextIntact() passed after 0.466 seconds.
+✔ Test countsDaysAcrossLeapYearsAndYearEnds() passed after 0.466 seconds.
+✔ Test rejectsGarbage() passed after 0.466 seconds.
+✔ Test buildsADateBackInTheCalendar() passed after 0.464 seconds.
+✔ Test comparesChronologically() passed after 0.466 seconds.
+✔ Test parsesTheDatePartOfAnISOString() passed after 0.466 seconds.
+✔ Test addsDaysAndRoundTrips() passed after 0.466 seconds.
+✔ Test sameLocalDateGivesSameDayInEveryTimeZone() passed after 0.466 seconds.
+✔ Test fallbackCyclesThroughAnUndatedPoolWithoutRepeats() passed after 1.078 seconds.
+✔ Test markingUsedHidesTheCardAndTheFirstRunGuideForever() passed after 0.467 seconds.
+✔ Test searchShowsOnlyCollectedAndCountsTheRest() passed after 0.563 seconds.
+✔ Suite "Collection rules" passed after 1.086 seconds.
+✔ Suite "Quiz log" passed after 1.084 seconds.
+✔ Suite "Past facts" passed after 1.086 seconds.
+✔ Suite "Review prompt" passed after 1.084 seconds.
+✔ Suite "Quiz rules" passed after 1.156 seconds.
+✔ Suite "DailyPick pins" passed after 1.113 seconds.
+✔ Suite "Widget tutorial" passed after 1.157 seconds.
+✔ Suite "Notification plan" passed after 1.157 seconds.
+✔ Suite "Report a mistake" passed after 1.157 seconds.
+✔ Suite "Widget tutorial first run" passed after 1.154 seconds.
+✔ Suite "Photo of the day" passed after 1.154 seconds.
+✔ Suite "Fact model" passed after 1.154 seconds.
+✔ Suite "Notification plan with a question" passed after 1.156 seconds.
+✔ Suite "Widget tutorial disappears once the widget is used" passed after 1.154 seconds.
+✔ Suite "Day" passed after 1.154 seconds.
+✔ Suite "DailyPick" passed after 1.158 secon2026-12-04 05:51:58.432191+0000 intermezzo[6086:23188] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+ds.
+✔ Suite "Collection views" passed after 1.162 seconds.
+✔ Test rendersA1080By1350PNG() passed after 1.239 seconds.
+✔ Test aFactWithoutAHookRenders() passed after 1.239 seconds.
+✔ Test theLongestFactInTheDataStillRenders() passed after 1.239 seconds.
+✔ Test seesTheQuestionOnItsReleaseDay() passed after 1.143 seconds.
+✔ Test followsThePinnedFact() passed after 1.143 seconds.
+✔ Suite "Tomorrow's question" passed after 1.756 seconds.
+✔ Suite "Share card" passed after 1.759 seconds.
+✔ Test run with 102 tests in 19 suites passed after 1.762 seconds.
+2026-12-04 05:52:00.947 xcodebuild[2718:11731] [MT] IDETestOperationsObserverDebug: 298.831 elapsed -- Testing started completed.
+2026-12-04 05:52:00.948 xcodebuild[2718:11731] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 05:52:00.948 xcodebuild[2718:11731] [MT] IDETestOperationsObserverDebug: 298.831 sec, +298.831 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/intermezzo/intermezzo/build/Logs/Test/Test-intermezzo-2026.12.04_05-46-52-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
+exit 0
