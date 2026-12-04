@@ -102,11 +102,14 @@ final class CollectedFacts {
     }
 
     #if DEBUG
-    /// Screenshots: `-debugCollection new` starts as a fresh install,
-    /// `-debugCollection all` as someone who had the app before collections.
+    /// Testing: `-debugCollection new` starts as a fresh install, `-debugCollection all`
+    /// as someone who had the app before collections. `new` also empties the iCloud
+    /// copy, which a reinstall would otherwise pull back in, so it works on a phone
+    /// signed in to iCloud. It resets on every launch while the argument is set.
     func applyDebugLaunchArgument() {
         guard let mode = UserDefaults.standard.string(forKey: "debugCollection") else { return }
         WidgetState.defaults.removeObject(forKey: "collection.v1")
+        if mode == "new" { CollectionCloud.clear() }
         FactCollection.update {
             $0.migrate(hadPriorUse: mode == "all", released: FactLoader.shared.facts, keep: [],
                        launchDay: PastFacts.launchDay)
@@ -137,6 +140,15 @@ enum CollectionCloud {
         if let first = merged.firstDay { store.set(first, forKey: firstDayKey) }
         store.synchronize()
     }
+
+    #if DEBUG
+    /// Empties the iCloud copy. Only the debug launch argument calls this.
+    static func clear() {
+        store.removeObject(forKey: idsKey)
+        store.removeObject(forKey: firstDayKey)
+        store.synchronize()
+    }
+    #endif
 }
 
 // MARK: - Search
