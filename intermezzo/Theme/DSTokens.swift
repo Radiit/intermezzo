@@ -73,7 +73,8 @@ extension View {
     }
 
     /// Floating chrome surface using iOS 26 Liquid Glass.
-    /// Falls back to a solid surface when Reduce Transparency is on.
+    /// On iOS 18 it uses a frosted material instead, and a solid surface when
+    /// Reduce Transparency is on.
     func dsGlass<S: Shape>(in shape: S, tint: Color? = nil, interactive: Bool = false) -> some View {
         modifier(DSGlassModifier(shape: shape, tint: tint, interactive: interactive))
     }
@@ -90,11 +91,19 @@ private struct DSGlassModifier<S: Shape>: ViewModifier {
             content
                 .background(tint ?? DSColors.Surface.primary, in: shape)
                 .overlay(shape.stroke(DSColors.borderStrong, lineWidth: 1))
-        } else {
+        } else if #available(iOS 26, *) {
             content.glassEffect(
                 interactive ? Glass.regular.tint(tint).interactive() : Glass.regular.tint(tint),
                 in: shape
             )
+        } else {
+            // iOS 18: frosted material with the tint washed over it.
+            content
+                .background {
+                    shape.fill(.regularMaterial)
+                        .overlay { if let tint { shape.fill(tint.opacity(0.35)) } }
+                }
+                .overlay(shape.stroke(DSColors.border.opacity(0.6), lineWidth: 0.5))
         }
     }
 }
