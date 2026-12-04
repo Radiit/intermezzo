@@ -269,7 +269,8 @@ Facts are auto-generated weekly via GitHub Actions — no manual editing needed.
 ```
 GitHub Actions: facts.yml (mode = weekly | backfill | recheck)
   ├── weekly   Mon 00:00 UTC: 7 facts, one released per day (future deliveredAt)
-  ├── backfill daily 01:00 UTC until 150 facts (--until-total), or manual: N facts with deliveredAt [] (visible at once)
+  ├── quiz     daily 00:30 UTC, first after the Worker's call cap resets: questions for facts without one
+  ├── backfill daily 06:00 UTC until 150 facts (--until-total), or manual: N facts with deliveredAt [] (visible at once)
   └── recheck  1st of month 02:00 UTC: re-verify sources not checked in 90 days
         scripts/generate_facts.py | scripts/recheck_facts.py
           ├── model: any OpenAI-compatible free tier, FACTS_PROVIDER = cloudflare (in use) | gemini | groq | github
