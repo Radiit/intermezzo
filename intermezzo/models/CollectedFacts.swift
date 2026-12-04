@@ -58,6 +58,12 @@ final class CollectedFacts {
         collect(fact.id)
     }
 
+    /// Opening the app on a day collects that day's fact, whichever tab opens first.
+    func collectToday(today: Day = Day(.now)) {
+        guard let fact = DailyPick.pinnedFact(for: today, in: FactLoader.shared.facts, today: today) else { return }
+        collect(fact.id)
+    }
+
     /// Pulls the iCloud copy in and pushes the merged one back.
     func sync() {
         let cloud = CollectionCloud.read()

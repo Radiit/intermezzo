@@ -57,6 +57,7 @@ struct intermezzoApp: App {
                     dismissSplash()
                     linkedFact = fact
                 }
+                CollectedFacts.shared.collectToday()
                 Task { await DailyNotifications.reschedule() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
@@ -74,6 +75,7 @@ struct intermezzoApp: App {
                 bookmarkManager.reload() // bookmarks toggled from the widget
                 CollectedFacts.shared.sync() // collected from the widget or another phone
                 FactLoader.shared.refreshReleasedFacts()
+                CollectedFacts.shared.collectToday()
                 Task {
                     await DailyNotifications.reschedule()
                     await FactLoader.shared.refreshIfStale()
