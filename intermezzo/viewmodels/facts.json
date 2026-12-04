@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 20,
+  "version": 21,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -3925,6 +3925,468 @@
       "quizChecked": "2026-12-02",
       "quizAttempts": 1,
       "imageChecked": "2026-12-02",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "sylvester-gallai-theorem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Geometry",
+      "fact": "Any finite set of points in the plane has a line that passes through exactly two points, surprising because it implies a fundamental constraint on geometric arrangements.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sylvester%E2%80%93Gallai_theorem",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The Sylvester–Gallai theorem in geometry states that every finite set of points in the Euclidean plane has a line that passes through exactly two of the points or a line that passes through all of them.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "terracotta-army-pigment-analysis",
+      "categoryId": "history-archaeology",
+      "topic": "Ancient Chinese Archaeology/Terracotta Army",
+      "fact": "Terracotta Army soldiers' faces were painted with vibrant colors, including azurite blue and malachite green, now faded.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Terracotta_Army#Conservation",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "Originally, the figures were painted with ground precious stones, intensely fired bones (white), pigments of iron oxide (dark red), cinnabar (red), malachite (green), azurite (blue), charcoal (black), cinnabar barium copper silicate mix (Chinese purple or Han purple), tree sap from a nearby…",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
+        "credit": "xiquinhosilva",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:51714-Terracota-Army.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "sagittarius-a-star-cluster",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/GalacticCenter",
+      "fact": "Thousands of stars are clustered around Sagittarius A*, the supermassive black hole at the Milky Way's center.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The observation of several stars orbiting Sagittarius A*, particularly star S2, have been used to determine the mass and upper limits on the radius of the object.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/EHT_Sagittarius_A_black_hole.tif/lossy-page1-960px-EHT_Sagittarius_A_black_hole.tif.jpg",
+        "credit": "EHT Collaboration",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "interoception-self-awareness",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Interoception",
+      "fact": "The anterior insula is responsible for interoception, our ability to sense internal bodily states, and damage to it can impair self-awareness. ",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Interoception",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "It encompasses the brain's process of integrating signals relayed from the body into specific subregions—like the brainstem, thalamus, insula, somatosensory, and anterior cingulate cortex—allowing for a complex and highly accurate representation of the physiological state of the body.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/XBio_illustration_%E2%80%93_Interoception.png/960px-XBio_illustration_%E2%80%93_Interoception.png",
+        "credit": "explorebiology",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:XBio_illustration_%E2%80%93_Interoception.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "alan-turing-universal-turing-machine",
+      "categoryId": "technology-computing",
+      "topic": "ComputerScience/TheoreticalComputerScience",
+      "fact": "Alan Turing proposed the Universal Turing Machine, a theoretical model for modern computers, in 1936.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Universal_Turing_machine",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "Turing introduced the idea of such a machine in 1936–1937.",
+      "quiz": {
+        "question": "When did Alan Turing propose the Universal Turing Machine?",
+        "choices": [
+          "1935",
+          "1936",
+          "1940"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "cantor-set-properties",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/SetTheory",
+      "fact": "The Cantor set has zero measure, yet its Hausdorff dimension is greater than 0. Cantor sets are formed by removing middle thirds from line segments.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Cantor_set",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The Cantor set is a self-similar set of points lying on a single line segment that has a number of unintuitive properties.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Cantor.png/960px-Cantor.png",
+        "credit": "Thefrettinghand at English Wikibooks",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cantor.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "gobekli-tepe-ancient-temple",
+      "categoryId": "history-archaeology",
+      "topic": "Ancient Civilizations/Archaeology",
+      "fact": "Gobekli Tepe, built 11,000 years ago, is the oldest known example of monumental architecture, predating Stonehenge by 6,000 years.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "Göbekli Tepe was designated a UNESCO World Heritage Site in 2018, recognising its outstanding universal value as \"one of the first manifestations of human-made monumental architecture\".",
+      "quiz": {
+        "question": "How many years ago was Gobekli Tepe built approximately?",
+        "choices": [
+          "5,000",
+          "11,000",
+          "20,000"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg",
+        "credit": "Teomancimit",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "mcgurk-effect-audiovisual-illusion",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology/Perception",
+      "fact": "The McGurk effect shows that hearing 'ba' while seeing 'ga' makes us hear 'da', demonstrating audiovisual influence on speech perception.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/McGurk_effect",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "As an example, the syllables /ba-ba/ are spoken over the lip movements of /ga-ga/, and the perception is of /da-da/.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "human-echolocation",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Perception",
+      "fact": "Some blind people can 'see' using sound, a skill known as human echolocation. This is done by making clicking noises and using the echoes to navigate.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Human_echolocation",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "Human echolocation is the ability of humans to detect objects in their environment by sensing echoes from those objects, by actively creating sounds: for example, by tapping their canes, lightly stomping their foot, clapping their hands, snapping their fingers, or making clicking noises with…",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "navier-stokes-problem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/FluidDynamics",
+      "fact": "The Navier-Stokes Equations, describing fluid motion, remain unsolved for all possible inputs. Solving them exactly could predict ocean currents and weather patterns.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_equations",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.claymath.org/millennium/Navier-Stokes_Equations/",
+          "domain": "claymath.org",
+          "faviconUrl": "https://www.claymath.org/favicon.ico",
+          "publicationName": "Clay Mathematics Institute",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The Navier–Stokes equations are of great scientific and engineering interest because they may be used to model a wide variety of scenarios. In their full or simplified forms, they can assist in the design of aircraft and cars, the study of blood flow, the design of power stations, the analysis…",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "great-pacific-garbage-patch",
+      "categoryId": "earth-ocean",
+      "topic": "Oceanography/Pollution",
+      "fact": "The Great Pacific Garbage Patch is a giant vortex of plastic debris, twice the size of Texas, formed by ocean currents.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Great_Pacific_garbage_patch",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The estimated size of the garbage patch is 1,600,000 square kilometres (620,000 mi 2 ) (about twice the size of Texas or three times the size of France).",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Pacific_Garbage_Patch-Map-2017.jpg/960px-Great_Pacific_Garbage_Patch-Map-2017.jpg",
+        "credit": "L. Lebreton, B. Slat, F. Ferrari, B. Sainte-Rose, J. Aitken, R. Marthouse, S.…",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Great_Pacific_Garbage_Patch-Map-2017.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "galaxy-rotation-curve",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/GalacticRotation",
+      "fact": "Galaxies rotate so fast they should fly apart, but don't due to dark matter.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Galaxy_rotation_curve",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "Theories involving unobservable dark matter are the main postulated explanation of this discrepancy.",
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Rotation_Curve_UGC11455.svg/960px-Rotation_Curve_UGC11455.svg.png",
+        "credit": "ScienceDawns",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Rotation_Curve_UGC11455.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "daniel-shechtman-quasicrystals",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/Quasicrystals",
+      "fact": "Quasicrystals, discovered by Daniel Shechtman, have atomic structures that are ordered but not periodic, defying traditional crystallography.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dan_Shechtman",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.nature.com/articles/336169a0",
+          "domain": "nature.com",
+          "faviconUrl": "https://www.nature.com/favicon.ico",
+          "publicationName": "Nature",
+          "publicationYear": "1984"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "A quasiperiodic crystal, or, in short, quasicrystal, is a structure that is ordered but not periodic.",
+      "quiz": {
+        "question": "What type of structure do quasicrystals have?",
+        "choices": [
+          "Periodic",
+          "Ordered",
+          "Random"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Nobel_Prize_2011-Nobel_interviews_KVA-DSC_8039.jpg/960px-Nobel_Prize_2011-Nobel_interviews_KVA-DSC_8039.jpg",
+        "credit": "Holger Motzkau",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Nobel_Prize_2011-Nobel_interviews_KVA-DSC_8039.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "ocean-dead-zones",
+      "categoryId": "earth-ocean",
+      "topic": "Oceanography/MarineEcosystems",
+      "fact": "Oceans have over 400 'dead zones' where marine life can't survive due to low oxygen levels.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dead_zone_(ecology)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "A 2008 study counted 405 dead zones worldwide.",
+      "quiz": {
+        "question": "How many ocean dead zones existed worldwide in 2008?",
+        "choices": [
+          "200",
+          "405",
+          "1000"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-04",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Aquatic_Dead_Zones.jpg/960px-Aquatic_Dead_Zones.jpg",
+        "credit": "Robert Simmon & Jesse Allen",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Aquatic_Dead_Zones.jpg"
+      },
+      "imageChecked": "2026-12-04",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "nazca-lines-geoglyphs",
+      "categoryId": "history-archaeology",
+      "topic": "SouthAmericanArchaeology/Geoglyphs",
+      "fact": "Nazca Lines in Peru are over 2,000 years old, depicting animals and shapes, and were likely used for ceremonial purposes. They are only fully visible from the air.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Nazca_Lines",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-04",
+      "sourceQuote": "The lines were created between 500 BC and 500 AD by people making depressions or shallow incisions in the desert floor, removing pebbles and leaving different-colored dirt exposed.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG",
+        "credit": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_49.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-04",
       "deliveredAt": [],
       "count": 1
     }
