@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 22,
+  "version": 23,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -4491,6 +4491,153 @@
       },
       "quizChecked": "2026-12-05",
       "quizAttempts": 1
+    },
+    {
+      "id": "microbiome-gut-brain-connection",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Microbiome",
+      "fact": "The gut microbiome produces 90% of the body's serotonin, influencing mood and cognitive function.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Gut%E2%80%93brain_axis",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-05",
+      "sourceQuote": "More than 90% of the body's serotonin lies in the gut, as well as about 50% of the body's dopamine; the dual function of these neurotransmitters is an active part of gut–brain research.",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Plant_microbiota.png",
+        "credit": "Sheng-Yang He",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Plant_microbiota.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "ada-lovelace-first-programmer",
+      "categoryId": "technology-computing",
+      "topic": "ComputerHistory/Pioneers",
+      "fact": "Ada Lovelace wrote the first computer program in 1843, a method for calculating Bernoulli numbers using Charles Babbage's Analytical Engine.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-05",
+      "sourceQuote": "These described a method of using the machine to calculate Bernoulli numbers which is often called the first published computer program",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
+        "credit": "Antoine Claudet",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+      },
+      "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "polyurethane-foam-self-healing",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/PolymerChemistry",
+      "fact": "Polyurethane foam can self-heal from cuts and tears. Scientists created a self-healing polyurethane foam that can repair itself in minutes.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Self-healing_material",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0142961213003114",
+          "domain": "www.sciencedirect.com",
+          "faviconUrl": "https://www.sciencedirect.com/favicon.ico",
+          "publicationName": "ScienceDirect",
+          "publicationYear": "2013"
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-05",
+      "sourceQuote": "Inspired by rapid self-sealing processes in the twining liana Aristolochia macrophylla and related species (pipevines) a biomimetic PU-foam coating for pneumatic structures was developed.",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "sierpinski-triangle-construction",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Fractals",
+      "fact": "The Sierpinski triangle is a fractal formed by recursively removing triangles from a larger triangle, with infinite detail at any scale.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sierpinski_triangle",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-05",
+      "sourceQuote": "The Sierpiński triangle, also called the Sierpiński gasket or Sierpiński sieve, is a fractal with the overall shape of an equilateral triangle, subdivided recursively into smaller equilateral triangles.",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Sierpinski_triangle.svg/960px-Sierpinski_triangle.svg.png",
+        "credit": "Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sierpinski_triangle.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "fata-morgana-mirage",
+      "categoryId": "psychology-perception",
+      "topic": "Optical Illusions/Atmospheric Phenomena",
+      "fact": "Fata morgana mirages can make objects appear upside down, due to layers of warm and cool air refracting light. This optical illusion has been observed in deserts and at sea.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fata_morgana_(mirage)",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-05",
+      "sourceQuote": "The mirage comprises several inverted (upside down) and upright images stacked on top of one another.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/20160607_Ferry_FataMorgana_Mirage_BalticSea_DSC01734_PtrQs.jpg/960px-20160607_Ferry_FataMorgana_Mirage_BalticSea_DSC01734_PtrQs.jpg",
+        "credit": "PtrQs",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:20160607_Ferry_FataMorgana_Mirage_BalticSea_DSC01734_PtrQs.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
     }
   ],
   "removed": [
