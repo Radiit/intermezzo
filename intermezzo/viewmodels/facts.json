@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 21,
+  "version": 22,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -215,7 +215,7 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "It has been estimated that 90% of the animals living in the pelagic zone (water column) are bioluminescent.",
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Photinus_pyralis_Firefly_glowing.jpg",
         "credit": "art farmer from evansville indiana, usa",
@@ -223,7 +223,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:Photinus_pyralis_Firefly_glowing.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What percent of animals in the pelagic zone are bioluminescent?",
+        "choices": [
+          "10%",
+          "50%",
+          "90%"
+        ],
+        "answer": 2
+      },
+      "quizAttempts": 1
     },
     {
       "id": "voynich-manuscript",
@@ -487,8 +497,9 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias.",
-      "quizChecked": "2026-12-02",
-      "imageChecked": "2026-12-02"
+      "quizChecked": "2026-12-05",
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "brain-led-power",
@@ -1479,7 +1490,7 @@
       "sourceQuote": "In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Robert_Dennard.jpg/960px-Robert_Dennard.jpg",
         "credit": "Fred Holland",
@@ -1487,7 +1498,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Robert_Dennard.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "kolmogorov-complexity",
@@ -1508,14 +1520,15 @@
       "sourceQuote": "The Kolmogorov complexity of an object, such as a piece of text, is the length of a shortest computer program (in a predetermined programming language) that produces the object as output.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mandelpart2_red.png/960px-Mandelpart2_red.png",
         "credit": "Reguiieee at English Wikipedia",
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Mandelpart2_red.png"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "dunning-kruger-effect",
@@ -1543,7 +1556,7 @@
       "sourceQuote": "The Dunning–Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive assessments of their ability.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Dunning%E2%80%93Kruger_Effect2.svg/960px-Dunning%E2%80%93Kruger_Effect2.svg.png",
         "credit": "https://commons.wikimedia.org/w/index.php?title=User:Diego_Moya",
@@ -1551,7 +1564,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Dunning%E2%80%93Kruger_Effect2.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "antikythera-mechanism",
@@ -1579,7 +1593,7 @@
       "sourceQuote": "It could be used to predict astronomical positions and eclipses decades in advance.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Antikythera_Fragment_A_%28Front%29.webp/960px-Antikythera_Fragment_A_%28Front%29.webp",
         "credit": "Logg Tandy",
@@ -1587,7 +1601,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "placebo-effect-pain-reduction",
@@ -1615,14 +1630,15 @@
       "sourceQuote": "A 2001 meta-analysis of the placebo effect looked at trials in 40 different medical conditions, and concluded the only one where it had been shown to have a significant effect was for pain.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Cebocap.jpg",
         "credit": "NIH, objects donated by Elaine and Arthur Shapiro",
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Cebocap.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizAttempts": 1
     },
     {
       "id": "vantablack-darkness-material",
@@ -1650,7 +1666,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Vantablack_02.JPG",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "apollo-guidance-computer",
@@ -1677,7 +1695,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Agc_view.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type of integrated circuits did the Apollo Guidance Computer use?",
+        "choices": [
+          "Germanium",
+          "Silicon",
+          "Copper"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "monty-hall-problem",
@@ -1698,7 +1727,18 @@
       "sourceQuote": "By the standard assumptions, the switching strategy has a 2/3 probability of winning the car, while the strategy of keeping the initial choice has only a 1/3 probability.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What is the probability of winning with the switching strategy in Monty Hall problem?",
+        "choices": [
+          "1/3",
+          "1/2",
+          "2/3"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "von-restorff-effect",
@@ -1719,7 +1759,9 @@
       "sourceQuote": "The von Restorff effect, also known as the isolation effect, predicts that when multiple homogeneous stimuli are presented, the stimulus that differs from the rest is more likely to be remembered.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "mirror-touch-synesthesia",
@@ -1740,7 +1782,9 @@
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "first-neural-network-computer",
@@ -1775,7 +1819,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Honeywell_C-1_Autopilot_Control_Panel.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "brinicles-icicle-tubes",
@@ -2148,7 +2194,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "liquid-metal-gallium-alloys",
@@ -2183,7 +2231,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "mary-seacole-jamaican-nurse",
@@ -2204,7 +2254,9 @@
       "sourceQuote": "She was famous for her nursing work during the Crimean War and for publishing the first autobiography written by a woman of African descent in Britain.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "vint-cerf-internet-protocol",
@@ -2657,7 +2709,9 @@
       "sourceQuote": "Neurogenesis can be a complex process in some mammals. In rodents for example, neurons in the central nervous system arise from three types of neural stem and progenitor cells: neuroepithelial cells, radial glial cells and basal progenitors, which go through three main divisions: symmetric…",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "malaria-parasite-cure-from-wormwood",
@@ -2685,7 +2739,18 @@
       "sourceQuote": "It was discovered in 1972 by Tu Youyou, who shared the 2015 Nobel Prize in Physiology or Medicine for her discovery.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was artemisinin discovered by Tu Youyou?",
+        "choices": [
+          "1960",
+          "1972",
+          "1980"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "turing-test-criteria",
@@ -2776,7 +2841,9 @@
       "sourceQuote": "Those that exhibit a negative index of refraction for particular wavelengths have been the focus of a substantial amount of research.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "gravitational-lensing-by-galaxy-clusters",
@@ -3013,7 +3080,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Deinococcus_radiodurans.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "default-mode-network-mind-wandering",
@@ -3207,7 +3276,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus2.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "cosmic-microwave-background-blackbody",
@@ -3263,7 +3334,18 @@
       "sourceQuote": "John McCarthy began developing Lisp in 1958 while he was at the Massachusetts Institute of Technology (MIT).",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was LISP first developed by John McCarthy?",
+        "choices": [
+          "1950",
+          "1958",
+          "1965"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     },
     {
       "id": "surreal-numbers-recursive-construction",
@@ -4159,11 +4241,20 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "As an example, the syllables /ba-ba/ are spoken over the lip movements of /ga-ga/, and the perception is of /da-da/.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "McGurk effect: what do we hear when seeing 'ga' and hearing 'ba'?",
+        "choices": [
+          "ba",
+          "ga",
+          "da"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "human-echolocation",
@@ -4212,8 +4303,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The Navier–Stokes equations are of great scientific and engineering interest because they may be used to model a wide variety of scenarios. In their full or simplified forms, they can assist in the design of aircraft and cars, the study of blood flow, the design of power stations, the analysis…",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
       "count": 1
@@ -4388,7 +4479,18 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "When were the Nazca Lines in Peru created?",
+        "choices": [
+          "1000 BC",
+          "500 BC",
+          "1000 AD"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-05",
+      "quizAttempts": 1
     }
   ],
   "removed": [
