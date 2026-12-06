@@ -155,7 +155,9 @@ class QuizModeTests(unittest.TestCase):
             raise AssertionError("tests must not call the model")
         for p in (mock.patch.object(g, "FACTS_FILE", self.path), mock.patch.object(g, "API_KEY", "k"),
                   mock.patch.dict(os.environ, {"GITHUB_OUTPUT": out.name}),
-                  mock.patch.object(g, "make_quiz", no_network)):
+                  mock.patch.object(g, "make_quiz", no_network),
+                  # In a 4-fact pool every fact shows within a week; these tests are about the cap.
+                  mock.patch.object(qf, "SOON_DAYS", 0)):
             p.start()
             self.addCleanup(p.stop)
 
@@ -230,3 +232,17 @@ class UpcomingPickTests(unittest.TestCase):
         # unlabelled day: q (day 0), d2 (day 2), d7 (day 7), then far (outside the horizon).
         picked = [f["id"] for f in qf.pick_facts(facts, 10, today="2026-12-05")]
         self.assertEqual(picked, ["q", "d2", "d7", "far"])
+
+    def test_soon_facts_keep_being_tried_past_the_attempt_cap(self):
+        out_of_tries = {"quizChecked": "2026-12-04", "quizAttempts": g.MAX_QUIZ_ATTEMPTS}
+        facts = [make_fact("soon", delivered=["2026-12-07T07:00:00+08:00"], **out_of_tries),
+                 make_fact("later", delivered=["2026-12-20T07:00:00+08:00"], **out_of_tries),
+                 make_fact("q", sourceQuote=QUOTE, quiz=GOOD)]
+        picked = [f["id"] for f in qf.pick_facts(facts, 10, today="2026-12-05")]
+        self.assertEqual(picked, ["soon"])
+
+    def test_soon_facts_are_still_tried_once_a_day(self):
+        tried_today = {"quizChecked": "2026-12-05", "quizAttempts": 5}
+        facts = [make_fact("soon", delivered=["2026-12-06T07:00:00+08:00"], **tried_today),
+                 make_fact("q", sourceQuote=QUOTE, quiz=GOOD)]
+        self.assertEqual(qf.pick_facts(facts, 10, today="2026-12-05"), [])
