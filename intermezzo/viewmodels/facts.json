@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 23,
+  "version": 24,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1520,7 +1520,7 @@
       "sourceQuote": "The Kolmogorov complexity of an object, such as a piece of text, is the length of a shortest computer program (in a predetermined programming language) that produces the object as output.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-06",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mandelpart2_red.png/960px-Mandelpart2_red.png",
         "credit": "Reguiieee at English Wikipedia",
@@ -1528,7 +1528,16 @@
         "page": "https://commons.wikimedia.org/wiki/File:Mandelpart2_red.png"
       },
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What determines the Kolmogorov complexity of a string?",
+        "choices": [
+          "Length",
+          "Program",
+          "Language"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "dunning-kruger-effect",
@@ -1856,7 +1865,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Brinicle_formation.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What is inside a brinicle tube?",
+        "choices": [
+          "seawater",
+          "brine",
+          "air"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "stendhal-syndrome",
@@ -1883,7 +1903,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Stendhal.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "Where was Stendhal overcome with emotion?",
+        "choices": [
+          "Rome",
+          "Florence",
+          "Paris"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "faecal-microbiota-transplantation",
@@ -1917,7 +1948,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "dendrimer-self-assembly",
@@ -1951,7 +1984,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Graphs.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type of systems can dendrimers lead to?",
+        "choices": [
+          "monovalent",
+          "multivalent",
+          "trivalent"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "great-blue-hole-formation",
@@ -1978,7 +2022,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "banach-tarski-paradox",
@@ -1999,7 +2045,9 @@
       "sourceQuote": "A three-dimensional Euclidean ball is equidecomposable with two copies of itself.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "bionic-eye-argus-ii",
@@ -2034,7 +2082,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Visual_Processing_Through_Bionic_Eye.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What disease does Argus II treat?",
+        "choices": [
+          "Cancer",
+          "Retinitis pigmentosa",
+          "Diabetes"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "dennis-ritchie-c-programming-language",
@@ -2069,7 +2128,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -2090,7 +2151,18 @@
       "sourceQuote": "Hilbert imagines a hypothetical hotel with rooms numbered 1, 2, 3, and so on with no upper limit.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many rooms does Hilbert's hotel have?",
+        "choices": [
+          "100",
+          "1000",
+          "Infinite"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "fast-radio-bursts-extragalactic",
@@ -2125,7 +2197,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Frb_1.png",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -2160,7 +2234,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Noun_Brain_Nithinan_2452319.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type of memory loss occurs when walking through doorways?",
+        "choices": [
+          "Long-term",
+          "Short-term",
+          "Muscle"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "mid-ocean-ridge-hydrothermal-vents",
@@ -2232,8 +2317,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 2
     },
     {
       "id": "mary-seacole-jamaican-nurse",
@@ -2291,7 +2376,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When did Cerf work at Stanford University?",
+        "choices": [
+          "1970",
+          "1972",
+          "1980"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "collatz-conjecture",
@@ -2312,7 +2408,18 @@
       "sourceQuote": "The conjecture is that these sequences always reach 1, no matter which positive integer is chosen to start the sequence.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What number does the Collatz Conjecture sequence reach?",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "hoag-object-ring-galaxy",
@@ -2339,7 +2446,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Hoag%27s_object.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What distance is Hoag's Object from us in light-years?",
+        "choices": [
+          "100 million",
+          "600 million",
+          "1 billion"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "capgras-delusion",
@@ -2367,7 +2485,18 @@
       "sourceQuote": "The Capgras delusion is classified as a delusional misidentification syndrome, a class of beliefs that involves the misidentification of people, places, or objects.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type syndrome is Capgras delusion?",
+        "choices": [
+          "Psychotic",
+          "Delusional",
+          "Misidentification"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "zombie-ants-fungus",
@@ -2877,7 +3006,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:A_Horseshoe_Einstein_Ring_from_Hubble.JPG"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What separations can galaxy clusters produce in gravitational lensing?",
+        "choices": [
+          "1 arcsecond",
+          "several arcminutes",
+          "1 degree"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "dendritic-spine-dynamics",
@@ -3081,8 +3221,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:Deinococcus_radiodurans.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What radiation dose can Deinococcus radiodurans withstand with no loss?",
+        "choices": [
+          "100 Grays",
+          "5000 Grays",
+          "10000 Grays"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "default-mode-network-mind-wandering",
@@ -3630,7 +3779,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many games did Deep Blue win against Kasparov?",
+        "choices": [
+          "One",
+          "Two",
+          "Four"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "buckyball-structure-discovery",
@@ -3686,7 +3846,18 @@
       "sourceQuote": "In the mathematical field of knot theory, the Jones polynomial is a knot polynomial discovered by Vaughan Jones in 1984.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was the Jones polynomial discovered by Vaughan Jones?",
+        "choices": [
+          "1980",
+          "1984",
+          "1990"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "duck-billed-platypus-venom",
@@ -3826,7 +3997,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:CCR5%2Bmembrane1.png",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What do people homozygous for CCR5-delta32 lack on cell surfaces?",
+        "choices": [
+          "CCR2",
+          "CCR5",
+          "CD4"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1
     },
     {
       "id": "zeigarnik-effect",
@@ -4110,8 +4292,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "It encompasses the brain's process of integrating signals relayed from the body into specific subregions—like the brainstem, thalamus, insula, somatosensory, and anterior cingulate cortex—allowing for a complex and highly accurate representation of the physiological state of the body.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/XBio_illustration_%E2%80%93_Interoception.png/960px-XBio_illustration_%E2%80%93_Interoception.png",
         "credit": "explorebiology",
@@ -4121,7 +4303,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What is anterior insula responsible for?",
+        "choices": [
+          "vision",
+          "interoception",
+          "hearing"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "alan-turing-universal-turing-machine",
@@ -4273,11 +4464,20 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "Human echolocation is the ability of humans to detect objects in their environment by sensing echoes from those objects, by actively creating sounds: for example, by tapping their canes, lightly stomping their foot, clapping their hands, snapping their fingers, or making clicking noises with…",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How do humans create sound for echolocation?",
+        "choices": [
+          "clicking",
+          "whistling",
+          "yelling"
+        ],
+        "answer": 0
+      }
     },
     {
       "id": "navier-stokes-problem",
@@ -4326,8 +4526,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The estimated size of the garbage patch is 1,600,000 square kilometres (620,000 mi 2 ) (about twice the size of Texas or three times the size of France).",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Great_Pacific_Garbage_Patch-Map-2017.jpg/960px-Great_Pacific_Garbage_Patch-Map-2017.jpg",
         "credit": "L. Lebreton, B. Slat, F. Ferrari, B. Sainte-Rose, J. Aitken, R. Marthouse, S.…",
@@ -4337,7 +4537,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How many times is Great Pacific Garbage Patch size compared to France?",
+        "choices": [
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "galaxy-rotation-curve",
