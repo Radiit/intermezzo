@@ -175,6 +175,7 @@ final class CollectedFacts {
         }
         guard let mode = UserDefaults.standard.string(forKey: "debugCollection") else { return }
         WidgetState.defaults.removeObject(forKey: "collection.v1")
+        WidgetState.defaults.removeObject(forKey: DebugMenu.activeKey)
         if mode == "new" { CollectionCloud.clear() }
         FactCollection.update {
             $0.migrate(hadPriorUse: mode == "all", released: FactLoader.shared.facts, keep: [],
@@ -191,6 +192,13 @@ final class CollectedFacts {
                 }
             }
         }
+        // `-debugStamps 4`: that many stamps on the days before today (4 makes today gold).
+        // `-debugRewinds 1`: that many rewinds to use in Past facts.
+        let args = UserDefaults.standard
+        if args.object(forKey: "debugStamps") != nil {
+            DebugMenu.shared.setStamps(beforeToday: args.integer(forKey: "debugStamps"))
+        }
+        for _ in 0..<max(0, args.integer(forKey: "debugRewinds")) { DebugMenu.shared.addRewind() }
         reload()
     }
     #endif

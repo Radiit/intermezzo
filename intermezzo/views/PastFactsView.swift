@@ -68,6 +68,20 @@ struct PastFactsView: View {
         } message: { _ in
             Text("That day's fact joins your collection.")
         }
+        #if DEBUG
+        // Screenshots: `-debugRewindAuto 3` asks to rewind the newest missed day after 3 s,
+        // then uses the rewind 2 s later.
+        .task {
+            let wait = UserDefaults.standard.double(forKey: "debugRewindAuto")
+            guard wait > 0, collection.rewindsLeft > 0,
+                  let fact = sections.lazy.flatMap({ s in s.facts.filter { s.locked.contains($0.id) } }).first
+            else { return }
+            try? await Task.sleep(for: .seconds(wait))
+            asking = fact
+            try? await Task.sleep(for: .seconds(2))
+            rewind(fact)
+        }
+        #endif
         .navigationTitle("Past Facts")
         .navigationBarTitleDisplayMode(.inline)
         .background(DSColors.Background.primary)
@@ -80,8 +94,13 @@ struct PastFactsView: View {
         guard let day = fact.releaseDay, collection.rewind(fact),
               let number = collection.number(of: fact) else { return }
         let progress = collection.progress(in: fact)
+        var autoTap: Double?
+        #if DEBUG
+        let seconds = UserDefaults.standard.double(forKey: "debugPackAutoTap")
+        autoTap = seconds > 0 ? seconds : nil
+        #endif
         revealStage.request = .init(fact: fact, number: number, inCategory: progress.collected,
-                                    categoryTotal: progress.total, kind: .rewind(day)) {}
+                                    categoryTotal: progress.total, kind: .rewind(day), autoTap: autoTap) {}
     }
 }
 

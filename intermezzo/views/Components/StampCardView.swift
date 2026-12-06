@@ -6,6 +6,9 @@ import SwiftUI
 /// rewind. Calm on purpose: no countdown, no "streak lost". A stamp that drops off
 /// tomorrow is drawn a little paler, nothing more.
 struct StampCardView: View {
+    /// Scroll target for the card on Today.
+    static let scrollID = "stampCard"
+
     let card: FactCollection.StampCard
     /// True when today's stamp completed a card.
     let completedToday: Bool

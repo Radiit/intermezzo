@@ -23,6 +23,8 @@ struct TodayView: View {
     @State private var revealStage = RevealStage.shared
     @State private var revealedThisLaunch = false
     @State private var debugMenu = DebugMenu.shared
+    @State private var showingPast = false
+    @State private var showingDebugMenu = false
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
@@ -198,6 +200,7 @@ struct TodayView: View {
                         if isSettled, todaysFact != nil {
                             StampCardView(card: collection.card, completedToday: completedCardToday,
                                           rewindsLeft: collection.rewindsLeft)
+                                .id(StampCardView.scrollID)
                                 .transition(.opacity)
                         }
 
@@ -228,6 +231,13 @@ struct TodayView: View {
                     quizState.choose(UserDefaults.standard.integer(forKey: "debugAnswer"), for: fact)
                     try? await Task.sleep(for: .seconds(1.6))
                     withAnimation(.easeInOut(duration: 0.5)) { proxy.scrollTo(CollectMoment.scrollID, anchor: .center) }
+                }
+                // Screenshots: `-debugScrollStamps 6` scrolls to the stamp card after 6 s.
+                .task(id: isReady) {
+                    let wait = UserDefaults.standard.double(forKey: "debugScrollStamps")
+                    guard isReady, wait > 0 else { return }
+                    try? await Task.sleep(for: .seconds(wait))
+                    withAnimation(.easeInOut(duration: 0.6)) { proxy.scrollTo(StampCardView.scrollID, anchor: .center) }
                 }
                 #endif
             }
@@ -287,6 +297,23 @@ struct TodayView: View {
                 Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
+            .navigationDestination(isPresented: $showingPast) { PastFactsView() }
+            #if DEBUG
+            // Screenshots: `-debugOpenPast YES` opens Past facts once Today shows.
+            .task(id: isReady) {
+                guard isReady else { return }
+                if UserDefaults.standard.bool(forKey: "debugOpenPast") {
+                    try? await Task.sleep(for: .seconds(1))
+                    showingPast = true
+                }
+                // Screenshots: `-debugShowMenu YES` opens the debug menu.
+                if UserDefaults.standard.bool(forKey: "debugShowMenu") {
+                    try? await Task.sleep(for: .seconds(1))
+                    showingDebugMenu = true
+                }
+            }
+            .sheet(isPresented: $showingDebugMenu) { DebugMenuView() }
+            #endif
         }
     }
 
