@@ -35,5 +35,7 @@ final class QuizState {
     func choose(_ choice: Int, for fact: Fact) {
         QuizLog.answer(factID: fact.id, choice: choice, facts: FactLoader.shared.facts)
         reload()
+        // Answering collected the fact (QuizLog did it); show it and send it to iCloud.
+        if answer(for: fact) != nil { CollectedFacts.shared.collect(fact.id) }
     }
 }

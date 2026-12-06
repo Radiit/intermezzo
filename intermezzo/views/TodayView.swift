@@ -16,6 +16,8 @@ struct TodayView: View {
     @State private var installedWidgets: Int?
     @AppStorage(WidgetTutorial.dismissedKey) private var tutorialDismissed = false
     @AppStorage(WidgetTutorial.autoShownKey) private var tutorialAutoShown = false
+    /// Day.iso of the last day the collect moment played, so it plays once a day.
+    @AppStorage("collectMoment.day") private var momentDay = ""
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
@@ -40,17 +42,49 @@ struct TodayView: View {
         return quizState.answer(for: today) != nil
     }
 
+    /// Plays the first time today's fact is seen collected, once the splash is gone
+    /// and Today is on screen.
+    private var playMoment: Bool {
+        guard isReady, path.isEmpty else { return false }
+        #if DEBUG
+        // Screenshots: `-debugCollectMomentReplay YES` plays it on every launch.
+        if UserDefaults.standard.bool(forKey: "debugCollectMomentReplay") { return true }
+        #endif
+        return momentDay != Day(.now).iso
+    }
+
+    /// The collect card for `fact`, or nil while it is not collected.
+    private func moment(for fact: Fact) -> CollectMoment? {
+        guard let number = collection.number(of: fact) else { return nil }
+        let progress = collection.progress(in: fact)
+        var delay = 0.45
+        #if DEBUG
+        // Screenshots: `-debugCollectMomentDelay 8` holds the "before" numbers for 8 s.
+        let debugDelay = UserDefaults.standard.double(forKey: "debugCollectMomentDelay")
+        if debugDelay > 0 { delay = debugDelay }
+        #endif
+        return CollectMoment(fact: fact, number: number, inCategory: progress.collected,
+                             categoryTotal: progress.total, play: playMoment, delay: delay,
+                             onPlayed: { momentDay = Day(.now).iso })
+    }
+
+    /// Collects today's fact unless it waits for its question to be answered.
+    private func collectTodaysFact() {
+        guard let fact = todaysFact, !CollectedFacts.waitsForAnswer(fact) else { return }
+        collection.collect(fact.id)
+    }
+
     @ViewBuilder
     private var stage: some View {
         if let today = todaysFact, let quiz = today.validQuiz {
             TodayQuizStage(fact: today, quiz: quiz, answer: quizState.answer(for: today),
-                           collected: collection.count,
+                           moment: moment(for: today),
                            played: quizState.answeredDays, right: quizState.rightCount,
                            onAnswer: { choice in quizState.choose(choice, for: today) },
                            nextHasQuestion: tomorrowHasQuestion)
             .id(today.id)
         } else if let today = todaysFact {
-            TodayFactStage(fact: today, collected: collection.count, nextHasQuestion: tomorrowHasQuestion)
+            TodayFactStage(fact: today, moment: moment(for: today), nextHasQuestion: tomorrowHasQuestion)
         } else {
             ContentUnavailableView("No Facts Yet", systemImage: "text.book.closed",
                                    description: Text("Pull down to check for new facts."))
@@ -138,16 +172,25 @@ struct TodayView: View {
                 }
             }
             // Seeing today's fact collects it (also after midnight, when it changes).
-            .onChange(of: todaysFact?.id, initial: true) { _, id in
-                if let id { collection.collect(id) }
-            }
+            // A fact with a question is collected by answering it.
+            .onChange(of: todaysFact?.id, initial: true) { _, _ in collectTodaysFact() }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 // Answers may have come from the widget or a notification meanwhile.
                 quizState.reload()
-                if let id = todaysFact?.id { collection.collect(id) }
+                collection.reload()
+                collectTodaysFact()
                 Task { await refreshInstalledWidgets() }
             }
+            #if DEBUG
+            // Screenshots: `-debugAnswer <choice>` answers today's question 2 s after Today shows.
+            .task(id: isReady) {
+                guard isReady, UserDefaults.standard.object(forKey: "debugAnswer") != nil,
+                      let fact = todaysFact, fact.validQuiz != nil, quizState.answer(for: fact) == nil else { return }
+                try? await Task.sleep(for: .seconds(2))
+                quizState.choose(UserDefaults.standard.integer(forKey: "debugAnswer"), for: fact)
+            }
+            #endif
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
         }
     }

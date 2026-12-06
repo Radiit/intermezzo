@@ -19,11 +19,16 @@ public nonisolated enum FactCollection {
         public private(set) var firstDay: String?
         /// True once the one-time move to collections has run on this device.
         public private(set) var migrated = false
+        /// Day.iso each fact was collected on. Optional so collections saved before
+        /// numbering decode; a fact missing here counts as collected before the rest.
+        public private(set) var days: [String: String]?
 
-        public init(ids: Set<String> = [], firstDay: String? = nil, migrated: Bool = false) {
+        public init(ids: Set<String> = [], firstDay: String? = nil, migrated: Bool = false,
+                    days: [String: String]? = nil) {
             self.ids = ids
             self.firstDay = firstDay
             self.migrated = migrated
+            self.days = days
         }
 
         public var first: Day? { firstDay.flatMap(Day.init(isoPrefix:)) }
@@ -34,7 +39,24 @@ public nonisolated enum FactCollection {
         @discardableResult
         public mutating func collect(_ id: String, on day: Day) -> Bool {
             noteDay(day)
-            return ids.insert(id).inserted
+            guard ids.insert(id).inserted else { return false }
+            noteCollected(id, on: day.iso)
+            return true
+        }
+
+        /// The fact's place in this collection, from 1: ordered by the day it was
+        /// collected, then by id. Facts with no day (kept from before numbering) come first.
+        public func number(of id: String) -> Int? {
+            guard ids.contains(id) else { return nil }
+            return ordered.firstIndex(of: id).map { $0 + 1 }
+        }
+
+        /// Collected ids in numbering order.
+        public var ordered: [String] {
+            ids.sorted { a, b in
+                let da = days?[a] ?? "", db = days?[b] ?? ""
+                return da == db ? a < b : da < db
+            }
         }
 
         /// One-time move to collections. People who used the app before keep every
@@ -48,13 +70,28 @@ public nonisolated enum FactCollection {
             if hadPriorUse {
                 ids.formUnion(released.map(\.id))
                 noteDay(launchDay)
+                // Kept facts are numbered in release order, before anything collected later.
+                for fact in released {
+                    noteCollected(fact.id, on: (DailyPick.releaseDay(fact) ?? launchDay).iso)
+                }
             }
         }
 
-        /// Union with another copy (iCloud). Never loses a fact.
-        public mutating func merge(ids other: Set<String>, firstDay otherFirst: String?) {
+        /// Union with another copy (iCloud). Never loses a fact; each fact keeps the
+        /// earlier of the two days, so numbers agree across phones once both have synced.
+        public mutating func merge(ids other: Set<String>, firstDay otherFirst: String?,
+                                   days otherDays: [String: String] = [:]) {
             ids.formUnion(other)
             if let day = otherFirst.flatMap(Day.init(isoPrefix:)) { noteDay(day) }
+            for (id, day) in otherDays where ids.contains(id) { noteCollected(id, on: day) }
+        }
+
+        /// Records `day` for `id` unless an earlier day is already recorded.
+        private mutating func noteCollected(_ id: String, on day: String) {
+            var all = days ?? [:]
+            if let current = all[id], current <= day { return }
+            all[id] = day
+            days = all
         }
 
         private mutating func noteDay(_ day: Day) {
