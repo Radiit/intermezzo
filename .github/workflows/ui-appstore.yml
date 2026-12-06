@@ -83,36 +83,30 @@ jobs:
           TODAY=$(date +%F)
           SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
           SEEN="-packReveal.day $TODAY -collectMoment.day $TODAY"
-          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugTodayFact antikythera-mechanism"
+          # Today's fact has a question: neutron star density (answer index 2, 1 billion tons).
+          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugTodayFact neutron-star-density"
           xcrun simctl ui "$SIM" appearance light
           # The first recording on a fresh simulator comes out empty: warm it up.
           film "0-warmup" 6 $BASE $SEEN
           # 1. Today before answering: the question.
-          shoot "1-question" 9 $BASE -debugStamps 2
+          shoot "1-question" 10 $BASE -debugStamps 2
           # 2. Answering, then today's pack opens, then the collect card.
-          film "2-answer-pack" 26 $BASE -debugStamps 2 -debugAnswer 1 -debugPackAutoTap 3 -debugCollectMomentDelay 1
-          # 3. The stamp card at 4 of 5.
-          shoot "3-stamp-card" 9 $BASE $SEEN -debugStamps 3 -debugScrollStamps 4
-          # 4. The fifth stamp: today's pack opens gold.
-          film "4-gold" 24 $BASE -debugStamps 4 -debugPackReplay YES -debugPackAutoTap 4 -debugCollectMomentDelay 1 -debugScrollStamps 16
-          # 5. Explore: the collection so far, and with everything collected.
-          shoot "5-explore-some" 8 $BASE $SEEN -debugStamps 2 -debugTab explore
-          shoot "5-explore-all" 8 $SKIP -debugCollection all -debugResetQuiz YES -debugTodayFact antikythera-mechanism $SEEN -debugTab explore
+          film "2-answer-pack" 30 $BASE -debugStamps 2 -debugAnswer 2 -debugPackAutoTap 3 -debugCollectMomentDelay 1
+          # 3. The stamp card at 4 of 5 (answered, so Today is settled).
+          shoot "3-stamp-card" 13 $BASE $SEEN -debugStamps 3 -debugAnswer 2 -debugScrollStamps 7
+          # 4. The fifth stamp: answering opens today's pack gold.
+          film "4-gold" 30 $BASE -debugStamps 4 -debugAnswer 2 -debugPackAutoTap 4 -debugCollectMomentDelay 1 -debugScrollStamps 20
+          # 5. Explore: the collection so far.
+          shoot "5-explore" 9 $BASE $SEEN -debugStamps 2 -debugTab explore
           # 6. Past facts: a missed day to rewind, and the rewind itself.
-          shoot "6-past" 8 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES
+          shoot "6-past" 9 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES
           film "6-rewind" 20 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES -debugRewindAuto 3 -debugPackAutoTap 3
           # 7. A fact page with its source.
-          stop
-          xcrun simctl launch "$SIM" it-is.intermezzo $BASE $SEEN -debugStamps 2
-          sleep 8
-          xcrun simctl openurl "$SIM" "intermezzo://fact/antikythera-mechanism"
-          sleep 4
-          xcrun simctl io "$SIM" screenshot "raw/7-fact.png"
-          # Dark versions of the two calm screens.
+          shoot "7-fact" 10 $BASE $SEEN -debugStamps 2 -debugOpenFact neutron-star-density
+          shoot "7-fact-b" 10 $BASE $SEEN -debugStamps 2 -debugOpenFact antikythera-mechanism
           xcrun simctl ui "$SIM" appearance dark
-          shoot "1-question-dark" 9 $BASE -debugStamps 2
-          shoot "3-stamp-card-dark" 9 $BASE $SEEN -debugStamps 3 -debugScrollStamps 4
-          ls /System/Library/Fonts/ | grep -i -E "york|sf" || true
+          shoot "1-question-dark" 10 $BASE -debugStamps 2
+          ls /System/Library/Fonts/ /Library/Fonts/ | grep -i -E "york|sf" || true
 
       - uses: actions/upload-artifact@v4
         if: always()
