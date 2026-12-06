@@ -18,6 +18,10 @@ struct TodayView: View {
     @AppStorage(WidgetTutorial.autoShownKey) private var tutorialAutoShown = false
     /// Day.iso of the last day the collect moment played, so it plays once a day.
     @AppStorage("collectMoment.day") private var momentDay = ""
+    /// Day.iso of the last day today's fact was opened like a card from a pack.
+    @AppStorage("packReveal.day") private var revealDay = ""
+    @State private var showingReveal = false
+    @State private var revealedThisLaunch = false
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
@@ -52,6 +56,47 @@ struct TodayView: View {
         return momentDay != Day(.now).iso
     }
 
+    /// Today's fact is collected but has not been opened as a card today.
+    private var revealPending: Bool {
+        guard !revealedThisLaunch else { return false }
+        #if DEBUG
+        // Screenshots: `-debugPackReplay YES` opens the pack on every launch.
+        if UserDefaults.standard.bool(forKey: "debugPackReplay") { return true }
+        #endif
+        return revealDay != Day(.now).iso
+    }
+
+    /// Time to show the pack: Today is on screen and today's fact has just been collected.
+    private var revealReady: Bool {
+        guard isReady, path.isEmpty, revealPending, let fact = todaysFact else { return false }
+        return collection.contains(fact)
+    }
+
+    @ViewBuilder
+    private var packReveal: some View {
+        if let fact = todaysFact, let number = collection.number(of: fact) {
+            let progress = collection.progress(in: fact)
+            PackReveal(fact: fact, number: number, inCategory: progress.collected,
+                       categoryTotal: progress.total, autoTap: debugPackAutoTap) {
+                revealDay = Day(.now).iso
+                revealedThisLaunch = true
+                var quiet = Transaction()
+                quiet.disablesAnimations = true
+                withTransaction(quiet) { showingReveal = false }
+            }
+            .presentationBackground(.clear)
+        }
+    }
+
+    private var debugPackAutoTap: Double? {
+        #if DEBUG
+        let seconds = UserDefaults.standard.double(forKey: "debugPackAutoTap")
+        return seconds > 0 ? seconds : nil
+        #else
+        return nil
+        #endif
+    }
+
     /// The collect card for `fact`, or nil while it is not collected.
     private func moment(for fact: Fact) -> CollectMoment? {
         guard let number = collection.number(of: fact) else { return nil }
@@ -64,7 +109,7 @@ struct TodayView: View {
         #endif
         return CollectMoment(fact: fact, number: number, inCategory: progress.collected,
                              categoryTotal: progress.total, pending: momentPending,
-                             play: isReady && path.isEmpty, delay: delay,
+                             play: isReady && path.isEmpty && !showingReveal && !revealPending, delay: delay,
                              onPlayed: { momentDay = Day(.now).iso })
     }
 
@@ -168,12 +213,27 @@ struct TodayView: View {
                 }
             }
             .sheet(isPresented: $showingAbout) { AboutView() }
+            .fullScreenCover(isPresented: $showingReveal) { packReveal }
+            // Today's fact arrives face down, to be opened like a card from a pack. On a
+            // question day it waits a moment, so the tiles flip first.
+            .onChange(of: revealReady, initial: true) { _, ready in
+                guard ready else { return }
+                let wait = todaysFact?.validQuiz == nil ? 0.0 : 1.4
+                DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+                    guard revealReady, !showingReveal else { return }
+                    var quiet = Transaction()
+                    quiet.disablesAnimations = true
+                    withTransaction(quiet) { showingReveal = true }
+                }
+            }
             .sheet(isPresented: $showingWidgetTutorial) { WidgetTutorialSheet() }
             // Coming back from the Home Screen editor: hide the card once the widget is there.
             .task { await refreshInstalledWidgets() }
             // First launch only: once the splash is gone and we know the widget is missing,
             // open the guide by itself. Not when a fact is already open (a notification tap).
-            .onChange(of: isReady && installedWidgets != nil, initial: true) { _, ready in
+            // Waits for today's card to be opened, so the two never stack.
+            .onChange(of: isReady && installedWidgets != nil && !revealReady && !showingReveal,
+                      initial: true) { _, ready in
                 guard ready,
                       WidgetTutorial.shouldAutoPresent(installedWidgets: installedWidgets,
                                                        dismissed: tutorialDismissed,
