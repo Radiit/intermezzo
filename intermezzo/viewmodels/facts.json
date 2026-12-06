@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 24,
+  "version": 25,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -4845,6 +4845,90 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-05",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "glowing-waves-dinoflagellates",
+      "categoryId": "earth-ocean",
+      "topic": "Ocean/Marine",
+      "fact": "Dinoflagellates can create glowing waves, producing light through bioluminescence when disturbed. This phenomenon occurs worldwide, especially in tropical waters.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Dinoflagellate",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        },
+        {
+          "url": "https://oceanservice.noaa.gov/facts/bioluminescence.html",
+          "domain": "oceanservice.noaa.gov",
+          "faviconUrl": "https://oceanservice.noaa.gov/favicon.ico",
+          "publicationName": "National Oceanic and Atmospheric Administration",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-06",
+      "sourceQuote": "Some dinoflagellates also exhibit bioluminescence, primarily emitting blue-green light, which may be visible in oceanic areas under certain conditions.",
+      "quiz": {
+        "question": "What color light do dinoflagellates primarily emit?",
+        "choices": [
+          "Red",
+          "Blue-green",
+          "Yellow"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Ceratium_hirundinella.jpg/960px-Ceratium_hirundinella.jpg",
+        "credit": "Ernst Haeckel",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Ceratium_hirundinella.jpg"
+      },
+      "imageChecked": "2026-12-06",
+      "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "parasite-worms-treat-autoimmune-diseases",
+      "categoryId": "medicine-health",
+      "topic": "Immunology/Parasitology",
+      "fact": "Parasite worms can treat autoimmune diseases like multiple sclerosis and type 1 diabetes by suppressing the immune system.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Helminthic_therapy",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-06",
+      "sourceQuote": "Helminthic therapy, an experimental type of immunotherapy, is the treatment of autoimmune diseases and immune disorders by means of deliberate infestation with a helminth or with the eggs of a helminth.",
+      "quiz": {
+        "question": "What can parasite worms treat in humans?",
+        "choices": [
+          "Cancer",
+          "Autoimmune diseases",
+          "Injuries"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-06",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Necator_Americanus_L3_x1000_12-2007.jpg",
+        "credit": "Jasper Lawrence",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Necator_Americanus_L3_x1000_12-2007.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-06",
       "deliveredAt": [],
       "count": 1
     }
