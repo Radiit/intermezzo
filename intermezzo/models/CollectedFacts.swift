@@ -44,8 +44,8 @@ final class CollectedFacts {
     }
 
     /// Collected and total facts in `fact`'s category, among the released facts.
-    func progress(in fact: Fact, facts: [Fact] = FactLoader.shared.facts) -> (collected: Int, total: Int) {
-        FactCollection.progress(of: facts, collected: ids)[fact.categoryId] ?? (0, 0)
+    func progress(in fact: Fact) -> (collected: Int, total: Int) {
+        FactCollection.progress(of: FactLoader.shared.facts, collected: ids)[fact.categoryId] ?? (0, 0)
     }
 
     /// The collected facts among `facts`, in the same order.
