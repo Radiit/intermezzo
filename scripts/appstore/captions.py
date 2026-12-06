@@ -11,7 +11,7 @@ W = 1320
 GOLD = (0xF5, 0xC4, 0x51, 255)
 CAPTIONS = [
     ("01-cards", ["Collect a new fact", "every day"], "Collect"),
-    ("02-open", ["Open today's", "card"], "card"),
+    ("02-open", ["Every day, a new", "card to open"], "card"),
     ("03-collection", ["Complete every", "category"], "Complete"),
     ("04-question", ["Guess first,", "then find out"], "Guess"),
     ("05-widget", ["Read it on your", "Home Screen"], "Home Screen"),
