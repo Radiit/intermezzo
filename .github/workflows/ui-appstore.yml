@@ -82,18 +82,21 @@ jobs:
           }
           TODAY=$(date +%F)
           SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
+          GUIDE="-widgetTutorial.autoShown NO -widgetTutorial.dismissed NO -WidgetInstalledCountOverride 0"
           SEEN="-packReveal.day $TODAY -collectMoment.day $TODAY"
-          # Today's fact has a question: neutron star density (answer index 2, 1 billion tons).
-          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugTodayFact neutron-star-density"
+          PLAIN="-debugCollection some -debugResetQuiz YES -debugTodayFact antikythera-mechanism"
+          QUIZ="-debugCollection some -debugResetQuiz YES -debugTodayFact neutron-star-density"
           xcrun simctl ui "$SIM" appearance light
           # The first recording on a fresh simulator comes out empty: warm it up.
-          film "0-warmup" 6 $BASE $SEEN
-          # 4. The fifth stamp: answering opens today's pack gold.
-          film "4-gold" 30 $BASE -debugStamps 4 -debugAnswer 2 -debugPackReplay YES -debugPackAutoTap 4 -debugCollectMomentDelay 1 -debugScrollStamps 20
-          # 6. A rewind in Past facts, long enough to see the card and the list after.
-          film "6-rewind" 28 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES -debugRewindAuto 3 -debugPackAutoTap 3
-          # 2. Answering, then today's pack opens (again, for the video).
-          film "2-answer-pack" 32 $BASE -debugStamps 2 -debugAnswer 2 -debugPackReplay YES -debugPackAutoTap 3 -debugCollectMomentDelay 1
+          film "0-warmup" 6 $SKIP $PLAIN $SEEN
+          # A day without a question: Today shows the fact itself.
+          shoot "8-today-fact" 10 $SKIP $PLAIN $SEEN -debugStamps 2
+          shoot "8-today-fact-neutron" 12 $SKIP $QUIZ $SEEN -debugStamps 2 -debugAnswer 2
+          # The widget guide opens by itself while no widget is installed.
+          shoot "9-widget-guide" 12 $GUIDE $PLAIN $SEEN -debugStamps 2
+          film "9-widget-guide" 12 $GUIDE $PLAIN $SEEN -debugStamps 2
+          # A fact page opening, for the video.
+          film "7-fact" 12 $SKIP $QUIZ $SEEN -debugStamps 2 -debugAnswer 2 -debugOpenFact neutron-star-density
 
       - name: Captions in New York Bold
         run: |
@@ -116,4 +119,4 @@ jobs:
           git rm -rq --cached .
           git add -f raw
           git commit -qm "App Store raw captures for ${GITHUB_SHA}"
-          git push -f origin HEAD:refs/heads/ui-appstore-output2
+          git push -f origin HEAD:refs/heads/ui-appstore-output4
