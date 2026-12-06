@@ -39,6 +39,9 @@ public nonisolated enum QuizLog {
 
         public func answer(for day: Day) -> QuizAnswer? { answers[day.iso] }
 
+        /// Forgets the answer on `day` (debug menu only).
+        public mutating func forget(day: Day) { answers[day.iso] = nil }
+
         /// Days with an answer (not a streak: missing a day resets nothing).
         public var answeredDays: Int { answers.count }
 
@@ -71,6 +74,13 @@ public nonisolated enum QuizLog {
         return core
     }
 
+    /// Forgets today's answer, so its question shows again (debug menu only).
+    public static func debugForget(day: Day) {
+        var state = core
+        state.forget(day: day)
+        save(state)
+    }
+
     private static func save(_ core: Core) {
         if let data = try? JSONEncoder().encode(core) {
             WidgetState.defaults.set(data, forKey: key)
@@ -81,7 +91,7 @@ public nonisolated enum QuizLog {
     /// Returns the answer stored for today afterwards (the earlier one if already answered).
     @discardableResult
     public static func answer(factID: String, choice: Int, facts: [Fact],
-                              today: Day = Day(.now), at: Date = .now) -> QuizAnswer? {
+                              today: Day = Day.today(), at: Date = .now) -> QuizAnswer? {
         var state = core
         let todays = DailyPick.pinnedFact(for: today, in: facts, today: today)
         if let correct = evaluate(factID: factID, choice: choice, todaysFact: todays),

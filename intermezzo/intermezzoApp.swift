@@ -41,7 +41,7 @@ struct intermezzoApp: App {
                 // Today's fact, opened like a card from a pack, above the tabs.
                 if let pack = revealStage.request {
                     PackReveal(fact: pack.fact, number: pack.number, inCategory: pack.inCategory,
-                               categoryTotal: pack.categoryTotal, autoTap: pack.autoTap) {
+                               categoryTotal: pack.categoryTotal, kind: pack.kind, autoTap: pack.autoTap) {
                         revealStage.finish()
                     }
                     .id(pack.id)
@@ -69,6 +69,8 @@ struct intermezzoApp: App {
                 }
                 CollectedFacts.shared.collectToday()
                 Task { await DailyNotifications.reschedule() }
+                // Debug menu: allowed in Xcode and TestFlight builds only.
+                Task { await DebugMenu.refreshAllowed() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
                     await FactLoader.shared.fetchRemoteIfNewer()

@@ -231,7 +231,7 @@ public nonisolated enum FactStore {
 
     /// Facts released on the user's local `today` (or that have no release day),
     /// in file order. Release is by calendar day, see `DailyPick`.
-    public static func released(_ facts: [Fact], today: Day = Day(.now)) -> [Fact] {
+    public static func released(_ facts: [Fact], today: Day = Day.today()) -> [Fact] {
         DailyPick.released(facts, today: today)
     }
 
@@ -397,7 +397,7 @@ public final class FactLoader {
     /// Re-applies the release schedule, so a fact scheduled for today appears
     /// without new data. Cheap; call when the app becomes active.
     public func refreshReleasedFacts(now: Date = .now) {
-        let visible = FactStore.released(allFacts, today: Day(now))
+        let visible = FactStore.released(allFacts, today: Day.today(now))
         if visible.map(\.id) != facts.map(\.id) {
             facts = visible
             print("FactLoader: \(visible.count)/\(allFacts.count) facts released")

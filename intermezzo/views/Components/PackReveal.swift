@@ -6,12 +6,23 @@ import SwiftUI
 /// rays turn behind it, sparks fly out and a foil shimmer moves across its face. One
 /// tap more adds it to the collection and it drops away. Plays once a day.
 /// With Reduce Motion: no shaking, flipping or rays, the face fades in.
+/// A gold pack (the fifth stamp on the stamp card) has gold foil, gold rays and a
+/// GOLD ribbon, and says that a rewind was earned. A rewind pack opens a missed day.
 struct PackReveal: View {
+    enum Kind: Equatable {
+        case today
+        /// Completes a stamp card: the fact comes out gold and a rewind is earned.
+        case gold
+        /// A missed day, opened with a rewind.
+        case rewind(Day)
+    }
+
     let fact: Fact
     /// This fact's place in the collection, from 1.
     let number: Int
     let inCategory: Int
     let categoryTotal: Int
+    var kind: Kind = .today
     /// Screenshots only: open by itself after this many seconds, then add it after as many again.
     var autoTap: Double?
     var onDone: () -> Void
@@ -64,6 +75,17 @@ struct PackReveal: View {
                 .opacity(phase == .charging || phase == .leaving ? 0 : 1)
                 .disabled(phase == .charging || phase == .leaving)
                 .animation(.easeInOut(duration: 0.25), value: phase)
+
+                if isGold {
+                    Label("You earned a rewind. Use it on a missed day in Past facts.",
+                          systemImage: "clock.arrow.circlepath")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(DSColors.Gold.foil[0])
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 32)
+                        .opacity(phase == .revealed ? 1 : 0)
+                        .animation(.easeOut(duration: 0.4).delay(0.6), value: phase)
+                }
             }
 
             if !reduceMotion { sparks }
@@ -72,6 +94,8 @@ struct PackReveal: View {
         }
         .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: tick)
         .sensoryFeedback(.success, trigger: landed)
+        // A gold card lands twice as hard.
+        .sensoryFeedback(.impact(weight: .heavy), trigger: isGold ? landed : 0)
         .onAppear {
             withAnimation(.spring(duration: 0.6, bounce: 0.3)) { shown = true }
             guard let autoTap else { return }
@@ -79,12 +103,25 @@ struct PackReveal: View {
         }
     }
 
+    private var isGold: Bool { kind == .gold }
+
     private var caption: String {
-        switch phase {
-        case .idle, .charging: "Today's fact is here"
-        case .revealed, .leaving: number == 1 ? "Your first fact!" : "#\(number) for your collection"
+        switch (phase, kind) {
+        case (.idle, .gold), (.charging, .gold): "Five stamps! A gold card"
+        case (.idle, .rewind(let day)), (.charging, .rewind(let day)): "Rewind to \(Self.dayText(day))"
+        case (.idle, _), (.charging, _): "Today's fact is here"
+        case (_, .gold): "Gold card #\(number)"
+        case (_, .rewind): "#\(number), back from a missed day"
+        default: number == 1 ? "Your first fact!" : "#\(number) for your collection"
         }
     }
+
+    static func dayText(_ day: Day) -> String {
+        day.date()?.formatted(.dateTime.month(.abbreviated).day()) ?? day.iso
+    }
+
+    /// The card's main color: gold foil for a gold card, the category color otherwise.
+    private var tone: Color { isGold ? DSColors.Gold.foil[1] : fact.color }
 
     // MARK: The card
 
@@ -107,7 +144,7 @@ struct PackReveal: View {
             .rotationEffect(.degrees(shake))
             .offset(y: float)
         }
-        .shadow(color: (angle >= 90 ? fact.color : .black).opacity(0.55), radius: angle >= 90 ? 40 : 18, y: 10)
+        .shadow(color: (angle >= 90 ? tone : .black).opacity(0.55), radius: angle >= 90 ? 40 : 18, y: 10)
         .scaleEffect(shown ? (phase == .leaving ? 0.15 : 1) : 0.6)
         .offset(y: phase == .leaving ? 520 : (shown ? 0 : 120))
         .opacity(shown && phase != .leaving ? 1 : 0)
@@ -115,7 +152,7 @@ struct PackReveal: View {
 
     private func back(t: Double) -> some View {
         ZStack {
-            LinearGradient(colors: [fact.color.mix(with: .black, by: 0.25), fact.color.mix(with: .black, by: 0.7)],
+            LinearGradient(colors: [tone.mix(with: .black, by: 0.25), tone.mix(with: .black, by: 0.7)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
             // A diamond lattice, like the back of a playing card.
             Canvas { context, size in
@@ -138,19 +175,27 @@ struct PackReveal: View {
                     .font(.system(.headline, design: .serif, weight: .bold))
                     .tracking(3)
                     .foregroundStyle(.white.opacity(0.9))
-                Text("No. \(Edition.number(for: Day(.now)))")
+                Text(backLine)
                     .font(.caption.weight(.heavy))
                     .tracking(1.5)
                     .foregroundStyle(.white.opacity(0.6))
             }
-            sheen(t: t, strength: 0.35)
+            sheen(t: t, strength: isGold ? 0.6 : 0.35)
         }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-            .strokeBorder(.white.opacity(0.85), lineWidth: 6)
+            .strokeBorder(isGold ? DSColors.Gold.foil[0] : .white.opacity(0.85), lineWidth: 6)
             .padding(6))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-            .strokeBorder(fact.color.mix(with: .black, by: 0.5), lineWidth: 6))
+            .strokeBorder(tone.mix(with: .black, by: 0.5), lineWidth: 6))
+    }
+
+    private var backLine: String {
+        switch kind {
+        case .today: "No. \(Edition.number(for: Day.today()))"
+        case .gold: "GOLD · No. \(Edition.number(for: Day.today()))"
+        case .rewind(let day): "No. \(Edition.number(for: day)) · \(Self.dayText(day).uppercased())"
+        }
     }
 
     private func front(t: Double) -> some View {
@@ -189,12 +234,37 @@ struct PackReveal: View {
         .frame(width: cardSize.width, height: cardSize.height)
         .background(LinearGradient(colors: [fact.color.mix(with: .black, by: 0.15), fact.color.mix(with: .black, by: 0.6)],
                                    startPoint: .top, endPoint: .bottom))
-        .overlay { holo(t: t) }
-        .overlay { sheen(t: t, strength: 0.5) }
+        .overlay { isGold ? AnyView(goldFoil(t: t)) : AnyView(holo(t: t)) }
+        .overlay { sheen(t: t, strength: isGold ? 0.7 : 0.5) }
+        .overlay(alignment: .topLeading) { if isGold { goldRibbon } }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-            .strokeBorder(LinearGradient(colors: [.white, fact.color.mix(with: .white, by: 0.5), .white],
-                                         startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 5))
+            .strokeBorder(LinearGradient(colors: isGold ? DSColors.Gold.foil + [DSColors.Gold.foil[0]]
+                                                       : [.white, fact.color.mix(with: .white, by: 0.5), .white],
+                                         startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: isGold ? 8 : 5))
+    }
+
+    /// Gold leaf that drifts across the face in place of the rainbow foil.
+    private func goldFoil(t: Double) -> some View {
+        LinearGradient(colors: DSColors.Gold.foil + DSColors.Gold.foil.reversed(),
+                       startPoint: UnitPoint(x: sin(t * 0.7) * 0.5, y: 0),
+                       endPoint: UnitPoint(x: 1 + cos(t * 0.5) * 0.5, y: 1))
+            .blendMode(.overlay)
+            .opacity(reduceMotion ? 0.35 : 0.6)
+            .allowsHitTesting(false)
+    }
+
+    private var goldRibbon: some View {
+        Text("GOLD")
+            .font(.caption2.weight(.black))
+            .tracking(2)
+            .foregroundStyle(DSColors.Gold.foil[3])
+            .padding(.horizontal, 40)
+            .padding(.vertical, 4)
+            .background(LinearGradient(colors: DSColors.Gold.foil, startPoint: .leading, endPoint: .trailing))
+            .rotationEffect(.degrees(-45))
+            .offset(x: -34, y: 22)
+            .allowsHitTesting(false)
     }
 
     /// Rainbow foil that drifts across the face, like a holo card under a lamp.
@@ -227,8 +297,8 @@ struct PackReveal: View {
     private var rays: some View {
         TimelineView(.animation) { context in
             let turn = context.date.timeIntervalSinceReferenceDate * 12
-            AngularGradient(colors: Array(repeating: [fact.color.opacity(0.0), fact.color.mix(with: .white, by: 0.3).opacity(0.55)],
-                                          count: 9).flatMap { $0 } + [fact.color.opacity(0.0)],
+            AngularGradient(colors: Array(repeating: [tone.opacity(0.0), tone.mix(with: .white, by: 0.3).opacity(isGold ? 0.75 : 0.55)],
+                                          count: isGold ? 12 : 9).flatMap { $0 } + [tone.opacity(0.0)],
                             center: .center)
                 .frame(width: 900, height: 900)
                 .rotationEffect(.degrees(turn))
@@ -239,12 +309,13 @@ struct PackReveal: View {
 
     private var sparks: some View {
         ZStack {
-            ForEach(0..<18, id: \.self) { i in
-                let a = Double(i) / 18 * 2 * .pi
+            let count = isGold ? 30 : 18
+            ForEach(0..<count, id: \.self) { i in
+                let a = Double(i) / Double(count) * 2 * .pi
                 let reach = 190 + Double((i * 37) % 90)
                 Image(systemName: i % 3 == 0 ? "sparkle" : "circle.fill")
                     .font(.system(size: i % 3 == 0 ? 22 : 7))
-                    .foregroundStyle(i % 2 == 0 ? Color.white : fact.color.mix(with: .white, by: 0.4))
+                    .foregroundStyle(i % 2 == 0 ? (isGold ? DSColors.Gold.foil[0] : Color.white) : tone.mix(with: .white, by: 0.4))
                     .offset(x: burst ? cos(a) * reach : 0, y: burst ? sin(a) * reach : 0)
                     .scaleEffect(burst ? 0.4 : 1.2)
                     .opacity(burst ? 0 : (phase == .revealed ? 1 : 0))
@@ -315,6 +386,7 @@ final class RevealStage {
         let number: Int
         let inCategory: Int
         let categoryTotal: Int
+        var kind: PackReveal.Kind = .today
         var autoTap: Double?
         var onDone: () -> Void
     }
@@ -332,4 +404,8 @@ final class RevealStage {
 
 #Preview {
     PackReveal(fact: Fact.mock, number: 15, inCategory: 3, categoryTotal: 14, onDone: {})
+}
+
+#Preview("Gold") {
+    PackReveal(fact: Fact.mock, number: 20, inCategory: 4, categoryTotal: 14, kind: .gold, onDone: {})
 }

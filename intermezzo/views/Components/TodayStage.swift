@@ -407,7 +407,7 @@ struct TodayQuizStage: View {
     var nextHasQuestion = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var today: Day { Day(.now) }
+    private var today: Day { Day.today() }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
@@ -586,7 +586,7 @@ struct TodayFactStage: View {
     }
 
     var body: some View {
-        let today = Day(.now)
+        let today = Day.today()
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
