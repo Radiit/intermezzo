@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Testing tools for builds from Xcode or TestFlight (About, tap Version seven times).
+/// Testing tools for Debug builds installed from Xcode (About, tap Version seven times).
 /// Everything here is pretend: "Back to real data" puts the real collection back.
 struct DebugMenuView: View {
     @Environment(\.dismiss) private var dismiss

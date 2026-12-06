@@ -20,6 +20,8 @@ struct intermezzoApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+        // Debug menu: Debug builds only. Runs first, so no other build sees a pretend date.
+        DebugMenu.refreshAllowed()
         // Collections: move this phone over once, then pull in the iCloud copy.
         CollectedFacts.shared.migrateIfNeeded()
         #if DEBUG
@@ -69,8 +71,6 @@ struct intermezzoApp: App {
                 }
                 CollectedFacts.shared.collectToday()
                 Task { await DailyNotifications.reschedule() }
-                // Debug menu: allowed in Xcode and TestFlight builds only.
-                Task { await DebugMenu.refreshAllowed() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
                     await FactLoader.shared.fetchRemoteIfNewer()
@@ -146,6 +146,12 @@ struct RootTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        #if DEBUG
+        // Screenshots: `-debugTab explore` opens on Explore.
+        .onAppear {
+            if UserDefaults.standard.string(forKey: "debugTab") == "explore" { selection = .explore }
+        }
+        #endif
         // After the third save: the system rating sheet, a moment after the save settles.
         .onChange(of: bookmarkManager.reviewRequestToken) {
             Task {

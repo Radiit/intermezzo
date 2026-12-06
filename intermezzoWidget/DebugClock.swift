@@ -4,8 +4,8 @@
 //
 //  A pretend date for testing on a real phone. The debug menu (About, tap Version
 //  seven times) moves "today" by whole days, and the app, widget and collection all
-//  follow it through `Day.today()`. Only builds from Xcode or TestFlight may set it:
-//  the app writes `allowedKey` at every launch, and an App Store build writes false
+//  follow it through `Day.today()`. Only Debug builds (installed from Xcode) may set
+//  it: the app writes `allowedKey` at every launch, and any other build writes false
 //  and clears the rest, so a pretend date can never reach a real install.
 //  Notifications keep the real date, since they are scheduled on the real clock.
 //

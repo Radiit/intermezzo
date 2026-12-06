@@ -3,7 +3,9 @@
 //  intermezzo
 //
 //  Testing on a real phone without waiting for real days. Opens from About (tap
-//  Version seven times) in builds from Xcode or TestFlight only. The first change
+//  Version seven times) in Debug builds only, the ones Xcode installs on a phone.
+//  Not in TestFlight: App Review also runs sandbox builds, and a hidden menu there
+//  could read as a hidden feature (guideline 2.3.1). The first change
 //  saves the real collection, answers and day pins; "Back to real data" puts them
 //  back. While it is in use, iCloud sync of the collection is paused so pretend
 //  days never reach the person's other phones.
@@ -11,7 +13,6 @@
 
 import Foundation
 import Observation
-import StoreKit
 import WidgetKit
 
 @MainActor
@@ -38,32 +39,17 @@ final class DebugMenu {
 
     // MARK: Which builds may use it
 
-    /// Called at every launch. Debug builds and TestFlight (sandbox) may use the menu.
-    /// An App Store build turns it off and puts any pretend data back to real.
-    static func refreshAllowed() async {
-        let allowed = await buildAllowsDebug()
-        if !allowed, isActive { shared.backToReal() }
-        WidgetState.defaults.set(allowed, forKey: DebugClock.allowedKey)
-        if !allowed { WidgetState.defaults.removeObject(forKey: DebugClock.offsetKey) }
-        shared.offset = DebugClock.offset
-    }
-
-    private static func buildAllowsDebug() async -> Bool {
+    /// Called at every launch. Only Debug builds may use the menu. Any other build
+    /// turns it off and puts pretend data back to real.
+    static func refreshAllowed() {
         #if DEBUG
-        return true
+        WidgetState.defaults.set(true, forKey: DebugClock.allowedKey)
         #else
-        return await isTestBuild()
+        if isActive { shared.backToReal() }
+        WidgetState.defaults.set(false, forKey: DebugClock.allowedKey)
+        WidgetState.defaults.removeObject(forKey: DebugClock.offsetKey)
         #endif
-    }
-
-    private static func isTestBuild() async -> Bool {
-        guard let result = try? await AppTransaction.shared else { return false }
-        let environment: AppStore.Environment
-        switch result {
-        case .verified(let transaction): environment = transaction.environment
-        case .unverified(let transaction, _): environment = transaction.environment
-        }
-        return environment == .sandbox || environment == .xcode
+        shared.offset = DebugClock.offset
     }
 
     // MARK: Changes

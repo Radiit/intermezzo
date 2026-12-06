@@ -121,7 +121,7 @@ struct AboutView: View {
                 Section {
                     LabeledContent("Version", value: version)
                         .contentShape(Rectangle())
-                        // Seven taps open the debug menu, in Xcode and TestFlight builds only.
+                        // Seven taps open the debug menu, in Debug builds (installed from Xcode) only.
                         .onTapGesture {
                             guard DebugClock.isAllowed else { return }
                             versionTaps += 1
