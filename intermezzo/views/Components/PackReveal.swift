@@ -302,6 +302,34 @@ struct PackReveal: View {
     }
 }
 
+/// The one pack on screen, drawn above the tabs by the app (a cover from inside a tab
+/// could be held back by other presentations). Today asks for it; the app shows it.
+@MainActor
+@Observable
+final class RevealStage {
+    static let shared = RevealStage()
+
+    struct Request: Identifiable {
+        let id = UUID()
+        let fact: Fact
+        let number: Int
+        let inCategory: Int
+        let categoryTotal: Int
+        var autoTap: Double?
+        var onDone: () -> Void
+    }
+
+    var request: Request?
+
+    private init() {}
+
+    func finish() {
+        let done = request?.onDone
+        request = nil
+        done?()
+    }
+}
+
 #Preview {
     PackReveal(fact: Fact.mock, number: 15, inCategory: 3, categoryTotal: 14, onDone: {})
 }
