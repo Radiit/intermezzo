@@ -90,6 +90,10 @@ jobs:
           film "0-warmup" 6 $BASE $SEEN
           # 4. The fifth stamp: answering opens today's pack gold.
           film "4-gold" 30 $BASE -debugStamps 4 -debugAnswer 2 -debugPackReplay YES -debugPackAutoTap 4 -debugCollectMomentDelay 1 -debugScrollStamps 20
+          # 6. A rewind in Past facts, long enough to see the card and the list after.
+          film "6-rewind" 28 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES -debugRewindAuto 3 -debugPackAutoTap 3
+          # 2. Answering, then today's pack opens (again, for the video).
+          film "2-answer-pack" 32 $BASE -debugStamps 2 -debugAnswer 2 -debugPackReplay YES -debugPackAutoTap 3 -debugCollectMomentDelay 1
 
       - name: Captions in New York Bold
         run: |
