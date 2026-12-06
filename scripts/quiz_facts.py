@@ -6,7 +6,8 @@ Adds a checked 3-option question to existing facts that don't have one yet.
 Facts the app will show in the next UPCOMING_DAYS days go first, soonest first
 (see `upcoming_ids`), then facts with a verified source quote. Every attempt sets `quizChecked`
 (today) and increments `quizAttempts`; a fact is tried on up to 3 different days,
-then stays in statement mode. Fact text, sources and quotes are never changed.
+then stays in statement mode, unless the app shows it within SOON_DAYS days: those
+keep being tried once a day until they have a question. Fact text, sources and quotes are never changed.
 
 Runs daily (facts.yml, mode `quiz`); does nothing once every fact was tried.
 
@@ -27,6 +28,7 @@ import generate_facts as g
 
 DEFAULT_LIMIT = 25  # up to 4 calls per fact (2 tries x write + check); the Worker cap is 120/day
 UPCOMING_DAYS = 14  # how far ahead to look for the facts the app will show next
+SOON_DAYS = 7  # facts shown this soon keep being tried every day, past MAX_QUIZ_ATTEMPTS
 
 # Must match DailyPick.anchor in intermezzoWidget/DailyPick.swift.
 CYCLE_ANCHOR = date(2026, 1, 1)
@@ -74,7 +76,8 @@ def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None,
     soon = upcoming_ids(facts, today, horizon_days) if horizon_days > 0 else {}
     due = [f for f in facts
            if not f.get("quiz")
-           and int(f.get("quizAttempts", 1 if f.get("quizChecked") else 0)) < g.MAX_QUIZ_ATTEMPTS
+           and (int(f.get("quizAttempts", 1 if f.get("quizChecked") else 0)) < g.MAX_QUIZ_ATTEMPTS
+                or soon.get(f["id"], SOON_DAYS) < SOON_DAYS)
            and f.get("quizChecked") != today]
     due.sort(key=lambda f: (soon.get(f["id"], horizon_days),
                             0 if f.get("sourceQuote") else 1, int(f.get("quizAttempts", 0))))

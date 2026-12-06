@@ -396,7 +396,11 @@ Return ONLY JSON: {"question": "...", "choices": ["...", "...", "..."], "answer"
 
 QUIZ_VERIFY_PROMPT = """You check a trivia question against a FACT and a QUOTE from its source.
 1. Using ONLY the fact and the quote, which choice answers the question? If none of them, or more than one of them, is supported, say so.
-2. Standalone: shown alone without the fact, does the question clearly say what it is about (its subject) and what is asked? Answer false for vague questions like "How many hearts?" or "Who described?".
+2. Standalone: shown alone without the fact, does the question name its subject and say what is asked?
+   Answer true when it names the thing it is about (a person, animal, object, place or idea) and asks one clear thing about it.
+   Answer false ONLY when the subject is missing or unclear, as in "How many hearts?" or "Who described it?".
+   It is fine, and expected, that the answer needs knowledge: do NOT answer false because the question leaves out a date, a unit,
+   a condition or a detail that is in the fact or quote, or because a reader would need the fact to answer it.
 
 Return ONLY JSON: {"answer": <0, 1, 2 or null>, "ambiguous": <true or false>, "standalone": <true or false>, "reason": "<short>"}"""
 
