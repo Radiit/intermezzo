@@ -10,12 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 W = 1320
 GOLD = (0xF5, 0xC4, 0x51, 255)
 CAPTIONS = [
-    ("01-open", ["A new fact to open", "every day"], None),
+    ("01-today", ["One short fact,", "every day"], None),
     ("02-question", ["Guess first,", "then find out"], None),
-    ("03-gold", ["Five days in a week,", "one gold card"], "gold card"),
-    ("04-collection", ["Build your own", "collection"], None),
-    ("05-rewind", ["Missed a day?", "Rewind it"], "Rewind it"),
-    ("06-sources", ["Sources you can", "check yourself"], None),
+    ("03-widget", ["Read it on your", "Home Screen"], None),
+    ("04-sources", ["Every fact shows", "its source"], None),
+    ("05-collection", ["Collect each", "day's fact"], None),
+    ("06-open", ["Each day opens", "like a new card"], None),
 ]
 
 
