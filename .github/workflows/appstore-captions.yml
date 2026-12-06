@@ -1,0 +1,30 @@
+name: App Store captions
+
+# Renders the screenshot captions in New York Bold (a macOS font) as transparent PNGs.
+on:
+  push:
+    branches: [ui-appstore-captions]
+
+jobs:
+  captions:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet pillow
+          /tmp/venv/bin/python -c "from PIL import ImageFont; print(ImageFont.truetype('/System/Library/Fonts/NewYork.ttf', 40).get_variation_names())"
+          /tmp/venv/bin/python scripts/appstore/captions.py captions
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan captions-out
+          git rm -rq --cached .
+          git add -f captions
+          git commit -qm "Captions for ${GITHUB_SHA}"
+          git push -f origin HEAD:refs/heads/ui-appstore-captions-output
