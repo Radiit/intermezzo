@@ -42,10 +42,9 @@ struct TodayView: View {
         return quizState.answer(for: today) != nil
     }
 
-    /// Plays the first time today's fact is seen collected, once the splash is gone
-    /// and Today is on screen.
-    private var playMoment: Bool {
-        guard isReady, path.isEmpty else { return false }
+    /// The collect moment has not played today. It plays the first time today's fact
+    /// is seen collected, once the splash is gone and Today is on screen.
+    private var momentPending: Bool {
         #if DEBUG
         // Screenshots: `-debugCollectMomentReplay YES` plays it on every launch.
         if UserDefaults.standard.bool(forKey: "debugCollectMomentReplay") { return true }
@@ -64,7 +63,8 @@ struct TodayView: View {
         if debugDelay > 0 { delay = debugDelay }
         #endif
         return CollectMoment(fact: fact, number: number, inCategory: progress.collected,
-                             categoryTotal: progress.total, play: playMoment, delay: delay,
+                             categoryTotal: progress.total, pending: momentPending,
+                             play: isReady && path.isEmpty, delay: delay,
                              onPlayed: { momentDay = Day(.now).iso })
     }
 
@@ -119,27 +119,41 @@ struct TodayView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: DSSpacing.xxl) {
-                    stage
-                        .padding(.top, DSSpacing.lg)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: DSSpacing.xxl) {
+                        stage
+                            .padding(.top, DSSpacing.lg)
 
-                    // Nothing competes with the question. Once it is answered (or there
-                    // is no question today), two quiet links appear.
-                    if isSettled {
-                        quietLinks
-                            .transition(.opacity)
+                        // Nothing competes with the question. Once it is answered (or there
+                        // is no question today), two quiet links appear.
+                        if isSettled {
+                            quietLinks
+                                .transition(.opacity)
+                        }
                     }
+                    .readableWidth()
+                    .padding(.horizontal, DSSpacing.gutter)
+                    .padding(.bottom, DSSpacing.xxl)
+                    // Links wait until the reveal has played (tiles flip, then Mezzo).
+                    .animation(DSMotion.standard.delay(1.2), value: isSettled)
                 }
-                .readableWidth()
-                .padding(.horizontal, DSSpacing.gutter)
-                .padding(.bottom, DSSpacing.xxl)
-                // Links wait until the reveal has played (tiles flip, then Mezzo).
-                .animation(DSMotion.standard.delay(1.2), value: isSettled)
-            }
-            .background(DSBackground())
-            .refreshable {
-                await FactLoader.shared.fetchRemoteIfNewer()
+                .background(DSBackground())
+                .refreshable {
+                    await FactLoader.shared.fetchRemoteIfNewer()
+                }
+                #if DEBUG
+                // Screenshots: `-debugAnswer <choice>` answers today's question 2 s after Today
+                // shows, then scrolls to the collect card.
+                .task(id: isReady) {
+                    guard isReady, UserDefaults.standard.object(forKey: "debugAnswer") != nil,
+                          let fact = todaysFact, fact.validQuiz != nil, quizState.answer(for: fact) == nil else { return }
+                    try? await Task.sleep(for: .seconds(2))
+                    quizState.choose(UserDefaults.standard.integer(forKey: "debugAnswer"), for: fact)
+                    try? await Task.sleep(for: .seconds(1.6))
+                    withAnimation(.easeInOut(duration: 0.5)) { proxy.scrollTo(CollectMoment.scrollID, anchor: .center) }
+                }
+                #endif
             }
             .navigationTitle("Today")
             .navigationBarTitleDisplayMode(.inline)
@@ -182,15 +196,6 @@ struct TodayView: View {
                 collectTodaysFact()
                 Task { await refreshInstalledWidgets() }
             }
-            #if DEBUG
-            // Screenshots: `-debugAnswer <choice>` answers today's question 2 s after Today shows.
-            .task(id: isReady) {
-                guard isReady, UserDefaults.standard.object(forKey: "debugAnswer") != nil,
-                      let fact = todaysFact, fact.validQuiz != nil, quizState.answer(for: fact) == nil else { return }
-                try? await Task.sleep(for: .seconds(2))
-                quizState.choose(UserDefaults.standard.integer(forKey: "debugAnswer"), for: fact)
-            }
-            #endif
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
         }
     }

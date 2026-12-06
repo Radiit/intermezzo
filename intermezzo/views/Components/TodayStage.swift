@@ -606,10 +606,11 @@ struct TodayFactStage: View {
 
             SourceCheckLine(fact: fact)
 
+            // Right under the fact, so the moment plays on screen when Today opens.
+            if let moment { moment }
+
             StoryButtons(fact: fact,
                          shareText: "Intermezzos No. \(Edition.number(for: today))\n\(lead)")
-
-            if let moment { moment }
 
             // No question today, so no scores and no clock.
             TomorrowLine(nextHasQuestion: nextHasQuestion)

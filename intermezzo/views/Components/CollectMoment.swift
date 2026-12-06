@@ -2,24 +2,43 @@ import SwiftUI
 
 /// The small win when today's fact joins the collection: the card pops in, the
 /// number ticks up to this fact's place ("#38"), the category bar fills one step
-/// and the phone taps once. It plays once a day; after that it rests on the numbers.
-/// With Reduce Motion the numbers crossfade and nothing moves, the tap still comes.
+/// and the phone taps once. It plays once a day, when the card is on screen; after
+/// that it rests on the numbers. With Reduce Motion the numbers crossfade and nothing
+/// moves, the tap still comes.
 struct CollectMoment: View {
+    /// Scroll target for the card on Today.
+    static let scrollID = "collectMoment"
+
     let fact: Fact
     /// This fact's place in the collection, from 1.
     let number: Int
     /// Collected and total facts in the fact's category, this fact included.
     let inCategory: Int
     let categoryTotal: Int
-    /// True when the moment should play now (first time today, screen visible).
-    var play = false
-    /// Seconds between appearing and ticking up.
-    var delay: Double = 0.45
-    var onPlayed: () -> Void = {}
+    /// True when it may play now (the splash is gone). It plays once the card is visible.
+    var play: Bool
+    /// Seconds between the card showing and ticking up.
+    var delay: Double
+    var onPlayed: () -> Void
 
     /// True while showing the numbers from before this fact was collected.
-    @State private var before = false
+    @State private var before: Bool
+    @State private var visible = false
+    @State private var played = false
     @State private var ticks = 0
+
+    /// `pending`: the moment has not played today, so the card waits on the old numbers.
+    init(fact: Fact, number: Int, inCategory: Int, categoryTotal: Int, pending: Bool = false,
+         play: Bool = false, delay: Double = 0.45, onPlayed: @escaping () -> Void = {}) {
+        self.fact = fact
+        self.number = number
+        self.inCategory = inCategory
+        self.categoryTotal = categoryTotal
+        self.play = play
+        self.delay = delay
+        self.onPlayed = onPlayed
+        _before = State(initialValue: pending)
+    }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var shownNumber: Int { before ? number - 1 : number }
@@ -78,9 +97,12 @@ struct CollectMoment: View {
         .offset(y: before && !reduceMotion ? 14 : 0)
         .opacity(before ? 0.6 : 1)
         .sensoryFeedback(.success, trigger: ticks)
+        .id(Self.scrollID)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Collected. Number \(number) in your collection. \(fact.categoryName), \(inCategory) of \(categoryTotal).")
-        .onChange(of: play, initial: true) { _, now in
+        // Plays when it is on screen, so a card below the fold waits to be scrolled to.
+        .onScrollVisibilityChange(threshold: 0.6) { visible = $0 }
+        .onChange(of: play && visible && before, initial: true) { _, now in
             if now { run() }
         }
     }
@@ -104,9 +126,8 @@ struct CollectMoment: View {
     }
 
     private func run() {
-        var quiet = Transaction()
-        quiet.disablesAnimations = true
-        withTransaction(quiet) { before = true }
+        guard !played else { return }
+        played = true
         onPlayed()
         DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0.2 : delay)) {
             withAnimation(reduceMotion ? .easeInOut(duration: 0.3) : .spring(duration: 0.6, bounce: 0.4)) {
@@ -119,7 +140,7 @@ struct CollectMoment: View {
 
 #Preview {
     VStack(spacing: 24) {
-        CollectMoment(fact: Fact.mock, number: 38, inCategory: 4, categoryTotal: 14, play: true)
+        CollectMoment(fact: Fact.mock, number: 38, inCategory: 4, categoryTotal: 14, pending: true, play: true)
         CollectMoment(fact: Fact.mock, number: 1, inCategory: 1, categoryTotal: 14)
     }
     .padding()

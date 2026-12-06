@@ -144,6 +144,17 @@ final class CollectedFacts {
             $0.migrate(hadPriorUse: mode == "all", released: FactLoader.shared.facts, keep: [],
                        launchDay: PastFacts.launchDay)
         }
+        // `some`: a fresh install that has collected a fortnight of facts, so the
+        // collect moment shows a believable number. Today's fact is left out.
+        if mode == "some" {
+            let today = UserDefaults.standard.string(forKey: "debugTodayFact")
+            let earlier = FactLoader.shared.facts.filter { $0.id != today }.prefix(14)
+            FactCollection.update { core in
+                for (i, fact) in earlier.enumerated() {
+                    core.collect(fact.id, on: Day(.now).adding(days: i - 14))
+                }
+            }
+        }
         reload()
     }
     #endif
