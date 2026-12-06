@@ -86,7 +86,6 @@ struct PastFactsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .background(DSColors.Background.primary)
     }
-}
 
     /// Opens the missed day like a pack, then adds it to the collection.
     private func rewind(_ fact: Fact) {
@@ -94,10 +93,11 @@ struct PastFactsView: View {
         guard let day = fact.releaseDay, collection.rewind(fact),
               let number = collection.number(of: fact) else { return }
         let progress = collection.progress(in: fact)
-        var autoTap: Double?
         #if DEBUG
         let seconds = UserDefaults.standard.double(forKey: "debugPackAutoTap")
-        autoTap = seconds > 0 ? seconds : nil
+        let autoTap: Double? = seconds > 0 ? seconds : nil
+        #else
+        let autoTap: Double? = nil
         #endif
         revealStage.request = .init(fact: fact, number: number, inCategory: progress.collected,
                                     categoryTotal: progress.total, kind: .rewind(day), autoTap: autoTap) {}
