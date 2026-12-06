@@ -136,7 +136,7 @@ private struct MissedDayRow: View {
                 Spacer()
                 Button("Rewind", systemImage: "clock.arrow.circlepath", action: onRewind)
                     .font(DSType.action)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.bordered)
                     .tint(DSColors.Gold.primary)
                     .accessibilityHint("Uses a rewind to collect this day's fact")
             }

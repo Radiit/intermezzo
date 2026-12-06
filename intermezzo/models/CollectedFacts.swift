@@ -199,6 +199,8 @@ final class CollectedFacts {
             DebugMenu.shared.setStamps(beforeToday: args.integer(forKey: "debugStamps"))
         }
         for _ in 0..<max(0, args.integer(forKey: "debugRewinds")) { DebugMenu.shared.addRewind() }
+        // Launch arguments are not the debug menu: no DEBUG pill, iCloud sync as usual.
+        WidgetState.defaults.removeObject(forKey: DebugMenu.activeKey)
         reload()
     }
     #endif
