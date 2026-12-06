@@ -72,34 +72,20 @@ jobs:
             sleep "$WAIT"
             xcrun simctl io "$SIM" screenshot "shots/$NAME.png"
           }
-          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugCollectMomentReplay YES"
-          burst() { # prefix, count
-            for i in $(seq 1 "$2"); do xcrun simctl io "$SIM" screenshot "shots/$1-$i.png"; sleep 0.15; done
+          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugCollectMomentReplay YES -debugPackReplay YES"
+          film() { # prefix, frames, args... : a frame about every 0.45 s from launch
+            local P=$1 N=$2; shift 2
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            for i in $(seq -w 1 "$N"); do xcrun simctl io "$SIM" screenshot "shots/$P-$i.png"; sleep 0.2; done
           }
           for MODE in light dark; do
             xcrun simctl ui "$SIM" appearance "$MODE"
             T="$MODE"
-            # A day without a question: the card under the fact ticks up about 9.5 s in.
-            xcrun simctl terminate "$SIM" it-is.intermezzo || true
-            xcrun simctl launch "$SIM" it-is.intermezzo $BASE -debugTodayFact antikythera-mechanism -debugCollectMomentDelay 6
-            sleep 7.5
-            xcrun simctl io "$SIM" screenshot "shots/a1-fact-before-$T.png"
-            sleep 1.6
-            burst "a2-fact-mid-$T" 6
-            sleep 3
-            xcrun simctl io "$SIM" screenshot "shots/a3-fact-after-$T.png"
-            # A question day: the question first, with the Today only line.
-            shoot "b1-question-$T" 9 $BASE -debugTodayFact neutron-star-density
-            # Answered (right) 2 s after Today shows, then scrolled to the card, which ticks
-            # up 4 s after it is on screen.
-            xcrun simctl terminate "$SIM" it-is.intermezzo || true
-            xcrun simctl launch "$SIM" it-is.intermezzo $BASE -debugTodayFact neutron-star-density -debugAnswer 2 -debugCollectMomentDelay 4
-            sleep 9
-            xcrun simctl io "$SIM" screenshot "shots/b2-answered-before-$T.png"
-            sleep 1.2
-            burst "b3-answered-mid-$T" 8
-            sleep 3
-            xcrun simctl io "$SIM" screenshot "shots/b4-answered-after-$T.png"
+            # A day without a question: the pack opens 4 s after it shows, is added 4 s later.
+            film "a-fact-$T" 40 $BASE -debugTodayFact antikythera-mechanism -debugPackAutoTap 4 -debugCollectMomentDelay 1
+            # A question day: answered 2 s after Today shows, then the pack.
+            film "b-quiz-$T" 50 $BASE -debugTodayFact neutron-star-density -debugAnswer 2 -debugPackAutoTap 4 -debugCollectMomentDelay 1
           done
 
       - uses: actions/upload-artifact@v4
