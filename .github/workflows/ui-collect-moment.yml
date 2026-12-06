@@ -1,0 +1,121 @@
+name: UI Screenshots (collect moment)
+
+# Builds the app for an iPhone simulator and captures screenshots of Today and a
+# fact page in light and dark mode. Runs only on pushes to the ui-screenshots branch.
+
+on:
+  push:
+    branches: [ui-collect-moment]
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode (the app targets iOS 26)
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          best = None
+          for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              for d in devices:
+                  if d['isAvailable'] and d['name'].startswith('iPhone') and 'Pro' in d['name'] and 'Max' not in d['name']:
+                      print(d['udid']); sys.exit()
+                  if best is None and d['isAvailable'] and d['name'].startswith('iPhone'):
+                      best = d['udid']
+          print(best)
+          ")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project intermezzo.xcodeproj \
+            -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -30; tail -30 build.log; exit 1; }
+          tail -5 build.log
+
+      - name: Capture
+        env:
+          SIM: ${{ steps.sim.outputs.id }}
+        run: |
+          set -x
+          mkdir -p shots
+          APP=$(find build/Build/Products -maxdepth 2 -name "intermezzo.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          sleep 20
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install "$SIM" "$APP"
+          SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
+          CONTAINER=""
+          shoot() { # name, wait, args...
+            local NAME=$1 WAIT=$2; shift 2
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$WAIT"
+            xcrun simctl io "$SIM" screenshot "shots/$NAME.png"
+          }
+          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugCollectMomentReplay YES"
+          burst() { # prefix, count
+            for i in $(seq 1 "$2"); do xcrun simctl io "$SIM" screenshot "shots/$1-$i.png"; sleep 0.15; done
+          }
+          for MODE in light dark; do
+            xcrun simctl ui "$SIM" appearance "$MODE"
+            T="$MODE"
+            # A day without a question: the card under the fact ticks up about 9.5 s in.
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo $BASE -debugTodayFact antikythera-mechanism -debugCollectMomentDelay 6
+            sleep 7.5
+            xcrun simctl io "$SIM" screenshot "shots/a1-fact-before-$T.png"
+            sleep 1.6
+            burst "a2-fact-mid-$T" 6
+            sleep 3
+            xcrun simctl io "$SIM" screenshot "shots/a3-fact-after-$T.png"
+            # A question day: the question first, with the Today only line.
+            shoot "b1-question-$T" 9 $BASE -debugTodayFact neutron-star-density
+            # Answered (right) 2 s after Today shows, then scrolled to the card, which ticks
+            # up 4 s after it is on screen.
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo $BASE -debugTodayFact neutron-star-density -debugAnswer 2 -debugCollectMomentDelay 4
+            sleep 9
+            xcrun simctl io "$SIM" screenshot "shots/b2-answered-before-$T.png"
+            sleep 1.2
+            burst "b3-answered-mid-$T" 8
+            sleep 3
+            xcrun simctl io "$SIM" screenshot "shots/b4-answered-after-$T.png"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-collect-moment
+          path: shots/
+
+      # Also commit the pictures to a branch of their own, so they can be read with git.
+      - name: Publish to the ui-screenshots-output branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screenshots-out
+          git rm -rq --cached .
+          git add -f shots/*.png
+          git commit -qm "UI screenshots for ${GITHUB_SHA}"
+          git push -f origin HEAD:refs/heads/ui-collect-moment-output
