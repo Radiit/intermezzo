@@ -15,6 +15,7 @@ struct intermezzoApp: App {
     @State private var showSplash = true
     /// Fact opened from the widget (intermezzo://fact/<id>).
     @State private var linkedFact: Fact?
+    @State private var revealStage = RevealStage.shared
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -37,6 +38,15 @@ struct intermezzoApp: App {
                 }
                 RootTabView(linkedFact: $linkedFact, isReady: !showSplash)
                     .environment(bookmarkManager)
+                // Today's fact, opened like a card from a pack, above the tabs.
+                if let pack = revealStage.request {
+                    PackReveal(fact: pack.fact, number: pack.number, inCategory: pack.inCategory,
+                               categoryTotal: pack.categoryTotal, autoTap: pack.autoTap) {
+                        revealStage.finish()
+                    }
+                    .id(pack.id)
+                    .zIndex(0.5)
+                }
             }
             .onOpenURL { url in
                 guard let id = WidgetState.factID(from: url) else { return }
