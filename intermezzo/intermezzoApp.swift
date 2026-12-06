@@ -70,6 +70,16 @@ struct intermezzoApp: App {
                     linkedFact = fact
                 }
                 CollectedFacts.shared.collectToday()
+                #if DEBUG
+                // Screenshots: `-debugOpenFact <id>` opens that fact's page, as a widget tap would.
+                if let id = UserDefaults.standard.string(forKey: "debugOpenFact"),
+                   let fact = FactLoader.shared.facts.first(where: { $0.id == id }) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        dismissSplash()
+                        linkedFact = fact
+                    }
+                }
+                #endif
                 Task { await DailyNotifications.reschedule() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
