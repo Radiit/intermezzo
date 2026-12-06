@@ -1,6 +1,7 @@
-• A question of the day: answer a quick question about today's fact, right from the widget.
-• A Lock Screen widget for today's fact.
-• An optional daily reminder at the time you choose.
-• Share any fact as an image.
-• Browse past facts from the days you missed.
-• Today's fact now stays the same all day, on the widget, in the app and in your reminder.
+• Your own collection: every fact you meet joins it, whether you open the app, tap the widget, answer the question or save it.
+• Today's fact now opens like a card from a pack, numbered in your collection.
+• A stamp card on Today: collect on 5 days in a week and that day's fact becomes a gold card.
+• Each gold card earns a rewind. Use it in Past facts to collect a day you missed.
+• Explore, Search and Past facts now show the facts you've collected.
+• Your collection syncs across your devices with iCloud.
+• More days now come with a question to answer.
