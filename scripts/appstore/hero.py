@@ -37,14 +37,17 @@ def main():
     caption = Image.open(cap).convert("RGBA")
     canvas.alpha_composite(caption, (0, 190))
     top = 190 + caption.height
-    cy = top + (H - top) // 2 - 110
+    # A hand of cards: each turned about a pivot below the screen, the center card on top.
+    import math
     imgs = [card(p) for p in cards]
-    if len(imgs) >= 5:
-        canvas = place(canvas, imgs[3], 0.66, 22, 200, cy + 230)
-        canvas = place(canvas, imgs[4], 0.66, -22, W - 200, cy + 230)
-    canvas = place(canvas, imgs[1], 0.8, 11, 340, cy + 110)
-    canvas = place(canvas, imgs[2], 0.8, -11, W - 340, cy + 110)
-    canvas = place(canvas, imgs[0], 1.08, 0, W / 2, cy, shadow=190)
+    order = [3, 1, 0, 2, 4][:len(imgs)] if len(imgs) >= 5 else [1, 0, 2]
+    angles = {3: -30, 1: -15, 0: 0, 2: 15, 4: 30}
+    d = 1150
+    px, py = W / 2, top + 960 + d
+    for i in sorted(order, key=lambda k: -abs(angles[k])):
+        a = math.radians(angles[i])
+        cx, cy = px + d * math.sin(a), py - d * math.cos(a)
+        canvas = place(canvas, imgs[i], 0.84 if i else 0.92, -angles[i], cx, cy, shadow=190 if i == 0 else 150)
     canvas.convert("RGB").save(out, optimize=True)
     print(out)
 
