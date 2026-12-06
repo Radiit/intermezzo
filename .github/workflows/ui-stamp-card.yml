@@ -1,0 +1,123 @@
+name: UI Screenshots (stamp card)
+
+# Builds the app for an iPhone simulator and captures screenshots of Today and a
+# fact page in light and dark mode. Runs only on pushes to the ui-screenshots branch.
+
+on:
+  push:
+    branches: [ui-stamp-card]
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode (the app targets iOS 26)
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          best = None
+          for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              for d in devices:
+                  if d['isAvailable'] and d['name'].startswith('iPhone') and 'Pro' in d['name'] and 'Max' not in d['name']:
+                      print(d['udid']); sys.exit()
+                  if best is None and d['isAvailable'] and d['name'].startswith('iPhone'):
+                      best = d['udid']
+          print(best)
+          ")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project intermezzo.xcodeproj \
+            -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -30; tail -30 build.log; exit 1; }
+          tail -5 build.log
+
+      - name: Capture
+        env:
+          SIM: ${{ steps.sim.outputs.id }}
+        run: |
+          set -x
+          mkdir -p shots
+          APP=$(find build/Build/Products -maxdepth 2 -name "intermezzo.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          sleep 20
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          xcrun simctl install "$SIM" "$APP"
+          SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
+          CONTAINER=""
+          shoot() { # name, wait, args...
+            local NAME=$1 WAIT=$2; shift 2
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$WAIT"
+            xcrun simctl io "$SIM" screenshot "shots/$NAME.png"
+          }
+          command -v ffmpeg || brew install ffmpeg
+          film() { # prefix, seconds, args... : records a video, then pulls 2 frames a second
+            local P=$1 DUR=$2; shift 2
+            xcrun simctl terminate "$SIM" it-is.intermezzo || true
+            xcrun simctl io "$SIM" recordVideo --codec=h264 --force "shots/$P.mp4" &
+            local REC=$!
+            sleep 1.5
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$DUR"
+            kill -INT $REC; wait $REC || true
+            ffmpeg -loglevel error -y -i "shots/$P.mp4" -vf fps=2 "shots/$P-%03d.png" || true
+          }
+          TODAY=$(date +%F)
+          SEEN="-packReveal.day $TODAY -collectMoment.day $TODAY"
+          BASE="$SKIP -debugCollection some -debugResetQuiz YES -debugTodayFact antikythera-mechanism"
+          # The first recording on a fresh simulator comes out empty: warm it up.
+          film "0-warmup" 6 $BASE $SEEN
+          for MODE in light dark; do
+            xcrun simctl ui "$SIM" appearance "$MODE"
+            # 1. Today, already opened: the stamp card at 3 of 5 (2 before today, plus today).
+            shoot "1-stamp-card-$MODE" 9 $BASE $SEEN -debugStamps 2 -debugScrollStamps 4
+          done
+          xcrun simctl ui "$SIM" appearance dark
+          # 2. The fifth stamp: 4 before today, today's pack opens gold.
+          film "2-gold" 22 $BASE -debugStamps 4 -debugPackReplay YES -debugPackAutoTap 4 -debugCollectMomentDelay 1 -debugScrollStamps 15
+          # 3. A rewind: Past facts, Rewind on the newest missed day, its pack.
+          film "3-rewind" 20 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES -debugRewindAuto 3 -debugPackAutoTap 3
+          xcrun simctl ui "$SIM" appearance light
+          film "3-rewind-light" 20 $BASE $SEEN -debugStamps 1 -debugRewinds 1 -debugOpenPast YES -debugRewindAuto 3 -debugPackAutoTap 3
+          # 4. The debug menu.
+          shoot "4-debug-menu" 7 $BASE $SEEN -debugStamps 3 -debugRewinds 1 -debugShowMenu YES
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-stamp-card
+          path: shots/
+
+      # Also commit the pictures to a branch of their own, so they can be read with git.
+      - name: Publish to the ui-screenshots-output branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screenshots-out
+          git rm -rq --cached .
+          git add -f shots/*.png shots/*.mp4
+          git commit -qm "UI screenshots for ${GITHUB_SHA}"
+          git push -f origin HEAD:refs/heads/ui-stamp-card-output
