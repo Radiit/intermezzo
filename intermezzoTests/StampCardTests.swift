@@ -79,24 +79,28 @@ struct RewindTests {
 
     @Test func needsAFullCard() {
         var core = collected(["2026-12-01"])
-        #expect(!core.rewind("missed", today: day("2026-12-02")))
+        let done = core.rewind("missed", today: day("2026-12-02"))
+        #expect(!done)
         #expect(!core.contains("missed"))
     }
 
     @Test func collectsWithoutAStampAndUsesTheRewind() {
         var core = collected(full)
         let today = day("2026-12-06")
-        #expect(core.rewind("missed", today: today))
+        let first = core.rewind("missed", today: today)
+        #expect(first)
         #expect(core.contains("missed"))
         #expect(core.stamps?[today.iso] == nil)
         #expect(core.rewindsLeft(today: today) == 0)
-        #expect(!core.rewind("missed-2", today: today))
+        let second = core.rewind("missed-2", today: today)
+        #expect(!second)
         #expect(core.number(of: "missed") == 6)
     }
 
     @Test func cannotRewindACollectedFact() {
         var core = collected(full)
-        #expect(!core.rewind("f-2026-12-01", today: day("2026-12-06")))
+        let done = core.rewind("f-2026-12-01", today: day("2026-12-06"))
+        #expect(!done)
         #expect(core.rewindsLeft(today: day("2026-12-06")) == 1)
     }
 }

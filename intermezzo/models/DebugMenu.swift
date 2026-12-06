@@ -23,7 +23,7 @@ final class DebugMenu {
     private(set) var revision = 0
     private(set) var offset = DebugClock.offset
 
-    static let activeKey = "debug.active"
+    nonisolated static let activeKey = "debug.active"
     private static let snapshotKey = "debug.snapshot"
     /// Saved and restored with the real state.
     private static let groupKeys = ["collection.v1", "quiz.answers", "dailyPick.pins"]
@@ -41,15 +41,19 @@ final class DebugMenu {
     /// Called at every launch. Debug builds and TestFlight (sandbox) may use the menu.
     /// An App Store build turns it off and puts any pretend data back to real.
     static func refreshAllowed() async {
-        #if DEBUG
-        let allowed = true
-        #else
-        let allowed = await isTestBuild()
-        #endif
+        let allowed = await buildAllowsDebug()
         if !allowed, isActive { shared.backToReal() }
         WidgetState.defaults.set(allowed, forKey: DebugClock.allowedKey)
         if !allowed { WidgetState.defaults.removeObject(forKey: DebugClock.offsetKey) }
         shared.offset = DebugClock.offset
+    }
+
+    private static func buildAllowsDebug() async -> Bool {
+        #if DEBUG
+        return true
+        #else
+        return await isTestBuild()
+        #endif
     }
 
     private static func isTestBuild() async -> Bool {
