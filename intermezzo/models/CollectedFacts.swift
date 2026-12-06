@@ -185,10 +185,13 @@ final class CollectedFacts {
         // collect moment shows a believable number. Today's fact is left out.
         if mode == "some" {
             let today = UserDefaults.standard.string(forKey: "debugTodayFact")
-            let earlier = FactLoader.shared.facts.filter { $0.id != today }.prefix(14)
+            // `-debugCollectedBefore 30`: that many instead of 14 (screenshots vary the card number).
+            let count = UserDefaults.standard.object(forKey: "debugCollectedBefore") != nil
+                ? UserDefaults.standard.integer(forKey: "debugCollectedBefore") : 14
+            let earlier = FactLoader.shared.facts.filter { $0.id != today }.prefix(count)
             FactCollection.update { core in
                 for (i, fact) in earlier.enumerated() {
-                    core.collect(fact.id, on: Day.today().adding(days: i - 14))
+                    core.collect(fact.id, on: Day.today().adding(days: i - count))
                 }
             }
         }

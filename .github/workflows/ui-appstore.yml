@@ -89,12 +89,13 @@ jobs:
           xcrun simctl ui "$SIM" appearance light
           # The first recording on a fresh simulator comes out empty: warm it up.
           film "0-warmup" 6 $SKIP $PLAIN $SEEN
-          # Collectible cards: each fact opened from the pack, for the card spread.
-          for ID in axolotl-regeneration-genome pantheon-concrete-engineering hoag-object-ring-galaxy lycurgus-cup-nanotechnology; do
-            film "card-$ID" 20 $SKIP -debugCollection some -debugResetQuiz YES -debugTodayFact $ID -debugStamps 2 -debugPackReplay YES -debugPackAutoTap 5
-          done
-          # The collection list, opened from Explore is not scriptable: show Explore with more collected.
-          shoot "5-explore-all" 10 $SKIP $PLAIN $SEEN -debugStamps 2 -debugTab explore
+          # Collectible cards: each fact opened from the pack, numbered differently, for the card spread.
+          card() { film "card-$1" 20 $SKIP -debugCollection some -debugCollectedBefore $2 -debugResetQuiz YES -debugTodayFact $1 -debugAnswer 0 -debugStamps 2 -debugPackReplay YES -debugPackAutoTap 5; }
+          card axolotl-regeneration-genome 8
+          card pantheon-concrete-engineering 22
+          card lycurgus-cup-nanotechnology 30
+          card great-blue-hole-formation 41
+          card mantis-shrimp-polarized-vision 3
 
       - name: Captions in New York Bold
         run: |
@@ -117,4 +118,4 @@ jobs:
           git rm -rq --cached .
           git add -f raw
           git commit -qm "App Store raw captures for ${GITHUB_SHA}"
-          git push -f origin HEAD:refs/heads/ui-appstore-output5
+          git push -f origin HEAD:refs/heads/ui-appstore-output6
