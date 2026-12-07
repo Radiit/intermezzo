@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 25,
+  "version": 26,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -4930,6 +4930,250 @@
       },
       "imageChecked": "2026-12-06",
       "deliveredAt": [],
+      "count": 1
+    },
+    {
+      "id": "bystander-apathy-effect",
+      "categoryId": "psychology-perception",
+      "topic": "SocialPsychology/GroupBehavior",
+      "fact": "Witnesses to crimes are less likely to help if they're in a group, due to diffusion of responsibility. This 'bystander apathy' effect was first identified after Kitty Genovese's 1964 murder.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Bystander_effect",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "The bystander effect (also called bystander apathy or the Genovese effect) is a social psychological theory that states that individuals are less likely to offer help to a victim in the presence of other people.",
+      "quiz": {
+        "question": "What happens to help when witnesses are in a group?",
+        "choices": [
+          "More",
+          "Less",
+          "Same"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-08T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pain-asymbolia",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/PainPerception",
+      "fact": "Some people with pain asymbolia feel pain but don't find it unpleasant. They can recognize and describe pain, but it doesn't bother them.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Pain_asymbolia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "Typically, patients report they have pain but are not bothered by it; they recognize the sensation of pain but are mostly or completely immune to suffering from it.",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-09T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "riemann-hypothesis-connection-to-prime-numbers",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/NumberTheory",
+      "fact": "The Riemann Hypothesis, proposed in 1859, is a conjecture about the distribution of prime numbers, which has important implications for cryptography and coding theory.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "It is important in number theory because it implies bounds on the distribution of prime numbers.",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Riemann_zeta_function_absolute_value.png/960px-Riemann_zeta_function_absolute_value.png",
+        "credit": "No machine-readable author provided. Conscious assumed (based on copyright cl…",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Riemann_zeta_function_absolute_value.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-10T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "sea-floor-spreading",
+      "categoryId": "earth-ocean",
+      "topic": "Geology/Oceanography",
+      "fact": "Oceanic crust is created by magma rising from Earth's mantle, solidifying, then moving away from mid-ocean ridges. This process, called sea-floor spreading, constantly reshapes the ocean floor.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sea-floor_spreading",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "Seafloor spreading, or seafloor spread, is a process that occurs at mid-ocean ridges, where new oceanic crust is formed through volcanic activity and then gradually moves away from the ridge.",
+      "quiz": {
+        "question": "Where is new oceanic crust formed through volcanic activity?",
+        "choices": [
+          "Mountains",
+          "Mid-ocean ridges",
+          "Volcanoes"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Global_Map_of_Oceanic_Plate_Age_by_Fabio_Crameri.png/960px-Global_Map_of_Oceanic_Plate_Age_by_Fabio_Crameri.png",
+        "credit": "FCrameri",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Global_Map_of_Oceanic_Plate_Age_by_Fabio_Crameri.png",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-11T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "wow-signal-strong-narrowband",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/SETI",
+      "fact": "A strong, narrowband signal was detected in 1977, lasting 72 seconds, and remains one of the strongest candidates for a transmission from extraterrestrial life.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Wow!_Signal",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "The entire signal sequence lasted for the full 72-second window during which Big Ear was able to observe it.",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wow_signal.jpg/960px-Wow_signal.jpg",
+        "credit": "Credit: Big Ear Radio Observatory and North American AstroPhysical Observator…",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Wow_signal.jpg"
+      },
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-12T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "tetrachromacy-color-vision",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/VisualPerception",
+      "fact": "Some women have tetrachromacy, a rare genetic condition allowing them to see 100 million colors. This is due to a fourth type of cone cell in the retina.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Tetrachromacy",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "One study suggested that 15% of the world's women might have the type of fourth cone whose sensitivity peak is between the standard red and green cones, theoretically giving a significant increase in color differentiation.",
+      "quiz": {
+        "question": "What percent of women might have tetrachromacy?",
+        "choices": [
+          "5%",
+          "15%",
+          "50%"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/BirdVisualPigmentAbsorbance.svg/960px-BirdVisualPigmentAbsorbance.svg.png",
+        "credit": "Shyamal L. and others",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:BirdVisualPigmentAbsorbance.svg"
+      },
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-13T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "semiconductor-transistor-invention",
+      "categoryId": "technology-computing",
+      "topic": "Electronics/Innovations",
+      "fact": "The first transistor was invented in 1947 by John Bardeen, Walter Brattain, and William Shockley, revolutionizing electronics.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Transistor",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-07",
+      "sourceQuote": "The first working device was a point-contact transistor invented in 1947 by physicists John Bardeen, Walter Brattain, and William Shockley at Bell Labs who shared the 1956 Nobel Prize in Physics for their achievement.",
+      "quiz": {
+        "question": "When was the first transistor invented?",
+        "choices": [
+          "1945",
+          "1947",
+          "1950"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Transbauformen.jpg",
+        "credit": "Ulfbastel",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Transbauformen.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-07",
+      "deliveredAt": [
+        "2026-12-14T07:00:00+08:00"
+      ],
       "count": 1
     }
   ],
