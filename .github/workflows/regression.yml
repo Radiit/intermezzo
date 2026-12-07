@@ -1,0 +1,140 @@
+name: Regression 1.2
+
+# Regression test for 1.2 (main + the stamp card work) against 1.1 (main).
+# Runs only on pushes to test/regression-1.2. Results go to regression-1.2-output-<os>.
+#   tests        the unit tests on the newest iPhone and on iOS 18
+#   walkthrough  Release builds tapped through like a person would (idb): first launch,
+#                every tab, Past facts, About, a widget link, Save, relaunch, dark mode,
+#                and 1.1 updated to 1.2 with its collection and saves kept
+
+on:
+  push:
+    branches: [test/regression-1.2]
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: newest
+            runner: macos-latest
+          - os: ios18
+            runner: macos-15
+    name: tests (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | WANT="${{ matrix.os }}" python3 scripts/regression/pick_sim.py)
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; xcrun simctl list devices | grep "$ID"
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test -project intermezzo.xcodeproj -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "Test (case|Suite)|✘|✔|passed|failed|error:" | tail -200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "test-log-${{ matrix.os }}", path: test.log }
+
+  walkthrough:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: newest
+            runner: macos-latest
+          - os: ios18
+            runner: macos-15
+    name: walkthrough (${{ matrix.os }})
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: v11 }
+      - name: Use Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | WANT="${{ matrix.os }}" python3 scripts/regression/pick_sim.py)
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; xcrun simctl list devices | grep "$ID"
+      - name: Build 1.1 and 1.2 (Release, as shipped)
+        run: |
+          mkdir -p out
+          b() { (cd "$1" && xcodebuild build -project intermezzo.xcodeproj -scheme intermezzo -configuration Release \
+              -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath "$GITHUB_WORKSPACE/build-$2" \
+              CODE_SIGNING_ALLOWED=NO > "$GITHUB_WORKSPACE/out/build-$2.log" 2>&1) \
+              || { grep -E "error:" "out/build-$2.log" | head -30; tail -30 "out/build-$2.log"; exit 1; }
+            grep -E "warning:" "out/build-$2.log" | grep -v "/build-" | sort -u > "out/warnings-$2.txt" || true
+            echo "$2: $(wc -l < out/warnings-$2.txt) warnings"; }
+          b . 12
+          b v11 11
+      - name: Install idb
+        run: |
+          brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null
+          python3 -m venv /tmp/idbv && /tmp/idbv/bin/pip install --quiet fb-idb
+          echo "/tmp/idbv/bin" >> "$GITHUB_PATH"
+      - name: Walk through
+        env:
+          SIM: ${{ steps.sim.outputs.id }}
+          OS: ${{ matrix.os }}
+        run: |
+          APP11=$(find build-11/Build/Products -maxdepth 2 -name intermezzo.app | head -1)
+          APP12=$(find build-12/Build/Products -maxdepth 2 -name intermezzo.app | head -1)
+          /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP11/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP12/Info.plist"
+          fresh() {
+            xcrun simctl shutdown "$SIM" || true
+            xcrun simctl erase "$SIM"
+            xcrun simctl boot "$SIM"; xcrun simctl bootstatus "$SIM" -b; sleep 15
+            xcrun simctl ui "$SIM" appearance light
+            xcrun simctl status_bar "$SIM" override --time "9:41" || true
+          }
+          drive() { python3 scripts/regression/drive.py "$SIM" "out/$1" "$2" || echo "driver crashed: $1 $2" | tee -a out/driver-errors.txt; }
+          logs() { xcrun simctl spawn "$SIM" log show --last 20m --style compact --predicate 'process == "intermezzo"' 2>/dev/null \
+                     | grep -iE "error|fault|fail|decode|crash" | grep -v -iE "keyboard|BSServiceConnection" | head -80 > "out/$1/log-errors.txt" || true; }
+
+          # 1.2 from a fresh install, relaunched, then in dark mode
+          fresh; xcrun simctl install "$SIM" "$APP12"
+          drive 12-fresh fresh; drive 12-fresh relaunch
+          xcrun simctl ui "$SIM" appearance dark; drive 12-fresh dark; logs 12-fresh
+
+          if [ "$OS" = newest ]; then
+            # 1.1 from a fresh install: the baseline
+            fresh; xcrun simctl install "$SIM" "$APP11"
+            drive 11-fresh fresh; logs 11-fresh
+          fi
+
+          # 1.1 used (collect, answer, save), then updated to 1.2 over it
+          fresh; xcrun simctl install "$SIM" "$APP11"
+          drive upgrade upgrade-before
+          xcrun simctl terminate "$SIM" it-is.intermezzo || true
+          xcrun simctl install "$SIM" "$APP12"
+          drive upgrade upgrade-after; logs upgrade
+          cat out/*/steps.log | tee out/summary.log
+          echo; echo "FAIL lines:"; grep -h FAIL out/*/steps.log || echo none
+      - name: Publish
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan regout
+          git rm -rq --cached .
+          git add -f out
+          git commit -qm "Regression 1.2 walkthrough for ${GITHUB_SHA} on ${{ matrix.os }}"
+          git push -f origin HEAD:refs/heads/regression-1.2-output-${{ matrix.os }}
