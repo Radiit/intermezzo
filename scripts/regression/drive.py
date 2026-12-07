@@ -106,20 +106,30 @@ def tab(name, wait=2.5):
     return True
 
 
-def clear_popups():
-    """The widget guide shows once on first launch; a link asks to open the app."""
-    for _ in range(3):
+def clear_popups(settle=0):
+    """The widget guide shows once on first launch (1.1 shows it late); a link asks to open the app.
+    Returns False if an Open prompt would not go away and was cancelled."""
+    ok = True
+    deadline = time.time() + settle
+    for _ in range(6):
         if find("Open in", exact=False) and find("Open", exact=True):
             log("INFO", "system asked to open the link in the app: Open")
             tap("Open", exact=True, wait=3)
             if find("Open in", exact=False):
                 run("idb", "ui", "key", "--udid", UDID, "40")  # Return picks Open, the default
                 time.sleep(3)
+            if find("Open in", exact=False):
+                log("INFO", "the Open prompt stayed up: Cancel")
+                tap("Cancel", exact=True, wait=2, required=False)
+                ok = False
         elif find("Add the Widget", exact=True) and find("Done", exact=True):
             log("INFO", "widget guide showed: Done")
             tap("Done", exact=True, wait=2)
+        elif time.time() < deadline:
+            time.sleep(2)
         else:
-            return
+            return ok
+    return ok
 
 
 def find(text, exact=False):
@@ -168,6 +178,7 @@ def swipe_down():
 
 def today():
     """Gets past the face-down card and today's question, whichever shows."""
+    clear_popups(settle=6)
     shot("today-first-look")
     for _ in range(6):
         card = find("Today's fact, face down")
@@ -227,19 +238,25 @@ def past_and_about():
     if tap("About Intermezzos", wait=2.5):
         shot("about")
         expect("Version", "About shows the version")
-        expect("Daily reminder", "About shows the reminder setting") if find("reminder") else log("INFO", "no reminder row label")
+        expect("Daily fact", "About shows the reminder setting")
         if not tap("Done", exact=True, required=False):
             swipe_down()
 
 
 def open_fact_and_save():
-    run("xcrun", "simctl", "openurl", UDID, f"intermezzo://fact/{FACT}")
-    time.sleep(3)
-    clear_popups()
+    clear_popups(settle=6)  # a sheet on top makes the link prompt stick
+    for attempt in range(2):
+        run("xcrun", "simctl", "openurl", UDID, f"intermezzo://fact/{FACT}")
+        time.sleep(3)
+        if clear_popups():
+            break
+        clear_popups(settle=4)
     time.sleep(2)
     shot("widget-link-fact")
     expect("What the source says", "a widget link opens the fact page") or expect("Source", "a widget link opens the fact page")
-    if nav_tap("Save"):
+    if nav_tap("Remove from Saved", press=False):
+        log("INFO", "the fact was already saved from an earlier run")
+    elif nav_tap("Save"):
         log("PASS", "Save on the fact page")
     else:
         log("FAIL", "could not find Save on the fact page")
