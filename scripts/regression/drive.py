@@ -48,6 +48,58 @@ def shot(name):
         f.write("\n".join(l for l in labels() if l))
 
 
+TABS = {}
+
+
+def tab_positions():
+    """The tab bar is one element to idb: probe points along it to find each tab."""
+    bar = next((e for e in describe() if (e.get("AXLabel") or "") == "Tab Bar"
+                or e.get("type") == "TabBar" or e.get("role") == "AXTabGroup"), None)
+    if not bar:
+        return {}
+    f = bar["frame"]
+    found = {}
+    x = f["x"] + 8
+    while x < f["x"] + f["width"]:
+        for y in (f["y"] + f["height"] * 0.35, f["y"] + f["height"] * 0.6):
+            r = run("idb", "ui", "describe-point", "--udid", UDID, "--json", str(int(x)), str(int(y)))
+            try:
+                lab = (json.loads(r.stdout) or {}).get("AXLabel") or ""
+            except Exception:
+                lab = ""
+            if lab and lab != "Tab Bar" and lab not in found:
+                found[lab] = (int(x), int(y))
+        x += 14
+    log("INFO", f"tabs found: {sorted(found)}")
+    return found
+
+
+def tab(name, wait=2.5):
+    global TABS
+    if name not in TABS:
+        TABS = tab_positions()
+    hit = next((v for k, v in TABS.items() if k == name or k.startswith(name)), None)
+    if not hit:
+        log("FAIL", f"no '{name}' tab")
+        return False
+    run("idb", "ui", "tap", "--udid", UDID, str(hit[0]), str(hit[1]))
+    time.sleep(wait)
+    return True
+
+
+def clear_popups():
+    """The widget guide shows once on first launch; a link asks to open the app."""
+    for _ in range(3):
+        if find("Open in", exact=False) and find("Open", exact=True):
+            log("INFO", "system asked to open the link in the app: Open")
+            tap("Open", exact=True, wait=3)
+        elif find("Add the Widget", exact=True) and find("Done", exact=True):
+            log("INFO", "widget guide showed: Done")
+            tap("Done", exact=True, wait=2)
+        else:
+            return
+
+
 def find(text, exact=False):
     for e in describe():
         lab = e.get("AXLabel") or ""
@@ -84,6 +136,7 @@ def launch(wait=9):
     time.sleep(wait)
     alive = run("xcrun", "simctl", "spawn", UDID, "launchctl", "list").stdout
     log("PASS" if BUNDLE in alive else "FAIL", "app is running after launch")
+    clear_popups()
 
 
 def swipe_down():
@@ -137,18 +190,17 @@ def today_rest():
 
 def tabs():
     for name in ["Explore", "Saved", "Search"]:
-        if tap(name, exact=True, wait=2.5):
+        if tab(name):
             shot(f"tab-{name.lower()}")
             log("PASS", f"{name} tab opens")
-    tap("Today", exact=True, wait=2)
+    tab("Today", wait=2)
 
 
 def past_and_about():
     if tap("Past facts", wait=2.5):
         shot("past-facts")
         log("PASS", "Past facts opens")
-        tap("Today", exact=True, wait=1)
-        tap("Today", exact=True, wait=1.5, required=False)
+        tap("Back", wait=1.5, required=False) or tab("Today", wait=1.5)
     if tap("About Intermezzos", wait=2.5):
         shot("about")
         expect("Version", "About shows the version")
@@ -159,7 +211,9 @@ def past_and_about():
 
 def open_fact_and_save():
     run("xcrun", "simctl", "openurl", UDID, f"intermezzo://fact/{FACT}")
-    time.sleep(4)
+    time.sleep(3)
+    clear_popups()
+    time.sleep(2)
     shot("widget-link-fact")
     expect("What the source says", "a widget link opens the fact page") or expect("Source", "a widget link opens the fact page")
     if tap("Save", exact=True, required=False) or tap("Share", required=False) and tap("Save", exact=True):
@@ -169,7 +223,7 @@ def open_fact_and_save():
         log("FAIL", "could not find Save on the fact page")
     shot("after-save")
     run("idb", "ui", "key", "--udid", UDID, "41")  # escape closes a menu if one is open
-    tap("Saved", exact=True, wait=2.5)
+    tab("Saved")
     shot("saved-after-save")
     saved_has_fact()
 
@@ -183,7 +237,7 @@ def saved_has_fact():
 
 
 def explore_count():
-    tap("Explore", exact=True, wait=2.5)
+    tab("Explore")
     shot("explore-collection")
     labs = labels()
     log("INFO", "Explore labels: " + " | ".join(l for l in labs if l)[:600])
@@ -200,9 +254,9 @@ if SCENARIO == "fresh":
 elif SCENARIO == "upgrade-before":
     launch(12); today(); open_fact_and_save(); explore_count()
 elif SCENARIO == "upgrade-after":
-    launch(12); today(); explore_count(); tap("Saved", exact=True, wait=2.5); shot("saved-after-upgrade"); saved_has_fact(); tabs(); past_and_about()
+    launch(12); today(); explore_count(); tab("Saved"); shot("saved-after-upgrade"); saved_has_fact(); tabs(); past_and_about()
 elif SCENARIO == "relaunch":
-    launch(10); shot("relaunch"); tap("Saved", exact=True, wait=2.5); shot("saved-after-relaunch"); saved_has_fact(); explore_count()
+    launch(10); shot("relaunch"); tab("Saved"); shot("saved-after-relaunch"); saved_has_fact(); explore_count()
 elif SCENARIO == "dark":
-    launch(10); shot("dark-today"); tabs(); open_fact_and_save()
+    launch(10); today(); shot("dark-today"); tabs(); open_fact_and_save()
 crashes()

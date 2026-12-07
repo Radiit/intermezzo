@@ -110,7 +110,7 @@ jobs:
           }
           drive() { python3 scripts/regression/drive.py "$SIM" "out/$1" "$2" || echo "driver crashed: $1 $2" | tee -a out/driver-errors.txt; }
           logs() { xcrun simctl spawn "$SIM" log show --last 20m --style compact --predicate 'process == "intermezzo"' 2>/dev/null \
-                     | grep -iE "error|fault|fail|decode|crash" | grep -v -iE "keyboard|BSServiceConnection" | head -80 > "out/$1/log-errors.txt" || true; }
+                     | grep -E "FactLoader|FactStore|DecodingError|decode|Fatal error|EXC_|precondition" | head -80 > "out/$1/log-errors.txt" || true; }
 
           # 1.2 from a fresh install, relaunched, then in dark mode
           fresh; xcrun simctl install "$SIM" "$APP12"
