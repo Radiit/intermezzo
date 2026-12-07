@@ -125,10 +125,10 @@ jobs:
 
           # 1.1 used (collect, answer, save), then updated to 1.2 over it
           fresh; xcrun simctl install "$SIM" "$APP11"
-          drive upgrade upgrade-before
+          drive upgrade-before upgrade-before
           xcrun simctl terminate "$SIM" it-is.intermezzo || true
           xcrun simctl install "$SIM" "$APP12"
-          drive upgrade upgrade-after; logs upgrade
+          drive upgrade-after upgrade-after; logs upgrade-after
           cat out/*/steps.log | tee out/summary.log
           echo; echo "FAIL lines:"; grep -h FAIL out/*/steps.log || echo none
       - name: Publish

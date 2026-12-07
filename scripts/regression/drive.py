@@ -74,6 +74,25 @@ def tab_positions():
     return found
 
 
+def nav_tap(name, wait=1.5, press=True):
+    """Navigation bar buttons are not listed either: probe the bar for `name`."""
+    app = next((e for e in describe() if e.get("type") == "Application"), None)
+    width = int(app["frame"]["width"]) if app else 440
+    for y in (70, 79, 88, 60, 100):
+        for x in range(width - 6, width // 2, -10):
+            r = run("idb", "ui", "describe-point", "--udid", UDID, "--json", str(x), str(y))
+            try:
+                lab = (json.loads(r.stdout) or {}).get("AXLabel") or ""
+            except Exception:
+                lab = ""
+            if lab == name:
+                if press:
+                    run("idb", "ui", "tap", "--udid", UDID, str(x), str(y))
+                    time.sleep(wait)
+                return True
+    return False
+
+
 def tab(name, wait=2.5):
     global TABS
     if name not in TABS:
@@ -93,6 +112,9 @@ def clear_popups():
         if find("Open in", exact=False) and find("Open", exact=True):
             log("INFO", "system asked to open the link in the app: Open")
             tap("Open", exact=True, wait=3)
+            if find("Open in", exact=False):
+                run("idb", "ui", "key", "--udid", UDID, "40")  # Return picks Open, the default
+                time.sleep(3)
         elif find("Add the Widget", exact=True) and find("Done", exact=True):
             log("INFO", "widget guide showed: Done")
             tap("Done", exact=True, wait=2)
@@ -166,7 +188,8 @@ def today():
         shot("question")
         tap(answers[0]["AXLabel"], exact=True, wait=4)
         shot("answered")
-        if any(l.endswith(", the answer") or l.endswith(", your answer") for l in labels()):
+        if any(l.endswith(", the answer") or l.endswith(", your answer") or l.startswith("Answered: ")
+               for l in labels()):
             log("PASS", "answering shows the result")
         else:
             log("FAIL", "no result after answering")
@@ -216,12 +239,15 @@ def open_fact_and_save():
     time.sleep(2)
     shot("widget-link-fact")
     expect("What the source says", "a widget link opens the fact page") or expect("Source", "a widget link opens the fact page")
-    if tap("Save", exact=True, required=False) or tap("Share", required=False) and tap("Save", exact=True):
-        time.sleep(1)
+    if nav_tap("Save"):
         log("PASS", "Save on the fact page")
     else:
         log("FAIL", "could not find Save on the fact page")
     shot("after-save")
+    if not nav_tap("Remove from Saved", press=False):
+        log("FAIL", "Save button did not turn into Remove from Saved")
+    else:
+        log("PASS", "Save button turned into Remove from Saved")
     run("idb", "ui", "key", "--udid", UDID, "41")  # escape closes a menu if one is open
     tab("Saved")
     shot("saved-after-save")
