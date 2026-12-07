@@ -1,0 +1,13 @@
+Intermezzos
+Photo: Fred Holland · CC BY-SA 3.0
+The first dynamic random-access memory (DRAM) was invented by Robert Dennard in 1968, using a single transistor and a capacitor to store each bit of data. This innovation led to a significant increase in memory density and paved the way for modern computing. Dennard's design used a capacitor to store electrical charge, representing a binary digit, and a transistor to control access to the capacitor. The invention of DRAM revolutionized the field of computer hardware and enabled the development of smaller, faster, and more efficient computers.
+WHAT THE SOURCE SAYS
+“In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.”
+en.wikipedia.org
+Checked against this page on Nov 28, 2026
+Sources
+Wikipedia, en.wikipedia.org
+IEEE Transactions on Electron Devices, ieeexplore.ieee.org • 1968
+AI-drafted and checked automatically. It can still be wrong — tap a source to see for yourself.
+Report a mistake
+Tab Bar

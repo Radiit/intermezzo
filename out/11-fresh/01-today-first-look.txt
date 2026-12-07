@@ -1,0 +1,19 @@
+Intermezzos
+Add the Widget
+Done
+Preview of the Intermezzos widget showing today's fact
+This is what you'll see.
+On your Home Screen
+Step 1: Touch and hold. Press an empty spot on your Home Screen until the icons start to wiggle.
+Step 2: Tap Edit, then Add Widget. Edit is in the top-left corner. The + button there does the same.
+Step 3: Search for Intermezzos. Type the name in the search field, then tap Intermezzos.
+Step 4: Pick a size and tap Add Widget. Swipe to compare small, medium and large. Larger sizes show more of the fact. Tap Done.
+On your Lock Screen
+Step 1: Touch and hold the Lock Screen. Unlock with Face ID first, then press and hold on the Lock Screen.
+Step 2: Tap Customize, then Lock Screen. Choose the Lock Screen, not the Home Screen.
+Step 3: Tap the area under the clock. Find Intermezzos in the list and pick the wide or the one-line widget.
+Using the widget
+Tap the arrow to keep reading. Long facts continue on the next page, so nothing is cut off.
+Tap the bookmark to save it. Saved facts also appear in the app's Saved tab.
+Tap a source to check it. It opens in Safari, so you can see where the fact comes from.
+Tap anywhere else to open the fact. You land on the full fact, with its quote and sources.

@@ -1,0 +1,76 @@
+fresh           PASS app is running after launch
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           FAIL no 'Explore' tab
+fresh           FAIL no 'Saved' tab
+fresh           FAIL no 'Search' tab
+fresh           FAIL no 'Today' tab
+fresh           FAIL no element 'Past facts' to tap
+fresh           FAIL no element 'About Intermezzos' to tap
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           FAIL a widget link opens the fact page (no 'What the source says' on screen)
+fresh           FAIL a widget link opens the fact page (no 'Source' on screen)
+fresh           FAIL could not find Save on the fact page
+fresh           FAIL Save button did not turn into Remove from Saved
+fresh           FAIL no 'Saved' tab
+fresh           FAIL the saved fact is not on Saved
+fresh           FAIL no 'Explore' tab
+fresh           INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+fresh           PASS crash reports: none

@@ -1,0 +1,70 @@
+upgrade-before  PASS app is running after launch
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  FAIL a widget link opens the fact page (no 'What the source says' on screen)
+upgrade-before  FAIL a widget link opens the fact page (no 'Source' on screen)
+upgrade-before  FAIL could not find Save on the fact page
+upgrade-before  FAIL Save button did not turn into Remove from Saved
+upgrade-before  FAIL no 'Saved' tab
+upgrade-before  FAIL the saved fact is not on Saved
+upgrade-before  FAIL no 'Explore' tab
+upgrade-before  INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+upgrade-before  PASS crash reports: none

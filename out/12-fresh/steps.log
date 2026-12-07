@@ -1,0 +1,21 @@
+fresh           PASS app is running after launch
+fresh           INFO widget guide showed: Done
+fresh           INFO today's question shows 3 answers
+fresh           FAIL no result after answering
+relaunch        PASS app is running after launch
+relaunch        INFO tabs found: ['Explore', 'Saved', 'Search', 'Today']
+relaunch        FAIL the saved fact is not on Saved
+relaunch        INFO Explore labels: Intermezzos | Today's fact is here | Today's fact, face down | Tap to open | Intermezzos | About Intermezzos | NO. 10 · MONDAY, DECEMBER 7 | Photo: Ernst Haeckel · Public domain | EARTH & OCEAN | What color light do dinoflagellates primarily emit? | Answered: Blue-green. You picked Red. | Now you know. | Dinoflagellates can create glowing waves, producing light through bioluminescence when disturbed. | Checked against en.wikipedia.org | THE FULL STORY | Share as image | Collected. Number 1 in your collection. Earth & Ocean, 1 of 11. | 0/1, Right | 9:50:46, Next question | Stamp card, 1 of 5. 4
+relaunch        PASS crash reports: none
+dark            PASS app is running after launch
+dark            INFO today's fact arrived face down
+dark            INFO tabs found: ['Explore', 'Saved', 'Search', 'Today']
+dark            PASS Explore tab opens
+dark            PASS Saved tab opens
+dark            PASS Search tab opens
+dark            INFO system asked to open the link in the app: Open
+dark            PASS a widget link opens the fact page
+dark            PASS Save on the fact page
+dark            FAIL Save button did not turn into Remove from Saved
+dark            FAIL the saved fact is not on Saved
+dark            PASS crash reports: none

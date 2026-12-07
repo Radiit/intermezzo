@@ -1,0 +1,36 @@
+upgrade-after   PASS app is running after launch
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   FAIL no 'Explore' tab
+upgrade-after   INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+upgrade-after   FAIL no 'Saved' tab
+upgrade-after   FAIL the saved fact is not on Saved
+upgrade-after   FAIL no 'Explore' tab
+upgrade-after   FAIL no 'Saved' tab
+upgrade-after   FAIL no 'Search' tab
+upgrade-after   FAIL no 'Today' tab
+upgrade-after   FAIL no element 'Past facts' to tap
+upgrade-after   FAIL no element 'About Intermezzos' to tap
+upgrade-after   PASS crash reports: none

@@ -1,0 +1,203 @@
+fresh           PASS app is running after launch
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           FAIL no 'Explore' tab
+fresh           FAIL no 'Saved' tab
+fresh           FAIL no 'Search' tab
+fresh           FAIL no 'Today' tab
+fresh           FAIL no element 'Past facts' to tap
+fresh           FAIL no element 'About Intermezzos' to tap
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO widget guide showed: Done
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           INFO system asked to open the link in the app: Open
+fresh           INFO the Open prompt stayed up: Cancel
+fresh           FAIL a widget link opens the fact page (no 'What the source says' on screen)
+fresh           FAIL a widget link opens the fact page (no 'Source' on screen)
+fresh           FAIL could not find Save on the fact page
+fresh           FAIL Save button did not turn into Remove from Saved
+fresh           FAIL no 'Saved' tab
+fresh           FAIL the saved fact is not on Saved
+fresh           FAIL no 'Explore' tab
+fresh           INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+fresh           PASS crash reports: none
+fresh           PASS app is running after launch
+fresh           INFO widget guide showed: Done
+fresh           INFO today's question shows 3 answers
+fresh           FAIL no result after answering
+relaunch        PASS app is running after launch
+relaunch        INFO tabs found: ['Explore', 'Saved', 'Search', 'Today']
+relaunch        FAIL the saved fact is not on Saved
+relaunch        INFO Explore labels: Intermezzos | Today's fact is here | Today's fact, face down | Tap to open | Intermezzos | About Intermezzos | NO. 10 · MONDAY, DECEMBER 7 | Photo: Ernst Haeckel · Public domain | EARTH & OCEAN | What color light do dinoflagellates primarily emit? | Answered: Blue-green. You picked Red. | Now you know. | Dinoflagellates can create glowing waves, producing light through bioluminescence when disturbed. | Checked against en.wikipedia.org | THE FULL STORY | Share as image | Collected. Number 1 in your collection. Earth & Ocean, 1 of 11. | 0/1, Right | 9:50:46, Next question | Stamp card, 1 of 5. 4
+relaunch        PASS crash reports: none
+dark            PASS app is running after launch
+dark            INFO today's fact arrived face down
+dark            INFO tabs found: ['Explore', 'Saved', 'Search', 'Today']
+dark            PASS Explore tab opens
+dark            PASS Saved tab opens
+dark            PASS Search tab opens
+dark            INFO system asked to open the link in the app: Open
+dark            PASS a widget link opens the fact page
+dark            PASS Save on the fact page
+dark            FAIL Save button did not turn into Remove from Saved
+dark            FAIL the saved fact is not on Saved
+dark            PASS crash reports: none
+upgrade-after   PASS app is running after launch
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   INFO system asked to open the link in the app: Open
+upgrade-after   INFO the Open prompt stayed up: Cancel
+upgrade-after   FAIL no 'Explore' tab
+upgrade-after   INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+upgrade-after   FAIL no 'Saved' tab
+upgrade-after   FAIL the saved fact is not on Saved
+upgrade-after   FAIL no 'Explore' tab
+upgrade-after   FAIL no 'Saved' tab
+upgrade-after   FAIL no 'Search' tab
+upgrade-after   FAIL no 'Today' tab
+upgrade-after   FAIL no element 'Past facts' to tap
+upgrade-after   FAIL no element 'About Intermezzos' to tap
+upgrade-after   PASS crash reports: none
+upgrade-before  PASS app is running after launch
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO widget guide showed: Done
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  INFO system asked to open the link in the app: Open
+upgrade-before  INFO the Open prompt stayed up: Cancel
+upgrade-before  FAIL a widget link opens the fact page (no 'What the source says' on screen)
+upgrade-before  FAIL a widget link opens the fact page (no 'Source' on screen)
+upgrade-before  FAIL could not find Save on the fact page
+upgrade-before  FAIL Save button did not turn into Remove from Saved
+upgrade-before  FAIL no 'Saved' tab
+upgrade-before  FAIL the saved fact is not on Saved
+upgrade-before  FAIL no 'Explore' tab
+upgrade-before  INFO Explore labels:   | Open in “Intermezzos”? | Cancel | Open
+upgrade-before  PASS crash reports: none
