@@ -1,0 +1,111 @@
+name: Answered question (capture)
+
+# Builds the app for an iPhone Pro Max simulator (6.9", 1320x2868) and captures the
+# raw screens and films for the 1.2 App Store screenshots and App Preview.
+# Runs only on pushes to the ui-appstore branch; output goes to ui-appstore-output.
+
+on:
+  push:
+    branches: [ui-answered]
+
+jobs:
+  capture:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest Xcode (the app targets iOS 26)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | grep -v -i beta | tail -1)
+          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Pick an iPhone Pro Max simulator
+        id: sim
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          for runtime, devices in sorted(json.load(sys.stdin)['devices'].items(), reverse=True):
+              for d in sorted(devices, key=lambda d: d['name'], reverse=True):
+                  if d['isAvailable'] and d['name'].startswith('iPhone') and 'Pro Max' in d['name']:
+                      print(d['udid']); sys.exit()
+          ")
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$ID"
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project intermezzo.xcodeproj \
+            -scheme intermezzo \
+            -destination "id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -30; tail -30 build.log; exit 1; }
+          tail -5 build.log
+
+      - name: Capture
+        env:
+          SIM: ${{ steps.sim.outputs.id }}
+        run: |
+          set -x
+          mkdir -p raw
+          APP=$(find build/Build/Products -maxdepth 2 -name "intermezzo.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          sleep 20
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 --operatorName "" || true
+          xcrun simctl install "$SIM" "$APP"
+          command -v ffmpeg || brew install ffmpeg
+          stop() { xcrun simctl terminate "$SIM" it-is.intermezzo || true; }
+          shoot() { # name, wait, args...
+            local NAME=$1 WAIT=$2; shift 2
+            stop
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$WAIT"
+            xcrun simctl io "$SIM" screenshot "raw/$NAME.png"
+          }
+          film() { # name, seconds, args... : records a video, then pulls 4 frames a second
+            local P=$1 DUR=$2; shift 2
+            stop
+            xcrun simctl io "$SIM" recordVideo --codec=h264 --force "raw/$P.mp4" &
+            local REC=$!
+            sleep 1.5
+            xcrun simctl launch "$SIM" it-is.intermezzo "$@"
+            sleep "$DUR"
+            kill -INT $REC; wait $REC || true
+            mkdir -p "raw/$P"
+            ffmpeg -loglevel error -y -i "raw/$P.mp4" -vf fps=4 "raw/$P/%03d.png" || true
+          }
+          TODAY=$(date +%F)
+          SKIP="-widgetTutorial.autoShown YES -widgetTutorial.dismissed YES"
+          SEEN="-packReveal.day $TODAY -collectMoment.day $TODAY"
+          xcrun simctl ui "$SIM" appearance light
+          film "0-warmup" 6 $SKIP -debugCollection some -debugTodayFact neutron-star-density $SEEN
+          # Each answer: watch the tiles flip and fold, then come back later (folded at once).
+          for c in 0 1 2; do
+            film "answer-$c" 9 $SKIP $SEEN -debugCollection some -debugResetQuiz YES -debugTodayFact neutron-star-density -debugAnswer $c
+            shoot "revisit-$c" 6 $SKIP $SEEN -debugTodayFact neutron-star-density
+          done
+          xcrun simctl ui "$SIM" appearance dark
+          shoot "revisit-dark" 6 $SKIP $SEEN -debugTodayFact neutron-star-density
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-answered-raw
+          path: raw/
+
+      - name: Publish to the ui-appstore-output branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan appstore-out
+          git rm -rq --cached .
+          git add -f raw
+          git commit -qm "App Store raw captures for ${GITHUB_SHA}"
+          git push -f origin HEAD:refs/heads/ui-answered-output
