@@ -6,10 +6,14 @@ set -u
 SIM=$1; APP11=$2; APP12=$3; OUT=$4; B=it-is.intermezzo; SAVED=capacitor-dram-invention
 mkdir -p "$OUT"; L="$OUT/steps.log"
 log() { printf '%-15s %s %s\n' upgrade-data "$1" "$2" | tee -a "$L"; }
-grp() { xcrun simctl get_app_container "$SIM" "$B" groups | awk '/group.app.intermezzo/ {print $2}'; }
+grp() {  # unsigned builds have no App Group, so the suite lands in the app's own container
+  local g; g=$(xcrun simctl get_app_container "$SIM" "$B" groups 2>/dev/null | awk '/group.app.intermezzo/ {print $2}')
+  [ -n "$g" ] && [ -d "$g/Library/Preferences" ] && ls "$g/Library/Preferences" | grep -q group.app.intermezzo && { echo "$g"; return; }
+  xcrun simctl get_app_container "$SIM" "$B" data
+}
 dump() {  # $1 = label
   local P; P="$(grp)/Library/Preferences/group.app.intermezzo.plist"
-  cp "$P" "$OUT/$1.plist" 2>/dev/null || { log FAIL "$1: no App Group prefs at $P"; return; }
+  cp "$P" "$OUT/$1.plist" 2>/dev/null || { log FAIL "$1: no App Group prefs at $P"; find "$(xcrun simctl get_app_container "$SIM" "$B" data)" -name "*.plist" | tee -a "$L"; return; }
   plutil -extract collection.v1 raw -o - "$P" 2>/dev/null | base64 -D > "$OUT/$1-collection.json" || true
   plutil -extract intermezzo.saved_fact_ids json -o "$OUT/$1-saved.json" "$P" 2>/dev/null || echo '[]' > "$OUT/$1-saved.json"
   log INFO "$1 collection: $(cat "$OUT/$1-collection.json")"
