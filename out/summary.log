@@ -1,0 +1,9 @@
+upgrade-data    INFO before collection: 
+upgrade-data    INFO before saved: []
+upgrade-data    PASS 1.2 is running after the update
+upgrade-data    INFO after collection: 
+upgrade-data    INFO after saved: []
+upgrade-data    FAIL 1.1 stored a collection (0 facts)
+upgrade-data    PASS 1.2 kept every collected fact (0 now)
+upgrade-data    PASS first day kept (None)
+upgrade-data    FAIL saved facts kept ([])
