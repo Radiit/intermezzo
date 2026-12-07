@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 26,
+  "version": 27,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1829,8 +1829,17 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "When was the first artificial neural network computer developed?",
+        "choices": [
+          "1940",
+          "1951",
+          "1960"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "brinicles-icicle-tubes",
@@ -2531,7 +2540,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Ophiocordyceps_unilateralis.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "Where do zombie ants attach themselves?",
+        "choices": [
+          "Trunk",
+          "Vein",
+          "Root"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "pompeii-plaster-casts",
@@ -2559,7 +2579,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What happened to human bodies in Pompeii after the eruption?",
+        "choices": [
+          "Turned to stone",
+          "Were preserved whole",
+          "Decomposed"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "shannon-information-theory",
@@ -2593,7 +2624,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When did Claude Shannon publish his foundational paper?",
+        "choices": [
+          "1945",
+          "1948",
+          "1950"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "embodied-cognition-motor-control",
@@ -2628,7 +2670,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:201803_Human_Male.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What role does the body play in cognitive processing beyond the brain?",
+        "choices": [
+          "minor",
+          "significant",
+          "none"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "blindsight-visual-awareness",
@@ -2656,7 +2709,9 @@
       "sourceQuote": "Blindsight is the ability of people who are cortically blind to respond to visual stimuli that they do not consciously see due to lesions in the primary visual cortex",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "optogenetic-therapy-for-blindness",
@@ -2691,7 +2746,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:2026-Nobel-Prize-Channelrhodopsin-Hegasy_Illustration.png",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "deep-blue-chess-victory",
@@ -2719,7 +2776,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many games did Deep Blue win against Kasparov?",
+        "choices": [
+          "One",
+          "Two",
+          "Five"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "poincare-conjecture-proof",
@@ -2740,7 +2808,18 @@
       "sourceQuote": "Every three-dimensional topological manifold which is closed, connected, and has trivial fundamental group is homeomorphic to the three-dimensional sphere.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What shape is a simply connected closed manifold equivalent to?",
+        "choices": [
+          "Torus",
+          "Sphere",
+          "Cone"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "dolphin-sleep-unihemispheric",
@@ -2775,7 +2854,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Half_Sleeping_Bird.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How much of dolphin brain sleeps?",
+        "choices": [
+          "All",
+          "Half",
+          "Quarter"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "baryon-asymmetry-problem",
@@ -2810,7 +2900,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:ElectronPositronAnnihilation.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What dominated after the Big Bang formation?",
+        "choices": [
+          "Antimatter",
+          "Matter",
+          "Energy"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "neurogenesis-in-adulthood",
@@ -2907,7 +3008,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Turing_test_diagram.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What does the Turing Test measure in a machine?",
+        "choices": [
+          "Human voice",
+          "Intelligent behavior",
+          "Physical strength"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "sea-slug-kleptoplasty",
@@ -2942,7 +3054,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Elysia-chlorotica-body.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "metamaterial-negative-refraction",
@@ -3045,7 +3159,9 @@
       "sourceQuote": "Spine plasticity is implicated in motivation, learning, and memory.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "zeolite-molecular-sieve",
@@ -3080,7 +3196,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:FAU_and_LTA.png",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What are zeolites used as in various industries?",
+        "choices": [
+          "Filters",
+          "Catalysts",
+          "Pigments"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "arnold-chiari-computer-graphics",
@@ -3110,7 +3237,18 @@
         "2026-12-01T07:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was A Computer Animated Hand created?",
+        "choices": [
+          "1960",
+          "1972",
+          "1980"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "turritopsis-dohrnii-immortality",
@@ -3133,7 +3271,18 @@
         "2026-12-02T07:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How long can Turritopsis dohrnii live?",
+        "choices": [
+          "100 years",
+          "indefinitely",
+          "1 year"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "ulam-spiral-patterns",
@@ -3163,7 +3312,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Ulam_spiral_10x.svg",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What year was the Ulam spiral discovered by Stanislaw Ulam?",
+        "choices": [
+          "1950",
+          "1963",
+          "1975"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "superfluid-helium-creep",
@@ -3193,7 +3353,18 @@
         "2026-12-04T07:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What happens to superfluid helium's viscosity?",
+        "choices": [
+          "High",
+          "Low",
+          "Zero"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "lycoris-radiation-resistant",
@@ -3265,7 +3436,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Default_mode_network-WRNMMC.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When is default mode network active?",
+        "choices": [
+          "Sleeping",
+          "Thinking",
+          "Focusing"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "pigeonhole-principle",
@@ -3363,7 +3545,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Streptococcus_pyogenes_Cas9-DNA-RNA_complex_PDB_4OO8.png",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What disease is treated with CRISPR?",
+        "choices": [
+          "Cancer",
+          "Sickle cell",
+          "AIDS"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "synesthesia-mirror-touch",
@@ -3598,7 +3791,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Mandel_zoom_00_mandelbrot_set.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "google-page-rank-algorithm",
@@ -3962,7 +4157,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Location_of_PSR_J1748-2446ad.png",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -4565,8 +4762,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "Theories involving unobservable dark matter are the main postulated explanation of this discrepancy.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Rotation_Curve_UGC11455.svg/960px-Rotation_Curve_UGC11455.svg.png",
         "credit": "ScienceDawns",
@@ -4576,7 +4773,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What helps galaxies not fly apart?",
+        "choices": [
+          "Dark Energy",
+          "Dark Matter",
+          "Black Holes"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "daniel-shechtman-quasicrystals",
@@ -4846,7 +5052,18 @@
       },
       "imageChecked": "2026-12-05",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How do fata morgana mirages make objects appear?",
+        "choices": [
+          "right side up",
+          "upside down",
+          "sideways"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-07",
+      "quizAttempts": 1
     },
     {
       "id": "glowing-waves-dinoflagellates",
