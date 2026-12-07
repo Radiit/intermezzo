@@ -68,6 +68,7 @@ jobs:
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | grep -v -i beta | tail -1)
           [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
           sudo xcode-select -s "$X"; xcodebuild -version
+          xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
       - name: Pick an iPhone simulator
         id: sim
         run: |
