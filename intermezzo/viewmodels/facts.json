@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 27,
+  "version": 28,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -497,9 +497,18 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-01",
       "sourceQuote": "Zwicky considered this illusion a result of two psychological processes: selective attention and confirmation bias.",
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-08",
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What causes the Baader-Meinhof phenomenon cognitive bias?",
+        "choices": [
+          "Memory",
+          "Attention",
+          "Intuition"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "brain-led-power",
@@ -1490,7 +1499,7 @@
       "sourceQuote": "In 1966 he invented the one transistor memory cell consisting of a transistor and a capacitor for which a patent was issued in 1968.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-08",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Robert_Dennard.jpg/960px-Robert_Dennard.jpg",
         "credit": "Fred Holland",
@@ -1499,7 +1508,16 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "How many transistors per memory cell did Dennard use?",
+        "choices": [
+          "Two",
+          "One",
+          "Three"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "kolmogorov-complexity",
@@ -3475,7 +3493,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:TooManyPigeons.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "Pigeonhole principle: how many items in one container?",
+        "choices": [
+          "One",
+          "More than one",
+          "Zero"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "petra-nabataean-water-management",
@@ -3510,7 +3539,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What did Nabataeans use to collect water?",
+        "choices": [
+          "Rivers",
+          "Channels",
+          "Oceans"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "gene-editing-for-sickle-cell-disease",
@@ -3584,7 +3624,9 @@
       "sourceQuote": "Mirror-touch synesthesia is found in approximately 1.6–2.5% of the general population.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "mantis-shrimp-polarized-vision",
@@ -3655,7 +3697,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Background_(CMB).jpeg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "lisp-programming-language",
@@ -3715,7 +3759,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Surreal_number_tree.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "dolphin-signature-whistles",
@@ -3742,7 +3788,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What do dolphins use to individually identify each other?",
+        "choices": [
+          "Eyes",
+          "Signature whistles",
+          "Fins"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "targeted-alpha-particle-therapy",
@@ -3763,7 +3820,18 @@
       "sourceQuote": "Targeted alpha-particle therapy (or TAT ) is an in-development method of targeted radionuclide therapy of various cancers",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type of particles does Targeted Alpha Particle Therapy use?",
+        "choices": [
+          "Beta",
+          "Alpha",
+          "Gamma"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "fractals-mandelbrot-set",
@@ -3792,8 +3860,17 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What is unique about the Mandelbrot set's perimeter?",
+        "choices": [
+          "Finite",
+          "Infinite",
+          "Zero"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "google-page-rank-algorithm",
@@ -3821,7 +3898,18 @@
       "sourceQuote": "PageRank is a way of measuring the importance of website pages. According to Google: PageRank works by counting the number and quality of links to a page to determine a rough estimate of how important the website is.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What does PageRank count to determine importance?",
+        "choices": [
+          "words",
+          "links",
+          "images"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "sea-pen-bioluminescence",
@@ -3855,7 +3943,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Haeckel_Pennatulida.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What color light do some sea pens emit?",
+        "choices": [
+          "Blue",
+          "Greenish",
+          "Red"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "pioneer-anomaly-solution",
@@ -3883,7 +3982,18 @@
       "sourceQuote": "By 2012, several papers by different groups, all reanalyzing the thermal radiation pressure forces inherent in the spacecraft, showed that a careful accounting of this explains the entire anomaly; thus the cause is mundane and does not point to any new phenomenon or need to update the laws of…",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What caused the Pioneer spacecraft anomaly?",
+        "choices": [
+          "Dark matter",
+          "Thermal radiation",
+          "Black hole"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "superconducting-mgboron-diboride",
@@ -3918,7 +4028,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:MgB2powder.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "At what temperature does MgB2 become superconducting?",
+        "choices": [
+          "30 K",
+          "39 K",
+          "50 K"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "goodstein-theorem",
@@ -3939,7 +4060,18 @@
       "sourceQuote": "In mathematical logic, Goodstein's theorem is a statement about the natural numbers, proved by Reuben Goodstein in 1944, which states that every Goodstein sequence (as defined below) eventually terminates at 0.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What value does every Goodstein sequence eventually terminate at?",
+        "choices": [
+          "1",
+          "0",
+          "-1"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "ibm-deep-blue-chess-ai",
@@ -4020,7 +4152,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:C60-Fulleren-kristallin.JPG",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was Nobel Prize awarded to Kroto, Curl, and Smalley?",
+        "choices": [
+          "1985",
+          "1995",
+          "1996"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "knot-theory-jones-polynomial",
@@ -4087,7 +4230,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What effect does platypus venom have on humans?",
+        "choices": [
+          "Healing",
+          "Pain",
+          "Numbness"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "change-blindness-phenomenon",
@@ -4122,7 +4276,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Globe_and_high_court_(Spot_the_difference).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What happens during change blindness phenomenon?",
+        "choices": [
+          "Nothing",
+          "Small change",
+          "Significant change"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "fastest-known-pulsar",
@@ -4158,8 +4323,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 2
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -4226,7 +4391,18 @@
       "sourceQuote": "In psychology, the Zeigarnik effect (named after Lithuanian-Soviet psychologist Bluma Zeigarnik) postulates that people remember unfinished or interrupted tasks better than completed tasks.",
       "deliveredAt": [],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What does the Zeigarnik effect state people remember better?",
+        "choices": [
+          "Completed",
+          "Unfinished",
+          "Easy"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "charles-babbage-difference-engine",
@@ -4261,7 +4437,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Babbage_Difference_Engine.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "dendrochronology-tree-ring-dating",
@@ -4295,7 +4473,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Tree.ring.arp.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 1
     },
     {
       "id": "p Pareidolia-phenomenon",
@@ -5200,8 +5380,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-07",
       "sourceQuote": "Typically, patients report they have pain but are not bothered by it; they recognize the sensation of pain but are mostly or completely immune to suffering from it.",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-07",
       "deliveredAt": [
         "2026-12-09T07:00:00+08:00"
@@ -5225,8 +5405,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-07",
       "sourceQuote": "It is important in number theory because it implies bounds on the distribution of prime numbers.",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Riemann_zeta_function_absolute_value.png/960px-Riemann_zeta_function_absolute_value.png",
         "credit": "No machine-readable author provided. Conscious assumed (based on copyright cl…",
@@ -5238,7 +5418,16 @@
       "deliveredAt": [
         "2026-12-10T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What year was Riemann Hypothesis proposed?",
+        "choices": [
+          "1850",
+          "1859",
+          "1900"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "sea-floor-spreading",
@@ -5298,8 +5487,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-07",
       "sourceQuote": "The entire signal sequence lasted for the full 72-second window during which Big Ear was able to observe it.",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-08",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wow_signal.jpg/960px-Wow_signal.jpg",
         "credit": "Credit: Big Ear Radio Observatory and North American AstroPhysical Observator…",
@@ -5310,7 +5499,16 @@
       "deliveredAt": [
         "2026-12-12T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How long did the strong signal last?",
+        "choices": [
+          "30 seconds",
+          "72 seconds",
+          "120 seconds"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "tetrachromacy-color-vision",
