@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 28,
+  "version": 29,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1583,7 +1583,7 @@
       "sourceQuote": "The Dunning–Kruger effect is a cognitive bias that describes the systematic tendency of people with low ability in a specific area to give overly positive assessments of their ability.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-09",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Dunning%E2%80%93Kruger_Effect2.svg/960px-Dunning%E2%80%93Kruger_Effect2.svg.png",
         "credit": "https://commons.wikimedia.org/w/index.php?title=User:Diego_Moya",
@@ -1592,7 +1592,16 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "Dunning-Kruger effect describes people with what ability?",
+        "choices": [
+          "High",
+          "Low",
+          "Average"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "antikythera-mechanism",
@@ -1620,7 +1629,7 @@
       "sourceQuote": "It could be used to predict astronomical positions and eclipses decades in advance.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-09",
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Antikythera_Fragment_A_%28Front%29.webp/960px-Antikythera_Fragment_A_%28Front%29.webp",
         "credit": "Logg Tandy",
@@ -1629,7 +1638,16 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "How far ahead could Antikythera predict eclipses?",
+        "choices": [
+          "years",
+          "decades",
+          "centuries"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "placebo-effect-pain-reduction",
@@ -1657,7 +1675,7 @@
       "sourceQuote": "A 2001 meta-analysis of the placebo effect looked at trials in 40 different medical conditions, and concluded the only one where it had been shown to have a significant effect was for pain.",
       "deliveredAt": [],
       "count": 1,
-      "quizChecked": "2026-12-05",
+      "quizChecked": "2026-12-09",
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Cebocap.jpg",
         "credit": "NIH, objects donated by Elaine and Arthur Shapiro",
@@ -1665,7 +1683,16 @@
         "page": "https://commons.wikimedia.org/wiki/File:Cebocap.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizAttempts": 1
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "Placebo effect significant for what condition?",
+        "choices": [
+          "Pain",
+          "Depression",
+          "Cancer"
+        ],
+        "answer": 0
+      }
     },
     {
       "id": "vantablack-darkness-material",
@@ -1694,8 +1721,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "apollo-guidance-computer",
@@ -1787,8 +1814,17 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What year did Hedwig von Restorff describe the effect?",
+        "choices": [
+          "1930",
+          "1933",
+          "1940"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "mirror-touch-synesthesia",
@@ -1810,8 +1846,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "first-neural-network-computer",
@@ -1976,8 +2012,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "dendrimer-self-assembly",
@@ -2050,8 +2086,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "banach-tarski-paradox",
@@ -2073,8 +2109,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "bionic-eye-argus-ii",
@@ -2156,8 +2192,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -2225,8 +2261,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -2307,8 +2343,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "liquid-metal-gallium-alloys",
@@ -2367,8 +2403,17 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What war did Mary Seacole provide care during?",
+        "choices": [
+          "Napoleonic",
+          "Crimean",
+          "World War"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "vint-cerf-internet-protocol",
@@ -2728,8 +2773,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "optogenetic-therapy-for-blindness",
@@ -2765,8 +2810,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "deep-blue-chess-victory",
@@ -2958,8 +3003,17 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What stimulates neurogenesis in adult brain?",
+        "choices": [
+          "Sleep",
+          "Exercise",
+          "Drugs"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "malaria-parasite-cure-from-wormwood",
@@ -3073,8 +3127,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "metamaterial-negative-refraction",
@@ -3103,8 +3157,17 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What index of refraction do metamaterials exhibit?",
+        "choices": [
+          "Positive",
+          "Zero",
+          "Negative"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "gravitational-lensing-by-galaxy-clusters",
@@ -3178,8 +3241,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-07",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "zeolite-molecular-sieve",
@@ -3625,8 +3688,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "mantis-shrimp-polarized-vision",
@@ -3661,8 +3724,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus2.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "cosmic-microwave-background-blackbody",
@@ -3698,8 +3761,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "lisp-programming-language",
@@ -3760,8 +3823,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 2
     },
     {
       "id": "dolphin-signature-whistles",
@@ -4323,8 +4386,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 3
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -5380,8 +5443,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-07",
       "sourceQuote": "Typically, patients report they have pain but are not bothered by it; they recognize the sensation of pain but are mostly or completely immune to suffering from it.",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-09",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-07",
       "deliveredAt": [
         "2026-12-09T07:00:00+08:00"
