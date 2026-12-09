@@ -152,7 +152,13 @@ public nonisolated enum DailyPick {
 
     /// The fact for `day`, using and updating the pins shared through the App Group,
     /// so the app, every widget and the notifications agree for the whole day.
-    public static func pinnedFact(for day: Day, in facts: [Fact], today: Day = Day(.now)) -> Fact? {
+    public static func pinnedFact(for day: Day, in facts: [Fact], today: Day = Day.today()) -> Fact? {
+        #if DEBUG
+        // Screenshots: `-debugTodayFact <id>` makes that fact today's everywhere in the app,
+        // so answering it and collecting it work as on a real day. Ignored by the widget.
+        if day == today, let id = UserDefaults.standard.string(forKey: "debugTodayFact"),
+           let fact = facts.first(where: { $0.id == id }) { return fact }
+        #endif
         var pins = DayPins.stored
         let before = pins
         let result = fact(for: day, in: facts, pins: &pins)

@@ -20,7 +20,7 @@ final class QuizState {
 
     private init() { reload() }
 
-    func reload(today: Day = Day(.now)) {
+    func reload(today: Day = Day.today()) {
         let core = QuizLog.core
         todaysAnswer = core.answer(for: today)
         answeredDays = core.answeredDays
@@ -35,5 +35,7 @@ final class QuizState {
     func choose(_ choice: Int, for fact: Fact) {
         QuizLog.answer(factID: fact.id, choice: choice, facts: FactLoader.shared.facts)
         reload()
+        // Answering collected the fact (QuizLog did it); show it and send it to iCloud.
+        if answer(for: fact) != nil { CollectedFacts.shared.collect(fact.id) }
     }
 }

@@ -211,10 +211,10 @@ private struct CategoryChip: View {
     }
 }
 
-/// Collected · Right (of played) · countdown to tomorrow. Shown only after a question,
-/// and the countdown says "Next question" only when tomorrow really has one.
+/// Right (of played) · countdown to tomorrow. Shown only after a question, and the
+/// countdown says "Next question" only when tomorrow really has one. The collection
+/// count lives on the collect card above it.
 private struct RitualStats: View {
-    let collected: Int
     let played: Int
     let right: Int
     let today: Day
@@ -222,7 +222,6 @@ private struct RitualStats: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
-            stat("\(collected)", "Collected")
             stat("\(right)/\(played)", "Right")
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 stat(countdown(from: context.date), nextHasQuestion ? "Next question" : "Next fact")
@@ -258,15 +257,10 @@ private struct RitualStats: View {
 /// One quiet line under a day without a question: no scores, no ticking clock.
 /// It mentions tomorrow's question only when there is one.
 private struct TomorrowLine: View {
-    var collected = 0
     let nextHasQuestion: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.xs) {
-            if collected > 0 {
-                Label(collected == 1 ? "1 fact in your collection" : "\(collected) facts in your collection",
-                      systemImage: "square.stack")
-            }
             if nextHasQuestion {
                 TimelineView(.periodic(from: .now, by: 60)) { context in
                     Label("Tomorrow's question opens in \(Self.untilMidnight(from: context.date))",
@@ -289,6 +283,19 @@ private struct TomorrowLine: View {
                                                  matchingPolicy: .nextTime) ?? now
         let minutes = max(1, Int(midnight.timeIntervalSince(now) / 60))
         return minutes >= 60 ? "\(minutes / 60) h \(minutes % 60) min" : "\(minutes) min"
+    }
+}
+
+/// Before today's question is answered: the fact is not collected yet, and it goes at
+/// midnight. One calm line, no red, no ticking seconds.
+private struct TodayOnlyLine: View {
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { context in
+            Label("Today only · answer to collect · \(TomorrowLine.untilMidnight(from: context.date)) left",
+                  systemImage: "hourglass")
+        }
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(DSColors.Text.secondary)
     }
 }
 
@@ -350,11 +357,13 @@ private let cardRadius: CGFloat = 28
 private struct QuizCard<Content: View>: View {
     let accent: Color
     var peeking = false
+    /// Answered: a slim card, so the fact under it comes into view.
+    var compact = false
     @ViewBuilder var content: Content
 
     var body: some View {
         content
-            .padding(DSSpacing.lg)
+            .padding(compact ? DSSpacing.md : DSSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(DSColors.Surface.primary,
                         in: RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
@@ -386,26 +395,29 @@ struct TodayQuizStage: View {
     let fact: Fact
     let quiz: Quiz
     let answer: QuizAnswer?
-    /// Facts in the collection, shown with the scores.
-    var collected = 0
+    /// The collect card, once the answer has collected the fact.
+    var moment: CollectMoment?
     let played: Int
     let right: Int
     var onAnswer: (Int) -> Void
 
     @State private var flipped = false
     @State private var showReveal = false
+    /// Once answered, the question folds to one line: the tiles have nothing left to do.
+    @State private var folded = false
     @State private var mezzoToken = 0
     /// False until the card has slid in; the choices follow one by one.
     @State private var dealt = false
     var nextHasQuestion = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var today: Day { Day(.now) }
+    private var today: Day { Day.today() }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
+                if answer == nil { TodayOnlyLine() }
                 // Blurred until the reveal, so the picture can't give the answer away.
                 FactPhoto(fact: fact, coarse: !showReveal, height: 160)
                 if let image = fact.image { PhotoCredit(image: image) }
@@ -413,15 +425,21 @@ struct TodayQuizStage: View {
                     .padding(.top, DSSpacing.xs)
             }
 
-            QuizCard(accent: fact.color, peeking: answer == nil) {
-                VStack(alignment: .leading, spacing: DSSpacing.lg) {
+            QuizCard(accent: fact.color, peeking: answer == nil, compact: folded) {
+                VStack(alignment: .leading, spacing: folded ? DSSpacing.sm : DSSpacing.lg) {
                     Text(quiz.question)
-                        .font(.system(.title, design: .serif, weight: .bold))
-                        .tracking(-0.4)
-                        .foregroundStyle(DSColors.Text.primary)
+                        .font(folded ? .system(.subheadline, design: .serif, weight: .semibold)
+                                     : .system(.title, design: .serif, weight: .bold))
+                        .tracking(folded ? 0 : -0.4)
+                        .foregroundStyle(folded ? DSColors.Text.secondary : DSColors.Text.primary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    choices
+                    if folded, let answer {
+                        answeredLine(answer)
+                            .transition(.opacity)
+                    } else {
+                        choices
+                    }
                 }
             }
             .offset(y: dealt ? 0 : 28)
@@ -441,6 +459,7 @@ struct TodayQuizStage: View {
             withTransaction(quiet) {
                 flipped = answer != nil
                 showReveal = answer != nil
+                folded = answer != nil
                 if answer != nil || reduceMotion { dealt = true }
             }
             if !dealt { dealt = true }
@@ -494,6 +513,31 @@ struct TodayQuizStage: View {
             withAnimation(.spring(duration: 0.45)) { showReveal = true }
             mezzoToken += 1
         }
+        // A beat to read the flipped tiles, then they fold away and the fact moves up.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0 : 1.6)) {
+            withAnimation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.1)) { folded = true }
+        }
+    }
+
+    /// The answered question in one line: the right answer, and yours when it differs.
+    private func answeredLine(_ answer: QuizAnswer) -> some View {
+        let right = quiz.choices.indices.contains(quiz.answer) ? quiz.choices[quiz.answer] : ""
+        let yours = quiz.choices.indices.contains(answer.choice) ? quiz.choices[answer.choice] : ""
+        return HStack(alignment: .firstTextBaseline, spacing: DSSpacing.xs) {
+            Image(systemName: answer.correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .foregroundStyle(answer.correct ? fact.color.mix(with: .black, by: 0.2) : DSColors.Text.tertiary)
+            Text(right)
+                .font(.headline)
+                .foregroundStyle(DSColors.Text.primary)
+            if !answer.correct {
+                Text("· you picked \(yours)")
+                    .font(.subheadline)
+                    .foregroundStyle(DSColors.Text.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(answer.correct ? "Answered: \(right). You were right."
+                                           : "Answered: \(right). You picked \(yours).")
     }
 
     @ViewBuilder
@@ -525,7 +569,8 @@ struct TodayQuizStage: View {
     private func reveal(_ answer: QuizAnswer) -> some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             QuizCard(accent: fact.color) { revealCard(answer) }
-            RitualStats(collected: collected, played: played, right: right, today: today,
+            if let moment { moment }
+            RitualStats(played: played, right: right, today: today,
                         nextHasQuestion: nextHasQuestion)
         }
     }
@@ -560,8 +605,8 @@ struct TodayQuizStage: View {
 
 struct TodayFactStage: View {
     let fact: Fact
-    /// Facts in the collection, shown in the quiet line at the bottom.
-    var collected = 0
+    /// The collect card: today's fact joined the collection.
+    var moment: CollectMoment?
     var nextHasQuestion = false
 
     /// The short hook when there is one, otherwise the first full sentence.
@@ -577,7 +622,7 @@ struct TodayFactStage: View {
     }
 
     var body: some View {
-        let today = Day(.now)
+        let today = Day.today()
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)
@@ -597,11 +642,14 @@ struct TodayFactStage: View {
 
             SourceCheckLine(fact: fact)
 
+            // Right under the fact, so the moment plays on screen when Today opens.
+            if let moment { moment }
+
             StoryButtons(fact: fact,
                          shareText: "Intermezzos No. \(Edition.number(for: today))\n\(lead)")
 
             // No question today, so no scores and no clock.
-            TomorrowLine(collected: collected, nextHasQuestion: nextHasQuestion)
+            TomorrowLine(nextHasQuestion: nextHasQuestion)
                 .padding(.top, DSSpacing.sm)
         }
     }

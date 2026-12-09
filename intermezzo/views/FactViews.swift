@@ -45,10 +45,18 @@ struct FactRow: View {
     /// Short date shown before the category, e.g. "Thu 26" in the archive.
     var dateCaption: String? = nil
     @Environment(BookmarkManager.self) private var bookmarkManager
+    @State private var collection = CollectedFacts.shared
 
     var body: some View {
         HStack(alignment: .top, spacing: DSSpacing.sm) {
             CategorySwatch(color: fact.color)
+                .overlay {
+                    if collection.isGold(fact) {
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .strokeBorder(DSColors.Gold.primary, lineWidth: 2.5)
+                            .padding(-3)
+                    }
+                }
             VStack(alignment: .leading, spacing: DSSpacing.xxs) {
                 Text(fact.fact)
                     .font(DSType.cardFact)
@@ -61,6 +69,15 @@ struct FactRow: View {
                         Image(systemName: "bookmark.fill")
                             .foregroundStyle(DSColors.Accent.primary)
                             .accessibilityLabel("Saved")
+                    }
+                    if collection.isGold(fact) {
+                        Text("Gold")
+                            .font(.caption2.weight(.heavy))
+                            .foregroundStyle(DSColors.Gold.onTint)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(DSColors.Gold.tint, in: Capsule())
+                            .overlay(Capsule().strokeBorder(DSColors.Gold.primary.opacity(0.6), lineWidth: 1))
                     }
                     if fact.sourceVerified == false {
                         Image(systemName: "exclamationmark.triangle.fill")
@@ -84,11 +101,12 @@ struct FactRow: View {
 struct FactDetailView: View {
     let fact: Fact
     @Environment(BookmarkManager.self) private var bookmarkManager
+    @State private var collection = CollectedFacts.shared
 
     /// "Today" for today's fact (a past date on it reads as "this is old"),
     /// otherwise the day the fact was released. Undated facts show nothing.
     private var dateLabel: String? {
-        if DailyPick.pinnedFact(for: Day(.now), in: FactLoader.shared.facts)?.id == fact.id { return "Today" }
+        if DailyPick.pinnedFact(for: Day.today(), in: FactLoader.shared.facts)?.id == fact.id { return "Today" }
         return fact.releaseDay?.date()?.formatted(.dateTime.month(.wide).day().year())
     }
 
@@ -121,6 +139,16 @@ struct FactDetailView: View {
                 if let image = fact.image {
                     PhotoCredit(image: image)
                         .padding(.top, -DSSpacing.md)
+                }
+
+                if let day = collection.goldDay(of: fact) {
+                    Label("Gold card · \(PackReveal.dayText(day))", systemImage: "crown.fill")
+                        .font(DSType.meta)
+                        .foregroundStyle(DSColors.Gold.onTint)
+                        .padding(.horizontal, DSSpacing.sm)
+                        .padding(.vertical, 6)
+                        .background(DSColors.Gold.tint, in: Capsule())
+                        .overlay(Capsule().strokeBorder(DSColors.Gold.primary, lineWidth: 1.5))
                 }
 
                 if let quiz = fact.validQuiz, let answer = QuizState.shared.answer(for: fact) {

@@ -91,6 +91,71 @@ struct CollectionRuleTests {
     }
 }
 
+@Suite("Collection numbers")
+struct CollectionNumberTests {
+    @Test func numbersFollowTheDayCollected() {
+        var core = FactCollection.Core()
+        core.collect("zebra", on: day("2026-12-05"))
+        core.collect("apple", on: day("2026-12-06"))
+        core.collect("moon", on: day("2026-12-07"))
+        #expect(core.number(of: "zebra") == 1)
+        #expect(core.number(of: "apple") == 2)
+        #expect(core.number(of: "moon") == 3)
+        #expect(core.number(of: "missing") == nil)
+    }
+
+    @Test func collectingAgainKeepsTheFirstNumber() {
+        var core = FactCollection.Core()
+        core.collect("a", on: day("2026-12-05"))
+        core.collect("b", on: day("2026-12-06"))
+        core.collect("a", on: day("2026-12-07"))
+        #expect(core.number(of: "a") == 1)
+        #expect(core.days?["a"] == "2026-12-05")
+    }
+
+    @Test func keptFactsComeFirstInReleaseOrder() {
+        var core = FactCollection.Core()
+        let released = [fact("late", release: "2026-11-02"), fact("early", release: "2026-03-23"),
+                        fact("undated")]
+        core.migrate(hadPriorUse: true, released: released, keep: [], launchDay: launch)
+        core.collect("today", on: day("2026-12-06"))
+        #expect(core.ordered == ["early", "late", "undated", "today"])
+        #expect(core.number(of: "today") == 4)
+    }
+
+    @Test func savedFactsWithoutADayComeBeforeEverythingElse() {
+        var core = FactCollection.Core()
+        core.migrate(hadPriorUse: false, released: [], keep: ["saved"], launchDay: launch)
+        core.collect("today", on: day("2026-12-06"))
+        #expect(core.number(of: "saved") == 1)
+        #expect(core.number(of: "today") == 2)
+    }
+
+    @Test func mergingKeepsTheEarlierDaySoPhonesAgree() {
+        var phone = FactCollection.Core()
+        phone.collect("a", on: day("2026-12-06"))
+        phone.collect("b", on: day("2026-12-07"))
+        var pad = FactCollection.Core()
+        pad.collect("b", on: day("2026-12-05"))
+        pad.collect("a", on: day("2026-12-08"))
+        phone.merge(ids: pad.ids, firstDay: pad.firstDay, days: pad.days ?? [:])
+        pad.merge(ids: phone.ids, firstDay: phone.firstDay, days: phone.days ?? [:])
+        #expect(phone.ordered == ["b", "a"])
+        #expect(pad.ordered == phone.ordered)
+    }
+
+    @Test func collectionsSavedBeforeNumbersStillLoad() throws {
+        let old = #"{"ids":["a","b"],"firstDay":"2026-12-01","migrated":true}"#
+        let core = try JSONDecoder().decode(FactCollection.Core.self, from: Data(old.utf8))
+        #expect(core.ids == ["a", "b"])
+        #expect(core.days == nil)
+        #expect(core.number(of: "b") == 2)
+        var next = core
+        next.collect("c", on: day("2026-12-06"))
+        #expect(next.number(of: "c") == 3)
+    }
+}
+
 @Suite("Collection views")
 struct CollectionViewTests {
     @Test func categoryProgressCountsCollectedOfTotal() {

@@ -18,6 +18,14 @@ final class CollectedFacts {
     private(set) var ids: Set<String> = []
     /// First day in the collection; Past facts start here.
     private(set) var firstDay: Day?
+    /// Numbering order (see FactCollection.Core.number(of:)).
+    private(set) var ordered: [String] = []
+    /// The stamp card as it stands today.
+    private(set) var card = FactCollection.StampCard(stamps: [], today: Day.today())
+    /// Facts that came out gold (one per completed card).
+    private(set) var gold: Set<String> = []
+    /// Rewinds earned and not used yet.
+    private(set) var rewindsLeft = 0
 
     @ObservationIgnored private var cloudObserver: NSObjectProtocol?
 
@@ -35,6 +43,17 @@ final class CollectedFacts {
 
     func contains(_ fact: Fact) -> Bool { ids.contains(fact.id) }
 
+    /// The fact's place in the collection ("#38"), or nil when not collected.
+    func number(of fact: Fact) -> Int? {
+        guard ids.contains(fact.id) else { return nil }
+        return ordered.firstIndex(of: fact.id).map { $0 + 1 }
+    }
+
+    /// Collected and total facts in `fact`'s category, among the released facts.
+    func progress(in fact: Fact) -> (collected: Int, total: Int) {
+        FactCollection.progress(of: FactLoader.shared.facts, collected: ids)[fact.categoryId] ?? (0, 0)
+    }
+
     /// The collected facts among `facts`, in the same order.
     func filter(_ facts: [Fact]) -> [Fact] { facts.filter { ids.contains($0.id) } }
 
@@ -42,6 +61,37 @@ final class CollectedFacts {
         let core = FactCollection.core
         if core.ids != ids { ids = core.ids }
         if core.first != firstDay { firstDay = core.first }
+        let order = core.ordered
+        if order != ordered { ordered = order }
+        let today = Day.today()
+        let newCard = core.card(today: today)
+        if newCard != card { card = newCard }
+        let newGold = core.gold(today: today)
+        if newGold != gold { gold = newGold }
+        let left = core.rewindsLeft(today: today)
+        if left != rewindsLeft { rewindsLeft = left }
+    }
+
+    func isGold(_ fact: Fact) -> Bool { gold.contains(fact.id) }
+
+    /// The day `fact` came out gold, for "Gold card · Dec 10".
+    func goldDay(of fact: Fact) -> Day? {
+        guard gold.contains(fact.id) else { return nil }
+        let core = FactCollection.core
+        return core.card(today: Day.today()).rewards.first { core.stamps?[$0.iso] == fact.id }
+    }
+
+    /// Opens a missed day with a rewind. Only for a fact Past facts lists as missed.
+    @discardableResult
+    func rewind(_ fact: Fact) -> Bool {
+        let today = Day.today()
+        guard let day = DailyPick.releaseDay(fact), day < today, !ids.contains(fact.id) else { return false }
+        var done = false
+        FactCollection.update { done = $0.rewind(fact.id, today: today) }
+        guard done else { return false }
+        reload()
+        CollectionCloud.push(FactCollection.core)
+        return true
     }
 
     func collect(_ id: String) {
@@ -53,21 +103,32 @@ final class CollectedFacts {
 
     /// Collects `fact` when it is today's fact. A stale widget from yesterday, or a
     /// typed link, does not unlock anything.
-    func collectIfToday(_ fact: Fact, today: Day = Day(.now)) {
+    func collectIfToday(_ fact: Fact, today: Day = Day.today()) {
         guard DailyPick.pinnedFact(for: today, in: FactLoader.shared.facts, today: today)?.id == fact.id else { return }
         collect(fact.id)
     }
 
     /// Opening the app on a day collects that day's fact, whichever tab opens first.
-    func collectToday(today: Day = Day(.now)) {
-        guard let fact = DailyPick.pinnedFact(for: today, in: FactLoader.shared.facts, today: today) else { return }
+    /// A fact with a question is the exception: answering it is what collects it.
+    func collectToday(today: Day = Day.today()) {
+        guard let fact = DailyPick.pinnedFact(for: today, in: FactLoader.shared.facts, today: today),
+              !Self.waitsForAnswer(fact, today: today) else { return }
         collect(fact.id)
+    }
+
+    /// True when `fact` has a question nobody has answered today, so it is not
+    /// collected yet. The widget and notification taps still collect: they show the fact.
+    static func waitsForAnswer(_ fact: Fact, today: Day = Day.today()) -> Bool {
+        fact.validQuiz != nil && QuizLog.core.answer(for: today)?.factID != fact.id
     }
 
     /// Pulls the iCloud copy in and pushes the merged one back.
     func sync() {
         let cloud = CollectionCloud.read()
-        let merged = FactCollection.update { $0.merge(ids: cloud.ids, firstDay: cloud.firstDay) }
+        let merged = FactCollection.update {
+            $0.merge(ids: cloud.ids, firstDay: cloud.firstDay, days: cloud.days,
+                     stamps: cloud.stamps, rewinds: cloud.rewinds)
+        }
         CollectionCloud.push(merged)
         reload()
     }
@@ -107,13 +168,39 @@ final class CollectedFacts {
     /// copy, which a reinstall would otherwise pull back in, so it works on a phone
     /// signed in to iCloud. It resets on every launch while the argument is set.
     func applyDebugLaunchArgument() {
+        // `-debugResetQuiz YES` forgets every answer, so today's question shows unanswered.
+        if UserDefaults.standard.bool(forKey: "debugResetQuiz") {
+            WidgetState.defaults.removeObject(forKey: "quiz.answers")
+            QuizState.shared.reload()
+        }
         guard let mode = UserDefaults.standard.string(forKey: "debugCollection") else { return }
         WidgetState.defaults.removeObject(forKey: "collection.v1")
+        WidgetState.defaults.removeObject(forKey: DebugMenu.activeKey)
         if mode == "new" { CollectionCloud.clear() }
         FactCollection.update {
             $0.migrate(hadPriorUse: mode == "all", released: FactLoader.shared.facts, keep: [],
                        launchDay: PastFacts.launchDay)
         }
+        // `some`: a fresh install that has collected a fortnight of facts, so the
+        // collect moment shows a believable number. Today's fact is left out.
+        if mode == "some" {
+            let today = UserDefaults.standard.string(forKey: "debugTodayFact")
+            let earlier = FactLoader.shared.facts.filter { $0.id != today }.prefix(14)
+            FactCollection.update { core in
+                for (i, fact) in earlier.enumerated() {
+                    core.collect(fact.id, on: Day.today().adding(days: i - 14))
+                }
+            }
+        }
+        // `-debugStamps 4`: that many stamps on the days before today (4 makes today gold).
+        // `-debugRewinds 1`: that many rewinds to use in Past facts.
+        let args = UserDefaults.standard
+        if args.object(forKey: "debugStamps") != nil {
+            DebugMenu.shared.setStamps(beforeToday: args.integer(forKey: "debugStamps"))
+        }
+        for _ in 0..<max(0, args.integer(forKey: "debugRewinds")) { DebugMenu.shared.addRewind() }
+        // Launch arguments are not the debug menu: no DEBUG pill, iCloud sync as usual.
+        WidgetState.defaults.removeObject(forKey: DebugMenu.activeKey)
         reload()
     }
     #endif
@@ -124,20 +211,47 @@ final class CollectedFacts {
 enum CollectionCloud {
     private static let idsKey = "collection.ids"
     private static let firstDayKey = "collection.firstDay"
+    private static let daysKey = "collection.days"
+    private static let stampsKey = "collection.stamps"
+    private static let rewindsKey = "collection.rewinds"
 
     private static var store: NSUbiquitousKeyValueStore { .default }
 
-    static func read() -> (ids: Set<String>, firstDay: String?) {
-        (Set(store.array(forKey: idsKey) as? [String] ?? []), store.string(forKey: firstDayKey))
+    /// Paused while the debug menu is in use, so pretend days never reach the
+    /// person's real collection on their other phones.
+    private static var paused: Bool { DebugMenu.isActive }
+
+    struct Copy {
+        var ids: Set<String> = []
+        var firstDay: String?
+        var days: [String: String] = [:]
+        var stamps: [String: String] = [:]
+        var rewinds: Set<String> = []
+    }
+
+    static func read() -> Copy {
+        guard !paused else { return Copy() }
+        return Copy(ids: Set(store.array(forKey: idsKey) as? [String] ?? []),
+                    firstDay: store.string(forKey: firstDayKey),
+                    days: store.dictionary(forKey: daysKey) as? [String: String] ?? [:],
+                    stamps: store.dictionary(forKey: stampsKey) as? [String: String] ?? [:],
+                    rewinds: Set(store.array(forKey: rewindsKey) as? [String] ?? []))
     }
 
     static func push(_ core: FactCollection.Core) {
+        guard !paused else { return }
         let cloud = read()
         var merged = core
-        merged.merge(ids: cloud.ids, firstDay: cloud.firstDay)
-        guard merged.ids != cloud.ids || merged.firstDay != cloud.firstDay else { return }
+        merged.merge(ids: cloud.ids, firstDay: cloud.firstDay, days: cloud.days,
+                     stamps: cloud.stamps, rewinds: cloud.rewinds)
+        let days = merged.days ?? [:], stamps = merged.stamps ?? [:], rewinds = merged.rewinds ?? []
+        guard merged.ids != cloud.ids || merged.firstDay != cloud.firstDay || days != cloud.days
+                || stamps != cloud.stamps || rewinds != cloud.rewinds else { return }
         store.set(Array(merged.ids).sorted(), forKey: idsKey)
         if let first = merged.firstDay { store.set(first, forKey: firstDayKey) }
+        store.set(days, forKey: daysKey)
+        store.set(stamps, forKey: stampsKey)
+        store.set(Array(rewinds).sorted(), forKey: rewindsKey)
         store.synchronize()
     }
 
@@ -146,6 +260,9 @@ enum CollectionCloud {
     static func clear() {
         store.removeObject(forKey: idsKey)
         store.removeObject(forKey: firstDayKey)
+        store.removeObject(forKey: daysKey)
+        store.removeObject(forKey: stampsKey)
+        store.removeObject(forKey: rewindsKey)
         store.synchronize()
     }
     #endif

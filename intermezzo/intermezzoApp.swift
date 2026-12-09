@@ -15,10 +15,13 @@ struct intermezzoApp: App {
     @State private var showSplash = true
     /// Fact opened from the widget (intermezzo://fact/<id>).
     @State private var linkedFact: Fact?
+    @State private var revealStage = RevealStage.shared
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+        // Debug menu: Debug builds only. Runs first, so no other build sees a pretend date.
+        DebugMenu.refreshAllowed()
         // Collections: move this phone over once, then pull in the iCloud copy.
         CollectedFacts.shared.migrateIfNeeded()
         #if DEBUG
@@ -37,6 +40,15 @@ struct intermezzoApp: App {
                 }
                 RootTabView(linkedFact: $linkedFact, isReady: !showSplash)
                     .environment(bookmarkManager)
+                // Today's fact, opened like a card from a pack, above the tabs.
+                if let pack = revealStage.request {
+                    PackReveal(fact: pack.fact, number: pack.number, inCategory: pack.inCategory,
+                               categoryTotal: pack.categoryTotal, kind: pack.kind, autoTap: pack.autoTap) {
+                        revealStage.finish()
+                    }
+                    .id(pack.id)
+                    .zIndex(0.5)
+                }
             }
             .onOpenURL { url in
                 guard let id = WidgetState.factID(from: url) else { return }
@@ -58,6 +70,16 @@ struct intermezzoApp: App {
                     linkedFact = fact
                 }
                 CollectedFacts.shared.collectToday()
+                #if DEBUG
+                // Screenshots: `-debugOpenFact <id>` opens that fact's page, as a widget tap would.
+                if let id = UserDefaults.standard.string(forKey: "debugOpenFact"),
+                   let fact = FactLoader.shared.facts.first(where: { $0.id == id }) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        dismissSplash()
+                        linkedFact = fact
+                    }
+                }
+                #endif
                 Task { await DailyNotifications.reschedule() }
                 // Cold launch: always check (cheap with ETag → 304).
                 Task {
@@ -134,6 +156,12 @@ struct RootTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        #if DEBUG
+        // Screenshots: `-debugTab explore` opens on Explore.
+        .onAppear {
+            if UserDefaults.standard.string(forKey: "debugTab") == "explore" { selection = .explore }
+        }
+        #endif
         // After the third save: the system rating sheet, a moment after the save settles.
         .onChange(of: bookmarkManager.reviewRequestToken) {
             Task {

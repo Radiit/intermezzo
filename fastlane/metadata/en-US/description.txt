@@ -6,15 +6,18 @@ Add the Intermezzo widget in small, medium or large. Today's fact is always show
 EVERY FACT HAS SOURCES
 Each fact links the articles and papers it comes from, so you can check it yourself. Facts are drafted with AI and checked automatically against their sources, and many show the line from the source that backs them up. It can still be wrong, so every fact has a way to report a mistake.
 
+COLLECT ONE A DAY
+Each day's fact joins your collection when you meet it: open the app, tap the widget, answer its question or save it. It opens like a card from a pack, numbered in your collection. Collect on five days in a week and that day's card turns gold, with a rewind to collect a day you missed.
+
 BROWSE AND SAVE
 • Today: the fact of the day, plus a few more to read
 • Question of the day: test yourself on today's fact, right from the widget
-• Past facts: catch up on the days you missed
+• Past facts: the days you collected, and a rewind for a day you missed
 • Share any fact as an image
 • A daily reminder at the time you choose, and a Lock Screen widget
-• Explore: browse by category, from Space & Physics to Psychology
+• Explore: your collection by category, from Space & Physics to Psychology
 • Saved: keep the facts you like, from the app or the widget
-• Search across every fact
+• Search across your collection
 
 PRIVATE BY DESIGN
-No account, no ads, no tracking. Intermezzo collects no data. Your saved facts stay on your device.
+No account, no ads, no tracking. Intermezzo collects no data. Your saved facts stay on your device, and your collection syncs through your own iCloud account.
