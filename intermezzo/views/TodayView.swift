@@ -22,22 +22,26 @@ struct TodayView: View {
     @AppStorage("packReveal.day") private var revealDay = ""
     @State private var revealStage = RevealStage.shared
     @State private var revealedThisLaunch = false
+    @State private var debugMenu = DebugMenu.shared
+    @State private var showingPast = false
+    @State private var showingDebugMenu = false
 
     private var facts: [Fact] { FactLoader.shared.facts }
 
     private var todaysFact: Fact? {
+        _ = debugMenu.revision // redraw when the debug menu moves the day
         guard !facts.isEmpty else { return nil }
         #if DEBUG
         // Screenshots and previews: launch with `-debugTodayFact <fact id>` to show that fact.
         if let id = UserDefaults.standard.string(forKey: "debugTodayFact"),
            let fact = facts.first(where: { $0.id == id }) { return fact }
         #endif
-        return DailyPick.pinnedFact(for: Day(.now), in: facts)
+        return DailyPick.pinnedFact(for: Day.today(), in: facts)
     }
 
     /// Whether tomorrow's fact has a question, so Today never promises one that isn't coming.
     private var tomorrowHasQuestion: Bool {
-        Edition.hasQuestion(on: Day(.now).adding(days: 1), in: facts)
+        Edition.hasQuestion(on: Day.today().adding(days: 1), in: facts)
     }
 
     /// Answered today, or nothing to answer: the stage is done and the links may show.
@@ -53,7 +57,7 @@ struct TodayView: View {
         // Screenshots: `-debugCollectMomentReplay YES` plays it on every launch.
         if UserDefaults.standard.bool(forKey: "debugCollectMomentReplay") { return true }
         #endif
-        return momentDay != Day(.now).iso
+        return momentDay != Day.today().iso
     }
 
     /// Today's fact is collected but has not been opened as a card today.
@@ -63,7 +67,7 @@ struct TodayView: View {
         // Screenshots: `-debugPackReplay YES` opens the pack on every launch.
         if UserDefaults.standard.bool(forKey: "debugPackReplay") { return true }
         #endif
-        return revealDay != Day(.now).iso
+        return revealDay != Day.today().iso
     }
 
     /// Time to show the pack: Today is on screen and today's fact has just been collected.
@@ -80,8 +84,10 @@ struct TodayView: View {
               let number = collection.number(of: fact) else { return }
         let progress = collection.progress(in: fact)
         revealStage.request = .init(fact: fact, number: number, inCategory: progress.collected,
-                                    categoryTotal: progress.total, autoTap: debugPackAutoTap) {
-            revealDay = Day(.now).iso
+                                    categoryTotal: progress.total,
+                                    kind: completedCardToday && collection.isGold(fact) ? .gold : .today,
+                                    autoTap: debugPackAutoTap) {
+            revealDay = Day.today().iso
             revealedThisLaunch = true
         }
     }
@@ -93,6 +99,27 @@ struct TodayView: View {
         #else
         return nil
         #endif
+    }
+
+    /// True when collecting today's fact completed a stamp card.
+    private var completedCardToday: Bool {
+        _ = debugMenu.revision
+        return collection.card.completed(on: Day.today())
+    }
+
+    /// "DEBUG · +3 days" while the debug menu has pretend data in place.
+    @ViewBuilder
+    private var debugPill: some View {
+        if DebugMenu.isActive, debugMenu.revision >= 0 {
+            let offset = debugMenu.offset
+            Text(offset == 0 ? "DEBUG · real date" : "DEBUG · \(offset > 0 ? "+" : "")\(offset) day\(abs(offset) == 1 ? "" : "s")")
+                .font(.caption2.weight(.heavy))
+                .tracking(0.6)
+                .foregroundStyle(DSColors.Status.warning)
+                .padding(.horizontal, DSSpacing.xs)
+                .padding(.vertical, DSSpacing.xxs)
+                .background(DSColors.Status.warningTint, in: Capsule())
+        }
     }
 
     /// The collect card for `fact`, or nil while it is not collected.
@@ -108,7 +135,7 @@ struct TodayView: View {
         return CollectMoment(fact: fact, number: number, inCategory: progress.collected,
                              categoryTotal: progress.total, pending: momentPending,
                              play: isReady && path.isEmpty && !showingReveal && !revealPending, delay: delay,
-                             onPlayed: { momentDay = Day(.now).iso })
+                             onPlayed: { momentDay = Day.today().iso })
     }
 
     /// Collects today's fact unless it waits for its question to be answered.
@@ -165,8 +192,17 @@ struct TodayView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: DSSpacing.xxl) {
+                        debugPill
                         stage
                             .padding(.top, DSSpacing.lg)
+
+                        // The stamp card waits for the question, like the links below.
+                        if isSettled, todaysFact != nil {
+                            StampCardView(card: collection.card, completedToday: completedCardToday,
+                                          rewindsLeft: collection.rewindsLeft)
+                                .id(StampCardView.scrollID)
+                                .transition(.opacity)
+                        }
 
                         // Nothing competes with the question. Once it is answered (or there
                         // is no question today), two quiet links appear.
@@ -195,6 +231,13 @@ struct TodayView: View {
                     quizState.choose(UserDefaults.standard.integer(forKey: "debugAnswer"), for: fact)
                     try? await Task.sleep(for: .seconds(1.6))
                     withAnimation(.easeInOut(duration: 0.5)) { proxy.scrollTo(CollectMoment.scrollID, anchor: .center) }
+                }
+                // Screenshots: `-debugScrollStamps 6` scrolls to the stamp card after 6 s.
+                .task(id: isReady) {
+                    let wait = UserDefaults.standard.double(forKey: "debugScrollStamps")
+                    guard isReady, wait > 0 else { return }
+                    try? await Task.sleep(for: .seconds(wait))
+                    withAnimation(.easeInOut(duration: 0.6)) { proxy.scrollTo(StampCardView.scrollID, anchor: .center) }
                 }
                 #endif
             }
@@ -240,6 +283,11 @@ struct TodayView: View {
             // Seeing today's fact collects it (also after midnight, when it changes).
             // A fact with a question is collected by answering it.
             .onChange(of: todaysFact?.id, initial: true) { _, _ in collectTodaysFact() }
+            // The debug menu moved the day or reset today: start today over.
+            .onChange(of: debugMenu.revision) { _, _ in
+                revealedThisLaunch = false
+                collectTodaysFact()
+            }
             .onChange(of: scenePhase) { _, phase in
                 guard phase == .active else { return }
                 // Answers may have come from the widget or a notification meanwhile.
@@ -249,6 +297,23 @@ struct TodayView: View {
                 Task { await refreshInstalledWidgets() }
             }
             .navigationDestination(for: Fact.self) { FactDetailView(fact: $0) }
+            .navigationDestination(isPresented: $showingPast) { PastFactsView() }
+            #if DEBUG
+            // Screenshots: `-debugOpenPast YES` opens Past facts once Today shows.
+            .task(id: isReady) {
+                guard isReady else { return }
+                if UserDefaults.standard.bool(forKey: "debugOpenPast") {
+                    try? await Task.sleep(for: .seconds(1))
+                    showingPast = true
+                }
+                // Screenshots: `-debugShowMenu YES` opens the debug menu.
+                if UserDefaults.standard.bool(forKey: "debugShowMenu") {
+                    try? await Task.sleep(for: .seconds(1))
+                    showingDebugMenu = true
+                }
+            }
+            .sheet(isPresented: $showingDebugMenu) { DebugMenuView() }
+            #endif
         }
     }
 

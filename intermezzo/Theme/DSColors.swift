@@ -128,6 +128,20 @@ enum DSColors {
     }
 
     // MARK: Semantic / Status
+    /// Gold cards (a completed stamp card). Fixed, not adaptive: gold foil reads
+    /// as gold on light and dark, and the pack reveal draws it on a dark scrim.
+    enum Gold {
+        /// Edge and stamp fill. Light: #B8860B · Dark: #E5B84B
+        static let primary   = adaptive(light: "B8860B", dark: "E5B84B")
+        /// Background behind gold text. Light: #FBF3DC · Dark: #2B2210
+        static let tint      = adaptive(light: "FBF3DC", dark: "2B2210")
+        /// Text on the tint. Light: #6B4E00 · Dark: #F3D58A
+        static let onTint    = adaptive(light: "6B4E00", dark: "F3D58A")
+        /// Foil stops, light to deep, for the gold card face and rays.
+        static let foil: [Color] = [Color(UIColor(hex: "FFF3C4")), Color(UIColor(hex: "F5C451")),
+                                    Color(UIColor(hex: "C8902A")), Color(UIColor(hex: "8A5A12"))]
+    }
+
     enum Status {
         /// Destructive actions, errors.
         /// Light: #C0392B · Dark: #FF6B6B

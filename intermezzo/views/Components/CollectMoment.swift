@@ -48,22 +48,15 @@ struct CollectMoment: View {
         VStack(alignment: .leading, spacing: DSSpacing.md) {
             HStack(alignment: .center, spacing: DSSpacing.md) {
                 badge
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(before && number == 1 ? "New" : "Collected")
-                        .font(.caption.weight(.heavy))
-                        .tracking(0.6)
-                        .textCase(.uppercase)
-                        .foregroundStyle(fact.color.mix(with: DSColors.Text.primary, by: 0.35))
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(shownNumber > 0 ? "#\(shownNumber)" : "#–")
-                            .font(.system(size: 40, weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                            .contentTransition(reduceMotion ? .opacity : .numericText(value: Double(shownNumber)))
-                            .foregroundStyle(DSColors.Text.primary)
-                        Text("in your collection")
-                            .font(.subheadline)
-                            .foregroundStyle(DSColors.Text.secondary)
-                    }
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(shownNumber > 0 ? "#\(shownNumber)" : "#–")
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .contentTransition(reduceMotion ? .opacity : .numericText(value: Double(shownNumber)))
+                        .foregroundStyle(DSColors.Text.primary)
+                    Text("in your collection")
+                        .font(.subheadline)
+                        .foregroundStyle(DSColors.Text.secondary)
                 }
                 Spacer(minLength: 0)
             }
@@ -99,7 +92,7 @@ struct CollectMoment: View {
         .sensoryFeedback(.success, trigger: ticks)
         .id(Self.scrollID)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Collected. Number \(number) in your collection. \(fact.categoryName), \(inCategory) of \(categoryTotal).")
+        .accessibilityLabel("Number \(number) in your collection. \(fact.categoryName), \(inCategory) of \(categoryTotal).")
         // Plays when it is on screen, so a card below the fold waits to be scrolled to.
         .onScrollVisibilityChange(threshold: 0.6) { visible = $0 }
         .onChange(of: play && visible && before, initial: true) { _, now in

@@ -20,7 +20,7 @@ final class QuizState {
 
     private init() { reload() }
 
-    func reload(today: Day = Day(.now)) {
+    func reload(today: Day = Day.today()) {
         let core = QuizLog.core
         todaysAnswer = core.answer(for: today)
         answeredDays = core.answeredDays

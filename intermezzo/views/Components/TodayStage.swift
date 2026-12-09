@@ -357,11 +357,13 @@ private let cardRadius: CGFloat = 28
 private struct QuizCard<Content: View>: View {
     let accent: Color
     var peeking = false
+    /// Answered: a slim card, so the fact under it comes into view.
+    var compact = false
     @ViewBuilder var content: Content
 
     var body: some View {
         content
-            .padding(DSSpacing.lg)
+            .padding(compact ? DSSpacing.md : DSSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(DSColors.Surface.primary,
                         in: RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
@@ -401,13 +403,15 @@ struct TodayQuizStage: View {
 
     @State private var flipped = false
     @State private var showReveal = false
+    /// Once answered, the question folds to one line: the tiles have nothing left to do.
+    @State private var folded = false
     @State private var mezzoToken = 0
     /// False until the card has slid in; the choices follow one by one.
     @State private var dealt = false
     var nextHasQuestion = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var today: Day { Day(.now) }
+    private var today: Day { Day.today() }
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
@@ -421,15 +425,21 @@ struct TodayQuizStage: View {
                     .padding(.top, DSSpacing.xs)
             }
 
-            QuizCard(accent: fact.color, peeking: answer == nil) {
-                VStack(alignment: .leading, spacing: DSSpacing.lg) {
+            QuizCard(accent: fact.color, peeking: answer == nil, compact: folded) {
+                VStack(alignment: .leading, spacing: folded ? DSSpacing.sm : DSSpacing.lg) {
                     Text(quiz.question)
-                        .font(.system(.title, design: .serif, weight: .bold))
-                        .tracking(-0.4)
-                        .foregroundStyle(DSColors.Text.primary)
+                        .font(folded ? .system(.subheadline, design: .serif, weight: .semibold)
+                                     : .system(.title, design: .serif, weight: .bold))
+                        .tracking(folded ? 0 : -0.4)
+                        .foregroundStyle(folded ? DSColors.Text.secondary : DSColors.Text.primary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
-                    choices
+                    if folded, let answer {
+                        answeredLine(answer)
+                            .transition(.opacity)
+                    } else {
+                        choices
+                    }
                 }
             }
             .offset(y: dealt ? 0 : 28)
@@ -449,6 +459,7 @@ struct TodayQuizStage: View {
             withTransaction(quiet) {
                 flipped = answer != nil
                 showReveal = answer != nil
+                folded = answer != nil
                 if answer != nil || reduceMotion { dealt = true }
             }
             if !dealt { dealt = true }
@@ -502,6 +513,31 @@ struct TodayQuizStage: View {
             withAnimation(.spring(duration: 0.45)) { showReveal = true }
             mezzoToken += 1
         }
+        // A beat to read the flipped tiles, then they fold away and the fact moves up.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (reduceMotion ? 0 : 1.6)) {
+            withAnimation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.1)) { folded = true }
+        }
+    }
+
+    /// The answered question in one line: the right answer, and yours when it differs.
+    private func answeredLine(_ answer: QuizAnswer) -> some View {
+        let right = quiz.choices.indices.contains(quiz.answer) ? quiz.choices[quiz.answer] : ""
+        let yours = quiz.choices.indices.contains(answer.choice) ? quiz.choices[answer.choice] : ""
+        return HStack(alignment: .firstTextBaseline, spacing: DSSpacing.xs) {
+            Image(systemName: answer.correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .foregroundStyle(answer.correct ? fact.color.mix(with: .black, by: 0.2) : DSColors.Text.tertiary)
+            Text(right)
+                .font(.headline)
+                .foregroundStyle(DSColors.Text.primary)
+            if !answer.correct {
+                Text("· you picked \(yours)")
+                    .font(.subheadline)
+                    .foregroundStyle(DSColors.Text.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(answer.correct ? "Answered: \(right). You were right."
+                                           : "Answered: \(right). You picked \(yours).")
     }
 
     @ViewBuilder
@@ -586,7 +622,7 @@ struct TodayFactStage: View {
     }
 
     var body: some View {
-        let today = Day(.now)
+        let today = Day.today()
         VStack(alignment: .leading, spacing: DSSpacing.lg) {
             VStack(alignment: .leading, spacing: DSSpacing.sm) {
                 EditionLine(day: today)

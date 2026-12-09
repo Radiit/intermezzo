@@ -74,7 +74,7 @@ struct Provider: TimelineProvider {
 
     private static func makeTimeline(data: FactData?, now currentDate: Date) -> Timeline<FactEntry> {
         let allFacts = data?.delivered ?? []
-        let today = Day(currentDate)
+        let today = Day.today(currentDate)
         let facts = FactStore.released(allFacts, today: today)
         let categoryNames = Dictionary(uniqueKeysWithValues: (data?.categories ?? []).map { ($0.id, $0.name) })
         let bookmarks = WidgetState.bookmarks

@@ -7,6 +7,8 @@ struct AboutView: View {
     @AppStorage(DailyNotifications.enabledKey) private var reminderOn = false
     @AppStorage(DailyNotifications.minutesKey) private var reminderMinutes = DailyNotifications.defaultMinutes
     @State private var reminderDenied = false
+    @State private var versionTaps = 0
+    @State private var showingDebug = false
 
     static let privacyPolicyURL = URL(string: "https://radiit.github.io/intermezzo/privacy.html")!
     static let supportURL = URL(string: "https://radiit.github.io/intermezzo/support.html")!
@@ -118,8 +120,19 @@ struct AboutView: View {
 
                 Section {
                     LabeledContent("Version", value: version)
+                        .contentShape(Rectangle())
+                        // Seven taps open the debug menu, in Debug builds (installed from Xcode) only.
+                        .onTapGesture {
+                            guard DebugClock.isAllowed else { return }
+                            versionTaps += 1
+                            if versionTaps >= 7 {
+                                versionTaps = 0
+                                showingDebug = true
+                            }
+                        }
                 }
             }
+            .sheet(isPresented: $showingDebug) { DebugMenuView() }
             .navigationTitle("About")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
