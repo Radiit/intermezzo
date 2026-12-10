@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 29,
+  "version": 30,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1721,8 +1721,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "apollo-guidance-computer",
@@ -1846,8 +1846,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "first-neural-network-computer",
@@ -2012,8 +2012,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "dendrimer-self-assembly",
@@ -2086,8 +2086,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Great_Blue_Hole.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "banach-tarski-paradox",
@@ -2109,8 +2109,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "bionic-eye-argus-ii",
@@ -2192,8 +2192,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -2261,8 +2261,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -2343,8 +2343,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "liquid-metal-gallium-alloys",
@@ -2380,8 +2380,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-06",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "mary-seacole-jamaican-nurse",
@@ -2773,8 +2773,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "optogenetic-therapy-for-blindness",
@@ -2810,8 +2810,17 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3,
+      "quiz": {
+        "question": "What disease was partially cured with optogenetics?",
+        "choices": [
+          "Diabetes",
+          "Retinitis pigmentosa",
+          "Cancer"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "deep-blue-chess-victory",
@@ -3127,8 +3136,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 3
     },
     {
       "id": "metamaterial-negative-refraction",
@@ -4386,8 +4395,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 3
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 4
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -4501,8 +4510,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2
     },
     {
       "id": "dendrochronology-tree-ring-dating",
@@ -4537,8 +4546,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:Tree.ring.arp.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-08",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "How far back does bristlecone pine chronology extend?",
+        "choices": [
+          "5,000 years",
+          "6,000 years",
+          "8,500 years"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "p Pareidolia-phenomenon",
@@ -4557,8 +4575,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-02",
       "sourceQuote": "Common examples include perceived images of animals, faces, or objects in cloud formations; seeing faces in inanimate objects; or lunar pareidolia like the Man in the Moon or the Moon rabbit.",
-      "quizChecked": "2026-12-02",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg/960px-Felsengesicht_von_Dwejra_%28Gozo%2C_Malta%29.jpg",
         "credit": "Merlingenial",
@@ -4568,7 +4586,16 @@
       },
       "imageChecked": "2026-12-02",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What do humans see in the moon due to pareidolia?",
+        "choices": [
+          "Animals",
+          "Faces",
+          "Plants"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "enigma-machine-cryptography",
@@ -4626,8 +4653,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-02",
       "sourceQuote": "Each halting probability is a normal and transcendental real number that is not computable, which means that there is no algorithm to compute its digits.",
-      "quizChecked": "2026-12-02",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-02",
       "deliveredAt": [],
       "count": 1
@@ -4649,8 +4676,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The Sylvester–Gallai theorem in geometry states that every finite set of points in the Euclidean plane has a line that passes through exactly two of the points or a line that passes through all of them.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
       "count": 1
@@ -4672,8 +4699,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "Originally, the figures were painted with ground precious stones, intensely fired bones (white), pigments of iron oxide (dark red), cinnabar (red), malachite (green), azurite (blue), charcoal (black), cinnabar barium copper silicate mix (Chinese purple or Han purple), tree sap from a nearby…",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
         "credit": "xiquinhosilva",
@@ -4702,8 +4729,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The observation of several stars orbiting Sagittarius A*, particularly star S2, have been used to determine the mass and upper limits on the radius of the object.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/EHT_Sagittarius_A_black_hole.tif/lossy-page1-960px-EHT_Sagittarius_A_black_hole.tif.jpg",
         "credit": "EHT Collaboration",
@@ -4713,7 +4740,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What is orbiting Sagittarius A* to determine its mass?",
+        "choices": [
+          "Gas",
+          "Star S2",
+          "Planets"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "interoception-self-awareness",
@@ -4803,8 +4839,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The Cantor set is a self-similar set of points lying on a single line segment that has a number of unintuitive properties.",
-      "quizChecked": "2026-12-04",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Cantor.png/960px-Cantor.png",
         "credit": "Thefrettinghand at English Wikibooks",
@@ -4814,7 +4850,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What is the measure of the Cantor set?",
+        "choices": [
+          "Zero",
+          "One",
+          "Infinity"
+        ],
+        "answer": 0
+      }
     },
     {
       "id": "gobekli-tepe-ancient-temple",
@@ -5167,8 +5212,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-05",
       "sourceQuote": "More than 90% of the body's serotonin lies in the gut, as well as about 50% of the body's dopamine; the dual function of these neurotransmitters is an active part of gut–brain research.",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Plant_microbiota.png",
         "credit": "Sheng-Yang He",
@@ -5178,7 +5223,16 @@
       },
       "imageChecked": "2026-12-05",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What percent of serotonin is in the gut?",
+        "choices": [
+          "10%",
+          "50%",
+          "90%"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "ada-lovelace-first-programmer",
@@ -5197,8 +5251,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-05",
       "sourceQuote": "These described a method of using the machine to calculate Bernoulli numbers which is often called the first published computer program",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
         "credit": "Antoine Claudet",
@@ -5233,11 +5287,20 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-05",
       "sourceQuote": "Inspired by rapid self-sealing processes in the twining liana Aristolochia macrophylla and related species (pipevines) a biomimetic PU-foam coating for pneumatic structures was developed.",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-05",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How long to self-heal polyurethane foam?",
+        "choices": [
+          "hours",
+          "minutes",
+          "days"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "sierpinski-triangle-construction",
@@ -5256,8 +5319,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-05",
       "sourceQuote": "The Sierpiński triangle, also called the Sierpiński gasket or Sierpiński sieve, is a fractal with the overall shape of an equilateral triangle, subdivided recursively into smaller equilateral triangles.",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-10",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Sierpinski_triangle.svg/960px-Sierpinski_triangle.svg.png",
         "credit": "Wikimedia Commons",
@@ -5267,7 +5330,16 @@
       },
       "imageChecked": "2026-12-05",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What shape is the Sierpinski triangle subdivided into?",
+        "choices": [
+          "Circles",
+          "Squares",
+          "Equilateral triangles"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "fata-morgana-mirage",
