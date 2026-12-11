@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 30,
+  "version": 31,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -185,7 +185,18 @@
       "count": 1,
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How does hot water freeze faster than cold water sometimes?",
+        "choices": [
+          "by conduction",
+          "by convection",
+          "by diffusion"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "ocean-bioluminescence",
@@ -268,7 +279,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Voynich_Manuscript_(32).jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "ancient-brewery-abydos",
@@ -304,7 +317,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:AbydosFacade.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How old is the brewery in Egypt's Abydos?",
+        "choices": [
+          "2000 BC",
+          "3100 BC",
+          "4000 BC"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "quantum-tunneling-everyday",
@@ -380,7 +404,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Armillaria_mellea,_Honey_Fungus,_UK_1.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "computer-bug-moth",
@@ -409,7 +435,18 @@
       "count": 1,
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When was first computer bug found?",
+        "choices": [
+          "1945",
+          "1947",
+          "1950"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "blue-whale-lowest-note",
@@ -438,7 +475,18 @@
       "count": 1,
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What frequency range do blue whales typically produce calls at?",
+        "choices": [
+          "100-150 Hz",
+          "14-25 Hz",
+          "50-75 Hz"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "oklo-natural-reactor",
@@ -467,7 +515,9 @@
       "count": 1,
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "baader-meinhof-frequency-illusion",
@@ -537,7 +587,18 @@
       "count": 1,
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How much power does the brain generate?",
+        "choices": [
+          "5 watts",
+          "10 watts",
+          "20 watts"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "lightning-same-place",
@@ -571,7 +632,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many times is Empire State hit?",
+        "choices": [
+          "5",
+          "23",
+          "100"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "tardigrade-cryptobiosis",
@@ -605,7 +677,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Tardigrade_anhydrobiosis_cycle.svg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "Tardigrades survive dehydration for how many years?",
+        "choices": [
+          "Days",
+          "Months",
+          "Years"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "wigner-rotation-relativity",
@@ -638,7 +721,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:GPB_circling_earth.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "enigma-human-factor",
@@ -665,7 +750,9 @@
         "2026-03-23T15:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "tardigrade-space-vacuum",
@@ -699,7 +786,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:SEM_image_of_Milnesium_tardigradum_in_active_state_-_journal.pone.0045682.g001-2.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 1
     },
     {
       "id": "onion-tear-gas",
@@ -3250,8 +3339,17 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
+      "quiz": {
+        "question": "What is spine plasticity implicated in?",
+        "choices": [
+          "motivation",
+          "breathing",
+          "digestion"
+        ],
+        "answer": 0
+      }
     },
     {
       "id": "zeolite-molecular-sieve",
@@ -3697,8 +3795,8 @@
       "deliveredAt": [],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3
     },
     {
       "id": "mantis-shrimp-polarized-vision",
@@ -3733,8 +3831,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus2.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3
     },
     {
       "id": "cosmic-microwave-background-blackbody",
@@ -3770,8 +3868,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3
     },
     {
       "id": "lisp-programming-language",
@@ -3832,8 +3930,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-09",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3
     },
     {
       "id": "dolphin-signature-whistles",
@@ -4395,8 +4493,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 4
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 5
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
@@ -4510,8 +4608,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3
     },
     {
       "id": "dendrochronology-tree-ring-dating",
@@ -4653,8 +4751,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-02",
       "sourceQuote": "Each halting probability is a normal and transcendental real number that is not computable, which means that there is no algorithm to compute its digits.",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-02",
       "deliveredAt": [],
       "count": 1
@@ -4676,11 +4774,20 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The Sylvester–Gallai theorem in geometry states that every finite set of points in the Euclidean plane has a line that passes through exactly two of the points or a line that passes through all of them.",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What passes through exactly two points in a finite set?",
+        "choices": [
+          "a circle",
+          "a line",
+          "a curve"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "terracotta-army-pigment-analysis",
@@ -4699,8 +4806,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "Originally, the figures were painted with ground precious stones, intensely fired bones (white), pigments of iron oxide (dark red), cinnabar (red), malachite (green), azurite (blue), charcoal (black), cinnabar barium copper silicate mix (Chinese purple or Han purple), tree sap from a nearby…",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg",
         "credit": "xiquinhosilva",
@@ -4710,7 +4817,16 @@
       },
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "Terracotta Army soldiers' faces original color?",
+        "choices": [
+          "black",
+          "azurite blue",
+          "brown"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "sagittarius-a-star-cluster",
@@ -4988,11 +5104,20 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-04",
       "sourceQuote": "The Navier–Stokes equations are of great scientific and engineering interest because they may be used to model a wide variety of scenarios. In their full or simplified forms, they can assist in the design of aircraft and cars, the study of blood flow, the design of power stations, the analysis…",
-      "quizChecked": "2026-12-05",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-04",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What can solving Navier-Stokes Equations predict exactly?",
+        "choices": [
+          "Ocean depth",
+          "Ocean currents",
+          "Mountain height"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "great-pacific-garbage-patch",
@@ -5251,8 +5376,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-05",
       "sourceQuote": "These described a method of using the machine to calculate Bernoulli numbers which is often called the first published computer program",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-11",
+      "quizAttempts": 3,
       "image": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
         "credit": "Antoine Claudet",
@@ -5261,7 +5386,16 @@
       },
       "imageChecked": "2026-12-05",
       "deliveredAt": [],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "What did Ada Lovelace write for the Analytical Engine in 1843?",
+        "choices": [
+          "Algorithm",
+          "Program",
+          "Equation"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "polyurethane-foam-self-healing",
