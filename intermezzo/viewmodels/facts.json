@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 31,
+  "version": 32,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -822,7 +822,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What triggers tear glands when cutting an onion?",
+        "choices": [
+          "syn-propanethial-S-oxide",
+          "lachrymatory-factor",
+          "water vapor"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "red-sprites-tles",
@@ -855,7 +866,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Sprite_over_Southeast_Asia_from_ISS.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How high are red sprites above thunderstorms?",
+        "choices": [
+          "10km",
+          "50-90km",
+          "1000km"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "optical-illusion-filling",
@@ -882,7 +904,18 @@
         "2026-03-23T18:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How does the brain fill in the blind spot in our vision?",
+        "choices": [
+          "by ignoring it",
+          "using predictive coding",
+          "with photoreceptors"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "four-color-theorem",
@@ -909,7 +942,18 @@
         "2026-03-23T19:30:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many colors are needed for any map according to the theorem?",
+        "choices": [
+          "Two",
+          "Four",
+          "Eight"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "bird-magnetic-vision",
@@ -936,7 +980,18 @@
         "2026-03-23T20:15:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How do migrating birds sense Earth's magnetic field?",
+        "choices": [
+          "Eyes",
+          "Ears",
+          "Nose"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "placebo-brain-chemistry",
@@ -963,7 +1018,18 @@
         "2026-03-23T21:00:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What chemicals are released by the brain when you expect relief?",
+        "choices": [
+          "Serotonin",
+          "Endorphins",
+          "Adrenaline"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "pantheon-concrete-engineering",
@@ -997,7 +1063,9 @@
         "page": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "sleep-memory-consolidation",
@@ -1024,7 +1092,9 @@
         "2026-03-23T22:30:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "ny-animal-consciousness-declaration",
@@ -1051,7 +1121,18 @@
         "2026-03-24T05:18:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What animals have conscious experience according to 500 scientists?",
+        "choices": [
+          "vertebrates",
+          "mammals only",
+          "insects only"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "graphene-aerogel-lightest",
@@ -1084,7 +1165,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Aerogel_hand.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "adult-neuroplasticity-training",
@@ -1111,7 +1194,18 @@
         "2026-03-24T07:21:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What supports cognitive fitness in the adult brain through neuroplasticity?",
+        "choices": [
+          "Exercise",
+          "Medication",
+          "Surgery"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "supercooled-water-limit",
@@ -1138,7 +1232,18 @@
         "2026-03-24T08:51:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "At what temperature can water remain liquid?",
+        "choices": [
+          "0°C",
+          "-12°C",
+          "-48°C"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "astatine-rarest-element",
@@ -1172,7 +1277,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Glow_from_a_sample_of_astatine_(cropped).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What is unique about astatine's isotopes half-lives?",
+        "choices": [
+          "long",
+          "short",
+          "medium"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "universal-cancer-vaccine-mrna",
@@ -1199,7 +1315,9 @@
         "2026-03-24T11:06:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "first-tid-solid-tumor",
@@ -1226,7 +1344,9 @@
         "2026-03-24T01:01:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "blood-test-cancer-early",
@@ -1253,7 +1373,9 @@
         "2026-03-24T04:17:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "perovskite-solar-breakthrough",
@@ -1286,7 +1408,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Perovskite_solar_cell.jpg"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What type of cells is LONGi working with to achieve high efficiency results?",
+        "choices": [
+          "Silicon",
+          "Perovskite-silicon",
+          "Germanium"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "bacteriophage-ai-designed",
@@ -1313,7 +1446,18 @@
         "2026-03-24T10:21:00+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What year did Stanford scientists use AI to design synthetic viruses?",
+        "choices": [
+          "2020",
+          "2025",
+          "2030"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "rubber-hand-illusion",
@@ -1333,7 +1477,18 @@
         "2026-06-23T18:04:35.870862+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What happens when a rubber hand and real hand are stroked simultaneously?",
+        "choices": [
+          "Pain",
+          "Ownership",
+          "Paralysis"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "deepest-ocean-point-mariana-trench",
@@ -1360,7 +1515,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Marianatrenchmap.png",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What is the depth of the Challenger Deep in meters?",
+        "choices": [
+          "1,000",
+          "5,000",
+          "10,994"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "blindsight-vision-without-awareness",
@@ -1380,7 +1546,9 @@
         "2026-06-23T18:04:41.158361+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "axolotl-regeneration-genome",
@@ -1407,7 +1575,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How many times larger is axolotl genome?",
+        "choices": [
+          "5 times",
+          "10 times",
+          "20 times"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "cancer-killed-by-cold",
@@ -1427,7 +1606,18 @@
         "2026-06-23T18:04:46.804479+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What temperature is used in Cryoablation to kill cancer cells?",
+        "choices": [
+          "0°C",
+          "-20°C",
+          "-40°C"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "lycurgus-cup-nanotechnology",
@@ -1454,7 +1644,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Front_of_4th_century_CE_Roman_Lycurgus_Cup,_British_Museum_(1958,1202.1).jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "What colors does the Lycurgus Cup change between?",
+        "choices": [
+          "Blue Yellow",
+          "Green Red",
+          "Black White"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 1
     },
     {
       "id": "jupiter-core-dilution",
@@ -4493,8 +4694,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 5
+      "quizChecked": "2026-12-12",
+      "quizAttempts": 6
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
