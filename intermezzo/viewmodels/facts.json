@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 32,
+  "version": 33,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -280,8 +280,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:Voynich_Manuscript_(32).jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "When was the Voynich Manuscript approximately carbon-dated to?",
+        "choices": [
+          "1200-1300",
+          "1404-1438",
+          "1600-1700"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "ancient-brewery-abydos",
@@ -405,8 +414,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "computer-bug-moth",
@@ -516,8 +525,8 @@
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "baader-meinhof-frequency-illusion",
@@ -722,8 +731,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:GPB_circling_earth.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "enigma-human-factor",
@@ -751,8 +760,17 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "How many possible settings did the Enigma machine have?",
+        "choices": [
+          "159 million",
+          "159 billion",
+          "159 trillion"
+        ],
+        "answer": 0
+      }
     },
     {
       "id": "tardigrade-space-vacuum",
@@ -787,8 +805,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "onion-tear-gas",
@@ -1064,8 +1082,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "sleep-memory-consolidation",
@@ -1093,8 +1111,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "ny-animal-consciousness-declaration",
@@ -1166,8 +1184,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Aerogel_hand.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "adult-neuroplasticity-training",
@@ -1316,8 +1334,17 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What does universal mRNA cancer vaccine target?",
+        "choices": [
+          "Specific tumor",
+          "Viral infection",
+          "No tumor type"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "first-tid-solid-tumor",
@@ -1345,8 +1372,17 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What type of cancer does lifileucel treat?",
+        "choices": [
+          "Blood",
+          "Breast",
+          "Melanoma"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "blood-test-cancer-early",
@@ -1374,8 +1410,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2
     },
     {
       "id": "perovskite-solar-breakthrough",
@@ -1547,8 +1583,17 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "Where is damage that causes blindsight?",
+        "choices": [
+          "Cerebellum",
+          "Primary visual cortex",
+          "Hippocampus"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "axolotl-regeneration-genome",
@@ -1688,7 +1733,9 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 1
     },
     {
       "id": "first-virus-computer-repair",
@@ -1714,7 +1761,18 @@
         "license": "Public domain",
         "page": "https://commons.wikimedia.org/wiki/File:Elk_Cloner_poem.png"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "How old was Rich Skrenta when he created Elk Cloner?",
+        "choices": [
+          "10",
+          "15",
+          "25"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 1
     },
     {
       "id": "borwein-integral-pattern-break",
@@ -1734,7 +1792,9 @@
         "2026-06-23T18:04:58.337879+08:00"
       ],
       "count": 1,
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 1
     },
     {
       "id": "nitinol-shape-memory-alloy",
@@ -1761,7 +1821,18 @@
         "page": "https://commons.wikimedia.org/wiki/File:Nitinol_draht.jpg",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
-      "imageChecked": "2026-12-02"
+      "imageChecked": "2026-12-02",
+      "quiz": {
+        "question": "When does Nitinol return to shape?",
+        "choices": [
+          "cooled",
+          "heated",
+          "stretched"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 1
     },
     {
       "id": "capacitor-dram-invention",
@@ -4694,8 +4765,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-12",
-      "quizAttempts": 6
+      "quizChecked": "2026-12-13",
+      "quizAttempts": 7
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
