@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 34,
+  "version": 35,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -414,8 +414,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "computer-bug-moth",
@@ -525,8 +525,8 @@
       "sourceVerified": false,
       "checkedAt": "2026-12-01",
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "baader-meinhof-frequency-illusion",
@@ -731,8 +731,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:GPB_circling_earth.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "enigma-human-factor",
@@ -805,8 +805,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "onion-tear-gas",
@@ -1082,8 +1082,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "sleep-memory-consolidation",
@@ -1111,8 +1111,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "ny-animal-consciousness-declaration",
@@ -1184,8 +1184,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:Aerogel_hand.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "adult-neuroplasticity-training",
@@ -1410,8 +1410,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 3
     },
     {
       "id": "perovskite-solar-breakthrough",
@@ -1734,8 +1734,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 2,
+      "quiz": {
+        "question": "What is the composition of Jupiter's core like?",
+        "choices": [
+          "Solid rock",
+          "Liquid gas",
+          "Diffuse mixture"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "first-virus-computer-repair",
@@ -1793,8 +1802,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 1
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 2
     },
     {
       "id": "nitinol-shape-memory-alloy",
