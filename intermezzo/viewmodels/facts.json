@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 33,
+  "version": 34,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6129,6 +6129,131 @@
       "imageChecked": "2026-12-07",
       "deliveredAt": [
         "2026-12-14T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "oh-my-god-particle",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/CosmicRays",
+      "fact": "The 'Oh-My-God' particle is a cosmic ray with energy 3.2 × 10^20 eV, 40 million times more energetic than particles from the LHC.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Oh-My-God_particle",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-14",
+      "sourceQuote": "The energy of the particle was some 40 million times that of the highest-energy protons that have been produced in any terrestrial particle accelerator.",
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-14",
+      "deliveredAt": [
+        "2026-12-15T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "flicker-fusion-phenomenon",
+      "categoryId": "psychology-perception",
+      "topic": "Psychology/Perception",
+      "fact": "Our brains can merge 60+ images per second into a single, smooth motion. This 'flicker fusion' phenomenon explains why movies appear realistic.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Flicker_fusion_threshold",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-14",
+      "sourceQuote": "For both rod- and cone-mediated vision, the fusion frequency increases as a function of illumination intensity, until it reaches a plateau corresponding to the maximal time resolution for each type of vision. The maximal fusion frequency for rod-mediated vision reaches a plateau at about 15…",
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-14",
+      "deliveredAt": [
+        "2026-12-16T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "ferrofluid-magnetic-liquids",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/MagneticMaterials",
+      "fact": "Ferrofluids are magnetic liquids that can be shaped by magnets. They're made of nanoscale iron particles suspended in a carrier fluid.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ferrofluid",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-14",
+      "sourceQuote": "Ferrofluid is a dark coloured liquid that is attracted to the poles of a magnet . It is a colloidal liquid made of nanoscale ferromagnetic or ferrimagnetic particles suspended inside a carrier fluid (usually an organic solvent or water).",
+      "quiz": {
+        "question": "What size particles are in ferrofluids?",
+        "choices": [
+          "microscale",
+          "nanoscale",
+          "kiloscale"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ferrofluid_Magnet_under_glass_edit.jpg/960px-Ferrofluid_Magnet_under_glass_edit.jpg",
+        "credit": "Gregory F. Maxwell < gmaxwell@gmail.com > PGP : 0xB0413BFA",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ferrofluid_Magnet_under_glass_edit.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "imageChecked": "2026-12-14",
+      "deliveredAt": [
+        "2026-12-17T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "alien-hand-syndrome",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/MotorControl",
+      "fact": "Some people's hands move involuntarily, doing things like grasping or throwing, due to a rare condition called Alien Hand Syndrome.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Alien_hand_syndrome",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-14",
+      "sourceQuote": "The affected person may sometimes reach for objects and manipulate them without wanting to do so, even to the point of having to use the controllable hand to restrain the alien hand.",
+      "quiz": {
+        "question": "What does Alien Hand Syndrome make hands do?",
+        "choices": [
+          "sleep",
+          "manipulate",
+          "dance"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-14",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-14",
+      "deliveredAt": [
+        "2026-12-18T07:00:00+08:00"
       ],
       "count": 1
     }
