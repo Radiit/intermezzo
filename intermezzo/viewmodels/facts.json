@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 35,
+  "version": 36,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -1802,8 +1802,8 @@
       ],
       "count": 1,
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-14",
-      "quizAttempts": 2
+      "quizChecked": "2026-12-15",
+      "quizAttempts": 3
     },
     {
       "id": "nitinol-shape-memory-alloy",
@@ -2382,8 +2382,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 3
+      "quizChecked": "2026-12-15",
+      "quizAttempts": 4
     },
     {
       "id": "dendrimer-self-assembly",
@@ -6158,8 +6158,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-14",
       "sourceQuote": "The energy of the particle was some 40 million times that of the highest-energy protons that have been produced in any terrestrial particle accelerator.",
-      "quizChecked": "2026-12-14",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-15",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-14",
       "deliveredAt": [
         "2026-12-15T07:00:00+08:00"
@@ -6183,8 +6183,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-14",
       "sourceQuote": "For both rod- and cone-mediated vision, the fusion frequency increases as a function of illumination intensity, until it reaches a plateau corresponding to the maximal time resolution for each type of vision. The maximal fusion frequency for rod-mediated vision reaches a plateau at about 15…",
-      "quizChecked": "2026-12-14",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-15",
+      "quizAttempts": 2,
       "imageChecked": "2026-12-14",
       "deliveredAt": [
         "2026-12-16T07:00:00+08:00"
