@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 36,
+  "version": 37,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2382,8 +2382,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-15",
-      "quizAttempts": 4
+      "quizChecked": "2026-12-16",
+      "quizAttempts": 5
     },
     {
       "id": "dendrimer-self-assembly",
@@ -2631,8 +2631,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 3
+      "quizChecked": "2026-12-16",
+      "quizAttempts": 4
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -6158,13 +6158,22 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-14",
       "sourceQuote": "The energy of the particle was some 40 million times that of the highest-energy protons that have been produced in any terrestrial particle accelerator.",
-      "quizChecked": "2026-12-15",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-16",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-14",
       "deliveredAt": [
         "2026-12-15T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How energetic is Oh-My-God particle compared to LHC particles?",
+        "choices": [
+          "10 times",
+          "40 million times",
+          "1000 times"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "flicker-fusion-phenomenon",
@@ -6183,13 +6192,22 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-14",
       "sourceQuote": "For both rod- and cone-mediated vision, the fusion frequency increases as a function of illumination intensity, until it reaches a plateau corresponding to the maximal time resolution for each type of vision. The maximal fusion frequency for rod-mediated vision reaches a plateau at about 15…",
-      "quizChecked": "2026-12-15",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-16",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-14",
       "deliveredAt": [
         "2026-12-16T07:00:00+08:00"
       ],
-      "count": 1
+      "count": 1,
+      "quiz": {
+        "question": "How many images per second can our brains merge?",
+        "choices": [
+          "30",
+          "60",
+          "120"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "ferrofluid-magnetic-liquids",
