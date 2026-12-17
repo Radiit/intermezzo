@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 37,
+  "version": 38,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2382,8 +2382,8 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-16",
-      "quizAttempts": 5
+      "quizChecked": "2026-12-17",
+      "quizAttempts": 6
     },
     {
       "id": "dendrimer-self-assembly",
@@ -2631,8 +2631,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-16",
-      "quizAttempts": 4
+      "quizChecked": "2026-12-17",
+      "quizAttempts": 5
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -4774,8 +4774,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-13",
-      "quizAttempts": 7
+      "quizChecked": "2026-12-17",
+      "quizAttempts": 8
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
