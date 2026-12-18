@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 38,
+  "version": 39,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2382,8 +2382,17 @@
         "page": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-17",
-      "quizAttempts": 6
+      "quizChecked": "2026-12-18",
+      "quizAttempts": 7,
+      "quiz": {
+        "question": "What is Fecal Microbiota Transplant success rate for CDI patients?",
+        "choices": [
+          "50%",
+          "85%",
+          "95%"
+        ],
+        "answer": 1
+      }
     },
     {
       "id": "dendrimer-self-assembly",
@@ -2631,8 +2640,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-17",
-      "quizAttempts": 5
+      "quizChecked": "2026-12-18",
+      "quizAttempts": 6
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -4774,8 +4783,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-17",
-      "quizAttempts": 8
+      "quizChecked": "2026-12-18",
+      "quizAttempts": 9
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
