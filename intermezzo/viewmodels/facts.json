@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 39,
+  "version": 40,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2640,8 +2640,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-18",
-      "quizAttempts": 6
+      "quizChecked": "2026-12-19",
+      "quizAttempts": 7
     },
     {
       "id": "doorway-effect-memory-loss",
@@ -4783,8 +4783,8 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-18",
-      "quizAttempts": 9
+      "quizChecked": "2026-12-19",
+      "quizAttempts": 10
     },
     {
       "id": "homozygous-ccr5-delta32-immunity",
