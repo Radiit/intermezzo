@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 40,
+  "version": 41,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6290,6 +6290,251 @@
       "imageChecked": "2026-12-14",
       "deliveredAt": [
         "2026-12-18T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "exoplanet-55-cancri-e-surface-temperature",
+      "categoryId": "space-physics",
+      "topic": "Astrophysics/ExoplanetaryScience",
+      "fact": "Exoplanet 55 Cancri e has a surface temperature of 3,900°F, hotter than a forge. It orbits its star in just 18 hours.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/55_Cancri_e",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "It is the innermost planet in its planetary system, taking less than 18 hours to complete an orbit.",
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Super-Earth_Exoplanet_55_Cancri_e_%28Artist%E2%80%99s_Concept%29_%282024-102%29.png/960px-Super-Earth_Exoplanet_55_Cancri_e_%28Artist%E2%80%99s_Concept%29_%282024-102%29.png",
+        "credit": "Illustration NASA, ESA, CSA, Ralf Crawford (STScI)",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Super-Earth_Exoplanet_55_Cancri_e_(Artist%E2%80%99s_Concept)_(2024-102).png"
+      },
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-22T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "somatoparaphrenia-denial-of-ownership",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/BodyOwnership",
+      "fact": "Somatoparaphrenia is a rare condition where a person denies ownership of a limb. Patients may attribute the limb to someone else.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Somatoparaphrenia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "Somatoparaphrenia is a type of monothematic delusion where one denies ownership of a limb or an entire side of one's body.",
+      "quiz": {
+        "question": "What does a person with Somatoparaphrenia deny?",
+        "choices": [
+          "Home",
+          "Limb",
+          "City"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-23T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "von-neumann-architecture",
+      "categoryId": "technology-computing",
+      "topic": "ComputerArchitecture/History",
+      "fact": "The Von Neumann architecture revolutionized computing by storing programs and data in the same memory space. This design is still used in most computers today.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Von_Neumann_architecture",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "Memory that stores data and instructions",
+      "quiz": {
+        "question": "What is stored in the same memory space in Von Neumann architecture?",
+        "choices": [
+          "Only data",
+          "Only instructions",
+          "Data and instructions"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Von_Neumann_Architecture.svg/960px-Von_Neumann_Architecture.svg.png",
+        "credit": "Kapooht",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-24T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "sierpinski-carpet-properties",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Fractals",
+      "fact": "The Sierpinski carpet has a fractal dimension of 1.8928, despite being formed by removing squares. Its area approaches 0 as iterations increase.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Sierpinski_carpet",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "The Hausdorff dimension of the carpet is log ⁡ 8 log ⁡ 3 ≈ 1.8928",
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sierpinski_carpet.png/960px-Sierpinski_carpet.png",
+        "credit": "Josh Greig",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Sierpinski_carpet.png"
+      },
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-25T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "lucy-wills-nutritional-anemia-discovery",
+      "categoryId": "medicine-health",
+      "topic": "Nutrition/Hematology",
+      "fact": "Lucy Wills discovered folic acid treats nutritional anemia, saving millions of lives. Her research in India in the 1930s identified the cause.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lucy_Wills",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "The excellence of her work on tropical megaloblastic anaemia has long been recognized by nutritionists and haematologists. Every medical student has heard of its cure by her discovery of the Wills factor in yeast extract, which paved the way for the subsequent work on folic acid.",
+      "quiz": {
+        "question": "What is the Wills factor found in?",
+        "choices": [
+          "Blood",
+          "Yeast",
+          "Water"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-26T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "clever-hans-effect",
+      "categoryId": "psychology-perception",
+      "topic": "AnimalCognition/Psychology",
+      "fact": "Clever Hans, a horse, was thought to have math skills, but actually responded to unintentional body language cues from his trainer. This phenomenon highlights the influence of observer expectancy on animal behavior.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Clever_Hans",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "The horse was responding directly to involuntary cues in the body language of the human trainer, who was entirely unaware that he was providing such cues.",
+      "quiz": {
+        "question": "What was Clever Hans responding to?",
+        "choices": [
+          "Verbal",
+          "Body",
+          "Math"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/CleverHans.jpg",
+        "credit": "Karl Krall",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:CleverHans.jpg"
+      },
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-27T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "friedberg-moser-theorem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/RecursionTheory",
+      "fact": "Friedberg and Muchnik independently proved that there are computably enumerable sets whose Turing degrees are incomparable, showing limitations of computable reducibility.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Friedberg%E2%80%93Muchnik_theorem",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-21",
+      "sourceQuote": "Friedberg–Muchnik theorem — There exists two computationally enumerable subsets A, B ⊂ ℕ, such that A < T B, B < T A.",
+      "quiz": {
+        "question": "What relation exists between Turing degrees of certain sets?",
+        "choices": [
+          "Equal",
+          "Incomparable",
+          "Opposite"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-21",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-21",
+      "deliveredAt": [
+        "2026-12-28T07:00:00+08:00"
       ],
       "count": 1
     }
