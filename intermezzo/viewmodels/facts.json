@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 41,
+  "version": 42,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6310,8 +6310,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-21",
       "sourceQuote": "It is the innermost planet in its planetary system, taking less than 18 hours to complete an orbit.",
-      "quizChecked": "2026-12-21",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-22",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Super-Earth_Exoplanet_55_Cancri_e_%28Artist%E2%80%99s_Concept%29_%282024-102%29.png/960px-Super-Earth_Exoplanet_55_Cancri_e_%28Artist%E2%80%99s_Concept%29_%282024-102%29.png",
         "credit": "Illustration NASA, ESA, CSA, Ralf Crawford (STScI)",
@@ -6416,8 +6416,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-21",
       "sourceQuote": "The Hausdorff dimension of the carpet is log ⁡ 8 log ⁡ 3 ≈ 1.8928",
-      "quizChecked": "2026-12-21",
-      "quizAttempts": 1,
+      "quizChecked": "2026-12-22",
+      "quizAttempts": 2,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sierpinski_carpet.png/960px-Sierpinski_carpet.png",
         "credit": "Josh Greig",
