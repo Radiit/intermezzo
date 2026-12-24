@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 43,
+  "version": 44,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6416,8 +6416,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-21",
       "sourceQuote": "The Hausdorff dimension of the carpet is log ⁡ 8 log ⁡ 3 ≈ 1.8928",
-      "quizChecked": "2026-12-23",
-      "quizAttempts": 3,
+      "quizChecked": "2026-12-24",
+      "quizAttempts": 4,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sierpinski_carpet.png/960px-Sierpinski_carpet.png",
         "credit": "Josh Greig",
