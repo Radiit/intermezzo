@@ -241,6 +241,17 @@ class UpcomingPickTests(unittest.TestCase):
         picked = [f["id"] for f in qf.pick_facts(facts, 10, today="2026-12-05")]
         self.assertEqual(picked, ["soon"])
 
+    def test_soon_facts_stop_at_the_validator_limit(self):
+        # Dec 20: a soon fact at 10 tries got an 11th, which failed validation and
+        # dropped that day's whole batch.
+        at_limit = {"quizChecked": "2026-12-04", "quizAttempts": qf.MAX_SOON_ATTEMPTS}
+        below = {"quizChecked": "2026-12-04", "quizAttempts": qf.MAX_SOON_ATTEMPTS - 1}
+        facts = [make_fact("full", delivered=["2026-12-06T07:00:00+08:00"], **at_limit),
+                 make_fact("one-left", delivered=["2026-12-07T07:00:00+08:00"], **below),
+                 make_fact("q", sourceQuote=QUOTE, quiz=GOOD)]
+        picked = [f["id"] for f in qf.pick_facts(facts, 10, today="2026-12-05")]
+        self.assertEqual(picked, ["one-left"])
+
     def test_soon_facts_are_still_tried_once_a_day(self):
         tried_today = {"quizChecked": "2026-12-05", "quizAttempts": 5}
         facts = [make_fact("soon", delivered=["2026-12-06T07:00:00+08:00"], **tried_today),

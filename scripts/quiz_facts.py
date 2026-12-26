@@ -7,7 +7,7 @@ Facts the app will show in the next UPCOMING_DAYS days go first, soonest first
 (see `upcoming_ids`), then facts with a verified source quote. Every attempt sets `quizChecked`
 (today) and increments `quizAttempts`; a fact is tried on up to 3 different days,
 then stays in statement mode, unless the app shows it within SOON_DAYS days: those
-keep being tried once a day until they have a question. Fact text, sources and quotes are never changed.
+keep being tried once a day until they have a question or reach MAX_SOON_ATTEMPTS. Fact text, sources and quotes are never changed.
 
 Runs daily (facts.yml, mode `quiz`); does nothing once every fact was tried.
 
@@ -29,6 +29,9 @@ import generate_facts as g
 DEFAULT_LIMIT = 25  # up to 4 calls per fact (2 tries x write + check); the Worker cap is 120/day
 UPCOMING_DAYS = 14  # how far ahead to look for the facts the app will show next
 SOON_DAYS = 7  # facts shown this soon keep being tried every day, past MAX_QUIZ_ATTEMPTS
+# ...but never past the validator's limit (validate_facts.py: quizAttempts 0-10). One more
+# try would fail validation and drop the whole day's batch.
+MAX_SOON_ATTEMPTS = 10
 
 # Must match DailyPick.anchor in intermezzoWidget/DailyPick.swift.
 CYCLE_ANCHOR = date(2026, 1, 1)
@@ -67,6 +70,10 @@ def upcoming_ids(facts: List[dict], today: str, days: int = UPCOMING_DAYS) -> Di
     return first
 
 
+def _attempts(fact: dict) -> int:
+    return int(fact.get("quizAttempts", 1 if fact.get("quizChecked") else 0))
+
+
 def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None,
                horizon_days: int = UPCOMING_DAYS) -> List[dict]:
     """Facts without a quiz that have attempts left and were not tried today.
@@ -76,8 +83,8 @@ def pick_facts(facts: List[dict], limit: int, today: Optional[str] = None,
     soon = upcoming_ids(facts, today, horizon_days) if horizon_days > 0 else {}
     due = [f for f in facts
            if not f.get("quiz")
-           and (int(f.get("quizAttempts", 1 if f.get("quizChecked") else 0)) < g.MAX_QUIZ_ATTEMPTS
-                or soon.get(f["id"], SOON_DAYS) < SOON_DAYS)
+           and (_attempts(f) < g.MAX_QUIZ_ATTEMPTS
+                or (soon.get(f["id"], SOON_DAYS) < SOON_DAYS and _attempts(f) < MAX_SOON_ATTEMPTS))
            and f.get("quizChecked") != today]
     due.sort(key=lambda f: (soon.get(f["id"], horizon_days),
                             0 if f.get("sourceQuote") else 1, int(f.get("quizAttempts", 0))))
