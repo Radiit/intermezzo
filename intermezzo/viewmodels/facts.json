@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 45,
+  "version": 46,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6535,6 +6535,176 @@
       "imageChecked": "2026-12-21",
       "deliveredAt": [
         "2026-12-28T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "glacier-blood-falls",
+      "categoryId": "earth-ocean",
+      "topic": "Geology/Glaciology",
+      "fact": "Antarctica's Blood Falls seep iron-rich, salty water from a glacier, creating a reddish 'blood' effect. This phenomenon is due to ancient seawater trapped in the glacier.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Blood_Falls",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-28",
+      "sourceQuote": "The more soluble ferrous ions initially are dissolved in old seawater trapped in an ancient pocket remaining from the Antarctic Ocean when a fjord was isolated by the glacier in its progression during the Miocene period, some 5 million years ago, when the sea level was higher than today.",
+      "quizChecked": "2026-12-28",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Blood_Falls_by_Peter_Rejcek.jpg/960px-Blood_Falls_by_Peter_Rejcek.jpg",
+        "credit": "National Science Foundation/Peter Rejcek",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Blood_Falls_by_Peter_Rejcek.jpg"
+      },
+      "imageChecked": "2026-12-28",
+      "deliveredAt": [
+        "2026-12-29T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "daraprim-price-hike-controversy",
+      "categoryId": "medicine-health",
+      "topic": "Medicine/Pharmacology",
+      "fact": "Daraprim, a 62-year-old malaria drug, saw its price increase by 5000% overnight. This controversial hike was widely criticized.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Daraprim",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-28",
+      "sourceQuote": "Turing subsequently became infamous for a price hike controversy when it raised the price of a dose of the drug in the U.S. market from US$13.50 to US$750, a 5,500% increase.",
+      "quiz": {
+        "question": "What was Daraprim's price increase percentage?",
+        "choices": [
+          "100%",
+          "500%",
+          "5500%"
+        ],
+        "answer": 2
+      },
+      "quizChecked": "2026-12-28",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Pyrimethamine2DACS.svg/960px-Pyrimethamine2DACS.svg.png",
+        "credit": "Fuse809 ( talk )",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Pyrimethamine2DACS.svg"
+      },
+      "imageChecked": "2026-12-28",
+      "deliveredAt": [
+        "2026-12-30T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "dna-origami-nanotechnology",
+      "categoryId": "materials-chemistry",
+      "topic": "MaterialsScience/Nanotechnology",
+      "fact": "DNA can be folded into complex shapes, enabling 'DNA origami' for nanotechnology applications.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/DNA_origami",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-28",
+      "sourceQuote": "DNA origami is the nanoscale folding of DNA to create arbitrary two- and three-dimensional shapes at the nanoscale",
+      "quizChecked": "2026-12-28",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-28",
+      "deliveredAt": [
+        "2026-12-31T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "synesthesia-grapheme-color",
+      "categoryId": "human-body-mind",
+      "topic": "Neuroscience/Synesthesia",
+      "fact": "Some people with synesthesia see numbers and letters in specific colors, a condition known as grapheme-color synesthesia.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Grapheme-color_synesthesia",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-28",
+      "sourceQuote": "Synesthesia that associates numbers or letters with colors",
+      "quiz": {
+        "question": "What do people with grapheme-color synesthesia see numbers and letters as?",
+        "choices": [
+          "Sounds",
+          "Colors",
+          "Textures"
+        ],
+        "answer": 1
+      },
+      "quizChecked": "2026-12-28",
+      "quizAttempts": 1,
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Synesthesia.svg/960px-Synesthesia.svg.png",
+        "credit": "User:Mysid",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Synesthesia.svg"
+      },
+      "imageChecked": "2026-12-28",
+      "deliveredAt": [
+        "2027-01-01T07:00:00+08:00"
+      ],
+      "count": 1
+    },
+    {
+      "id": "kakeya-needle-problem",
+      "categoryId": "mathematics-logic",
+      "topic": "Mathematics/Geometry",
+      "fact": "A unit line segment can be moved inside a shape of arbitrarily small area, surprising due to its counterintuitive nature.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kakeya_set",
+          "domain": "en.wikipedia.org",
+          "faviconUrl": "https://en.wikipedia.org/favicon.ico",
+          "publicationName": "Wikipedia",
+          "publicationYear": "n.d."
+        }
+      ],
+      "sourceVerified": true,
+      "checkedAt": "2026-12-28",
+      "sourceQuote": "Abram Besicovitch was able to show in 1928 that there is no lower bound > 0 for the area of such a region D, in which a needle of unit length can be turned around.",
+      "quiz": {
+        "question": "What minimum area for a shape?",
+        "choices": [
+          "0",
+          "1",
+          "> 0"
+        ],
+        "answer": 0
+      },
+      "quizChecked": "2026-12-28",
+      "quizAttempts": 1,
+      "imageChecked": "2026-12-28",
+      "deliveredAt": [
+        "2027-01-02T07:00:00+08:00"
       ],
       "count": 1
     }
