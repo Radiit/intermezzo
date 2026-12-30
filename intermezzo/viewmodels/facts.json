@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 47,
+  "version": 48,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -6555,8 +6555,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-28",
       "sourceQuote": "The more soluble ferrous ions initially are dissolved in old seawater trapped in an ancient pocket remaining from the Antarctic Ocean when a fjord was isolated by the glacier in its progression during the Miocene period, some 5 million years ago, when the sea level was higher than today.",
-      "quizChecked": "2026-12-29",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-30",
+      "quizAttempts": 3,
       "image": {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Blood_Falls_by_Peter_Rejcek.jpg/960px-Blood_Falls_by_Peter_Rejcek.jpg",
         "credit": "National Science Foundation/Peter Rejcek",
@@ -6626,8 +6626,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-28",
       "sourceQuote": "DNA origami is the nanoscale folding of DNA to create arbitrary two- and three-dimensional shapes at the nanoscale",
-      "quizChecked": "2026-12-29",
-      "quizAttempts": 2,
+      "quizChecked": "2026-12-30",
+      "quizAttempts": 3,
       "imageChecked": "2026-12-28",
       "deliveredAt": [
         "2026-12-31T07:00:00+08:00"
