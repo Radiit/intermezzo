@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 48,
+  "version": 49,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2571,8 +2571,8 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-10",
-      "quizAttempts": 3
+      "quizChecked": "2026-12-31",
+      "quizAttempts": 4
     },
     {
       "id": "hilberts-infinite-hotel",
@@ -6626,8 +6626,8 @@
       "sourceVerified": true,
       "checkedAt": "2026-12-28",
       "sourceQuote": "DNA origami is the nanoscale folding of DNA to create arbitrary two- and three-dimensional shapes at the nanoscale",
-      "quizChecked": "2026-12-30",
-      "quizAttempts": 3,
+      "quizChecked": "2026-12-31",
+      "quizAttempts": 4,
       "imageChecked": "2026-12-28",
       "deliveredAt": [
         "2026-12-31T07:00:00+08:00"
