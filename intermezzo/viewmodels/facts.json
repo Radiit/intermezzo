@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 49,
+  "version": 50,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -2571,8 +2571,17 @@
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
       },
       "imageChecked": "2026-12-02",
-      "quizChecked": "2026-12-31",
-      "quizAttempts": 4
+      "quizChecked": "2027-01-01",
+      "quizAttempts": 5,
+      "quiz": {
+        "question": "When did Dennis Ritchie earn National Medal?",
+        "choices": [
+          "1969",
+          "1973",
+          "1998"
+        ],
+        "answer": 2
+      }
     },
     {
       "id": "hilberts-infinite-hotel",
