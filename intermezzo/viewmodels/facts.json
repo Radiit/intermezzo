@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 50,
+  "version": 51,
   "assetPipelineNotes": {
     "favicon": {
       "pattern": "{scheme}://{domain}/favicon.ico",
@@ -652,7 +652,9 @@
         "answer": 1
       },
       "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "tardigrade-cryptobiosis",
@@ -697,7 +699,9 @@
         "answer": 2
       },
       "quizChecked": "2026-12-11",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "wigner-rotation-relativity",
@@ -732,7 +736,9 @@
       },
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "enigma-human-factor",
@@ -770,7 +776,9 @@
           "159 trillion"
         ],
         "answer": 0
-      }
+      },
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "tardigrade-space-vacuum",
@@ -806,7 +814,9 @@
       },
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "onion-tear-gas",
@@ -851,7 +861,9 @@
         "answer": 0
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "red-sprites-tles",
@@ -895,7 +907,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "Sprites occur at some 50 miles (80 kilometers) altitude, high above thunderstorms."
     },
     {
       "id": "optical-illusion-filling",
@@ -933,7 +948,9 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "four-color-theorem",
@@ -971,7 +988,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "The year 1976 saw a complete solution to the Four Colour Conjecture when it was to become the Four Colour Theorem for the second, and last, time."
     },
     {
       "id": "bird-magnetic-vision",
@@ -1009,7 +1029,9 @@
         "answer": 0
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "placebo-brain-chemistry",
@@ -1047,7 +1069,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "How placebos work is still not quite understood, but it involves a complex neurobiological reaction that includes everything from increases in feel-good neurotransmitters, like endorphins and dopamine , to greater activity in certain brain regions linked to moods, emotional reactions, and…"
     },
     {
       "id": "pantheon-concrete-engineering",
@@ -1083,7 +1108,9 @@
       },
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "sleep-memory-consolidation",
@@ -1112,7 +1139,10 @@
       "count": 1,
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "Systems consolidation is supported by stage-specific brain oscillations: during NREM sleep, the coupling of slow−oscillations, spindles, and sharp-wave ripples facilitates hippocampal-cortical transfer of memory representations"
     },
     {
       "id": "ny-animal-consciousness-declaration",
@@ -1150,7 +1180,9 @@
         "answer": 0
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "graphene-aerogel-lightest",
@@ -1185,7 +1217,9 @@
       },
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "adult-neuroplasticity-training",
@@ -1223,7 +1257,9 @@
         "answer": 0
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "supercooled-water-limit",
@@ -1261,7 +1297,10 @@
         "answer": 2
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "Now, University of Utah chemists may have solved one enigma by showing how cold water can get before it absolutely must freeze: 48 degrees below zero Celsius (minus 55 Fahrenheit)."
     },
     {
       "id": "astatine-rarest-element",
@@ -1306,7 +1345,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "The Earth’s crust contains only 70 milligrams of astatine, so the element is extremely rare."
     },
     {
       "id": "universal-cancer-vaccine-mrna",
@@ -1344,7 +1386,9 @@
           "No tumor type"
         ],
         "answer": 2
-      }
+      },
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "first-tid-solid-tumor",
@@ -1382,7 +1426,10 @@
           "Melanoma"
         ],
         "answer": 2
-      }
+      },
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "The agency’s decision also makes lifileucel the first cellular therapy to be approved for a solid tumor, the skin cancer melanoma."
     },
     {
       "id": "blood-test-cancer-early",
@@ -1411,7 +1458,9 @@
       "count": 1,
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-14",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "perovskite-solar-breakthrough",
@@ -1455,7 +1504,9 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "bacteriophage-ai-designed",
@@ -1493,7 +1544,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "Overall, 16 of the 302 designs ended up working—that is, the computer-designed phage started to replicate, eventually bursting through the bacteria and killing them."
     },
     {
       "id": "rubber-hand-illusion",
@@ -1524,7 +1578,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "The experiment showed that if the two hands were stroked synchronously and in the same direction, the subjects began to experience the rubber hand as their own."
     },
     {
       "id": "deepest-ocean-point-mariana-trench",
@@ -1562,7 +1619,9 @@
         "answer": 2
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "blindsight-vision-without-awareness",
@@ -1593,7 +1652,10 @@
           "Hippocampus"
         ],
         "answer": 1
-      }
+      },
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "Patients with blindsight have damage to the system that produces visual perception (the visual cortex of the brain and some of the nerve fibers that bring information to it from the eyes) rather than to the underlying brain system controlling eye movements."
     },
     {
       "id": "axolotl-regeneration-genome",
@@ -1631,7 +1693,9 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "cancer-killed-by-cold",
@@ -1662,7 +1726,9 @@
         "answer": 2
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "lycurgus-cup-nanotechnology",
@@ -1700,7 +1766,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-12",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "The dichroic effect is achieved by making the glass with tiny proportions of nanoparticles of gold and silver dispersed in colloidal form throughout the glass material."
     },
     {
       "id": "jupiter-core-dilution",
@@ -1744,7 +1813,9 @@
           "Diffuse mixture"
         ],
         "answer": 2
-      }
+      },
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "first-virus-computer-repair",
@@ -1781,7 +1852,10 @@
         "answer": 1
       },
       "quizChecked": "2026-12-13",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": true,
+      "checkedAt": "2027-01-01",
+      "sourceQuote": "It was written around 1982 by programmer and entrepreneur Rich Skrenta as a 15-year-old high school student, originally as a joke, and put onto a game disk."
     },
     {
       "id": "borwein-integral-pattern-break",
@@ -1803,7 +1877,9 @@
       "count": 1,
       "imageChecked": "2026-12-02",
       "quizChecked": "2026-12-15",
-      "quizAttempts": 3
+      "quizAttempts": 3,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "nitinol-shape-memory-alloy",
@@ -1841,7 +1917,9 @@
         "answer": 1
       },
       "quizChecked": "2026-12-13",
-      "quizAttempts": 1
+      "quizAttempts": 1,
+      "sourceVerified": false,
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "capacitor-dram-invention",
